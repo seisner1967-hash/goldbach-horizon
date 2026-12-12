@@ -1,0 +1,20 @@
+import HorizonPracharRestricted
+
+#print axioms Horizon.PublishedStructure.intPairCount_cast
+#print axioms Horizon.PublishedStructure.intPairCount_zero
+#print axioms Horizon.PublishedStructure.intEnergy_eq
+#print axioms Horizon.PublishedStructure.ruzsa_two_set
+#print axioms Horizon.PublishedStructure.bsgPolynomial_of_twoSet
+#print axioms Horizon.PublishedStructure.gap_zero
+#print axioms Horizon.PublishedStructure.gap_card_le
+#print axioms Horizon.PublishedStructure.gap_axis
+#print axioms Horizon.PublishedStructure.proper_step_nonzero
+#print axioms Horizon.PublishedStructure.gap_long_direction
+#print axioms Horizon.PublishedStructure.sanders_log_budget
+#print axioms Horizon.PublishedStructure.sandersDirection_of_properGAP
+#print axioms Horizon.PublishedStructure.quantitative_of_published_inputs
+#print axioms Horizon.PracharBridge.reduced_prefix_of_restricted
+#print axioms Horizon.PracharBridge.restricted_sampled_of_integral
+#print axioms Horizon.PracharBridge.quantitative_of_restricted_published_inputs
+
+#check Horizon.PracharBridge.quantitative_of_restricted_published_inputs

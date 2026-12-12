@@ -1,0 +1,18 @@
+import HorizonGoldbachExceptions
+
+#print axioms Chebyshev.tendsto_theta_div_atTop
+#print axioms Horizon.GoldbachExceptions.prime_signal_zero
+#print axioms Horizon.GoldbachExceptions.central_theta_lower
+#print axioms Horizon.GoldbachExceptions.eventually_central_theta
+#print axioms Horizon.GoldbachExceptions.central_theta_upper
+#print axioms Horizon.GoldbachExceptions.eventually_prime_mass_lower
+#print axioms Horizon.GoldbachExceptions.eventually_exception_subset
+#print axioms Horizon.GoldbachExceptions.dyadic_of_target
+#print axioms Horizon.GoldbachExceptions.dyadic_goldbach_of_published_inputs
+#check Horizon.GoldbachExceptions.dyadic_goldbach_of_published_inputs
+#print Horizon.GoldbachExceptions.GoldbachException
+#print Horizon.GoldbachExceptions.exceptions
+#print Horizon.UniformSpectrum.PrimitiveGRH
+#print Horizon.PracharBridge.PracharIntegralRestricted
+#print Horizon.PublishedStructure.BSGTwoSet
+#print Horizon.PublishedStructure.SandersProperGAP

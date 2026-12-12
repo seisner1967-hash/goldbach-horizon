@@ -1,0 +1,7 @@
+import HorizonProgressionSmooth
+#print axioms Horizon.ProgressionSmooth.interval_class_card_le
+#print axioms Horizon.ProgressionSmooth.weightedClass_boundary
+#print axioms Horizon.ProgressionSmooth.centered_perturbation
+#print axioms Horizon.ProgressionSmooth.multiplier_envelope_bound
+#print axioms Horizon.ProgressionSmooth.nonprincipal_sequence_bound
+#print axioms Horizon.ProgressionSmooth.finite_main_two_budget

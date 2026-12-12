@@ -1,0 +1,14 @@
+import HorizonUniformDerivatives
+
+#print axioms Horizon.UniformDerivatives.transition_deriv_zero
+#print axioms Horizon.UniformDerivatives.transition_deriv_bound
+#print axioms Horizon.UniformDerivatives.transition_bound_three
+#print axioms Horizon.UniformDerivatives.affine_deriv
+#print axioms Horizon.UniformDerivatives.affine_transition_bound
+#print axioms Horizon.UniformDerivatives.product_deriv_bound
+#print axioms Horizon.UniformDerivatives.ofReal_iteratedDeriv
+#print axioms Horizon.UniformDerivatives.multiplier_deriv_bound
+#print axioms Horizon.UniformDerivatives.multiplier_plateau_deriv
+#print axioms Horizon.UniformDerivatives.multiplier_deriv_l1
+#print axioms Horizon.UniformDerivatives.uniform_window_budgets
+#print axioms Horizon.UniformDerivatives.smooth_character_window_uniform

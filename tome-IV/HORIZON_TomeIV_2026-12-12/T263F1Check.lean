@@ -1,0 +1,23 @@
+import HorizonDirichletBlocks
+#print axioms Horizon.Frequency.abel_finite
+#print axioms Horizon.Frequency.energy_nonneg
+#print axioms Horizon.Frequency.energy_add_le
+#print axioms Horizon.Frequency.energy_mul_const_le
+#print axioms Horizon.Frequency.energy_sum_le
+#print axioms Horizon.Frequency.energy_sum_uniform
+#print axioms Horizon.Frequency.abel_energy_le
+#print axioms Horizon.Frequency.abel_short_block
+#print axioms Horizon.Frequency.phase_norm
+#print axioms Horizon.Frequency.phase_add
+#print axioms Horizon.Frequency.phase_int
+#print axioms Horizon.Frequency.phase_sub_one_le
+#print axioms Horizon.Frequency.phase_shift_diff_le
+#print axioms Horizon.Frequency.dirichlet_phase_step
+#print axioms Horizon.Frequency.phase_stride_eq
+#print axioms Horizon.Frequency.phase_slow_diff
+#print axioms Horizon.Frequency.block_reconstruct
+#print axioms Horizon.Frequency.block_local_injective
+#print axioms Horizon.Frequency.slow_block_energy
+#print axioms Horizon.Frequency.slow_blocks_energy
+#print axioms Horizon.Frequency.block_index_card_le
+#print axioms Horizon.Frequency.block_index_card_mul_le

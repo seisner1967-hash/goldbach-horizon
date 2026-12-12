@@ -1,0 +1,29 @@
+import HorizonWindowEnergy
+
+#print axioms Horizon.PopulationFreeze.boundary_card
+#print axioms Horizon.PopulationFreeze.central_change
+#print axioms Horizon.PopulationFreeze.crossing_lower
+#print axioms Horizon.PopulationFreeze.cube_spacing
+#print axioms Horizon.PopulationFreeze.crossing_card
+#print axioms Horizon.PopulationFreeze.lost_rough_factor
+#print axioms Horizon.PopulationFreeze.rough_mono
+#print axioms Horizon.PopulationFreeze.changed_prime_subset
+#print axioms Horizon.PopulationFreeze.changed_semi_subset
+#print axioms Horizon.PopulationFreeze.changed_prime_card
+#print axioms Horizon.PopulationFreeze.changed_semi_card
+#print axioms Horizon.PopulationFreeze.population_subset_range
+#print axioms Horizon.PopulationFreeze.indicator_corr
+#print axioms Horizon.PopulationFreeze.reflected_compact_budget
+#print axioms Horizon.PopulationFreeze.freeze_population_sq
+#print axioms Horizon.WindowEnergy.pairCount_mono
+#print axioms Horizon.WindowEnergy.additiveEnergy_mono
+#print axioms Horizon.WindowEnergy.pairCount_cell
+#print axioms Horizon.WindowEnergy.pairCount_partition_le
+#print axioms Horizon.WindowEnergy.energy_partition_le
+#print axioms Horizon.WindowEnergy.card_partition
+#print axioms Horizon.WindowEnergy.cardinal_fourth_le
+#print axioms Horizon.WindowEnergy.window_energy_combine
+#print axioms Horizon.WindowEnergy.frozen_real_threshold
+#print axioms Horizon.WindowEnergy.signed_cell_bound
+#print axioms Horizon.WindowEnergy.moving_window_energy
+#print axioms Horizon.WindowEnergy.grid_window
