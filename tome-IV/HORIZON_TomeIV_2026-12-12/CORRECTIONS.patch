@@ -1,0 +1,89 @@
+--- original/HorizonFourier.lean	2026-12-10 19:17:58.000000000 +0100
++++ corrige/HorizonFourier.lean	2026-12-10 19:35:35.582847247 +0100
+@@ -119,11 +119,9 @@
+     exact hr
+   · intro x hx
+     have hp := (hK _ (mem_filter.mp hx).2).1
+-    simp only []
+     omega
+   · intro r hr
+     have hb := (hK r hr).2
+-    simp only []
+     omega
+   · intro x hx
+     have hp := (hK _ (mem_filter.mp hx).2).1
+@@ -156,7 +154,6 @@
+       apply sum_congr rfl
+       intro r hr
+       have hb := (hK r hr).2
+-      simp only []
+       rw [show a-(r+b)+b+z=a+z-r by omega]
+ 
+ /-- General finite reflection, using the upstream DFT contraction directly.
+@@ -208,9 +205,8 @@
+         simp only [Nat.mul_add, ←Nat.add_assoc]
+         exact entry K f h a (q*(H-1-j)) (q*k) (hb j)
+       _ = _ := by simp [nsmul_eq_mul]
+-  have hin : Set.InjOn (fun k : ℕ => H-1+k) (range H : Set ℕ) := by
+-    intro i hi j hj hh
+-    omega
++  have hin : Set.InjOn (fun k : ℕ => H-1+k) (range H : Set ℕ) :=
++    fun _ _ _ _ hh => Nat.add_left_cancel hh
+   have hsub : (range H).image (fun k => H-1+k) ⊆ range (4*H) := by
+     intro u hu
+     obtain ⟨k,hk,rfl⟩ := mem_image.mp hu
+--- original/HorizonNormalization.lean	2026-12-10 19:18:42.000000000 +0100
++++ corrige/HorizonNormalization.lean	2026-12-10 19:36:17.226244497 +0100
+@@ -22,8 +22,8 @@
+     have hpr : (2 : ℝ) < (p : ℝ) := by exact_mod_cast hp.2
+     have hp0 : (0 : ℝ) < p := by linarith
+     have hp1 : (0 : ℝ) < (p : ℝ)-1 := by linarith
+-    have hsq : (p : ℝ)^2 ≤ 4*((p : ℝ)-1)^2 := by nlinarith
+-      [mul_nonneg (show 0 ≤ (p : ℝ)-2 by linarith) (show 0 ≤ 3*(p : ℝ)-2 by linarith)]
++    have hsq : (p : ℝ)^2 ≤ 4*((p : ℝ)-1)^2 := by
++      nlinarith [mul_nonneg (show 0 ≤ (p : ℝ)-2 by linarith) (show 0 ≤ 3*(p : ℝ)-2 by linarith)]
+     rw [show 4*(1/(p : ℝ)^2)=4/(p : ℝ)^2 by ring]
+     exact (div_le_div_iff₀ (by positivity : 0 < ((p : ℝ)-1)^2) (by positivity : 0 < (p : ℝ)^2)).2 (by linarith)
+   · positivity
+@@ -61,7 +61,8 @@
+ theorem allFactor_le_twin (p : ℕ) : allFactor p ≤
+     (if p.Prime ∧ 2 < p then 1 - 1 / ((p : ℝ)-1)^2 else 1) := by
+   unfold allFactor
+-  split_ifs <;> try rfl <;> try linarith [show 0 ≤ 1 / ((p : ℝ)-1)^2 by positivity]
++  have hx : 0 ≤ 1 / ((p : ℝ)-1)^2 := by positivity
++  split_ifs <;> first | exact le_rfl | linarith | (exfalso; omega)
+ 
+ /-- Product over 0,…,n+2, i.e. nontrivial factors from 3 to n+2. -/
+ theorem allFactor_telescopes (n : ℕ) :
+@@ -74,9 +75,11 @@
+     unfold allFactor
+     rw [if_pos (by omega : 2 < n+3)]
+     push_cast
+-    have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
++    rw [show (n : ℝ) + 3 - 1 = (n : ℝ) + 2 by ring]
++    have h1 : (n : ℝ) + 1 ≠ 0 := by positivity
++    have h2 : (n : ℝ) + 2 ≠ 0 := by positivity
+     field_simp
+-    <;> ring
++    ring
+ 
+ theorem twin_partial_ge_half (n : ℕ) :
+     (1/2 : ℝ) ≤ ∏ p ∈ range (n+3),
+@@ -95,7 +98,7 @@
+   exact twin_factors_multipliable.hasProd
+ 
+ theorem twinConstant_ge_half : (1/2 : ℝ) ≤ twinConstant := by
+-  apply le_of_tendsto twin_hasProd.tendsto_prod_nat
++  apply ge_of_tendsto twin_hasProd.tendsto_prod_nat
+   filter_upwards [eventually_ge_atTop (3 : ℕ)] with n hn
+   simpa only [Nat.sub_add_cancel hn] using twin_partial_ge_half (n-3)
+ 
+@@ -103,7 +106,7 @@
+   classical
+   have hp : (1 : ℝ) ≤ ∏ p ∈ N.divisors.filter (fun p => p.Prime ∧ 2 < p),
+       ((p : ℝ)-1)/((p : ℝ)-2) := by
+-    apply Finset.one_le_prod
++    apply Finset.one_le_prod₀
+     intro p hp
+     have h : (2 : ℝ) < p := by exact_mod_cast (Finset.mem_filter.mp hp).2.2
+     exact (le_div_iff₀ (by linarith)).mpr (by linarith)

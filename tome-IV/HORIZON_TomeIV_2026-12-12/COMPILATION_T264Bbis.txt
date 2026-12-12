@@ -1,0 +1,63 @@
+Compilation T264-B bis, 11/12/2026 (audit). Base T264-B compilée (135 fichiers) identique octet pour octet ; seul lakefile.toml modifié (4 racines ajoutées).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont upstream/GrhGoldbachExceptionDensity.lean inchangé.
+
+Corrections (voir CORRECTIONS_T264Bbis.patch), aucun énoncé modifié :
+ HorizonFareyBins : aucune (compile tel quel).
+ HorizonSchwartzTransfer, compact_multiplier : 'fourier_fourierInv_eq' inconnu hors du namespace ;
+   qualifié en FourierTransform.fourier_fourierInv_eq (champ de classe, que WienerIkehara.lean
+   atteint par 'open FourierTransform').
+ HorizonDampedModel, fullModel_damped_hasSum : deux 'dsimp only' sans effet supprimés
+   (erreur « dsimp made no progress », buts déjà bêta-réduits).
+
+Remarque (non appliquée) : l'import Mathlib.NumberTheory.LSeries.WienerIkehara est superflu ;
+HorizonSchwartzTransfer compile aussi sans lui (HasCompactSupport.toSchwartzMap est dans
+SchwartzSpace/Basic, importé via SchwartzSpace/Fourier).
+
+== lake env lean (modules nouveaux, après correction) ==
+HorizonFareyBins : code 0
+HorizonSchwartzTransfer : code 0
+HorizonDampedModel : code 0
+
+== lake build ==
+Build completed successfully (18350 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker (modules nouveaux) ==
+HorizonFareyBins : code 0
+HorizonSchwartzTransfer : code 0
+HorizonDampedModel : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (19 déclarations, T264BbisCheck.lean) ==
+'Horizon.Farey.distBin_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Farey.reciprocal_bin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Farey.harmonic_bin_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Farey.oneSide_reciprocal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Farey.twoSides_reciprocal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Farey.cross_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Farey.gap_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Farey.damped_chord_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothTransfer.phase_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothTransfer.compact_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothTransfer.fourier_phase_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothTransfer.multiplier_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothTransfer.multiplier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothTransfer.compact_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.DampedModel.phase_nat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.DampedModel.wave_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.DampedModel.finite_geom_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.DampedModel.fullModel_damped_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.DampedModel.fullModel_damped_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python (python3 -I test_T264Bbis.py) ==
+separation_exact 147693
+side_bins_exact 147693
+harmonic_bound_exact 4656
+gap_stable_exact 3000
+chord_float 2000
+resonance_float 2000
+transfer_float 40
+geom_float 100
+total 307182
+Sortie identique à TEST_T264Bbis.txt.

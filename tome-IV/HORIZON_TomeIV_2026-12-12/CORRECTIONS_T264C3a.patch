@@ -1,0 +1,43 @@
+--- a/HorizonRamanujanL1.lean
++++ b/HorizonRamanujanL1.lean
+@@ -133,9 +133,14 @@
+ theorem divisor_factor_sum (D : ℕ) (f : ℕ → ℝ) :
+     (∑ n ∈ Icc 1 D, ∑ e ∈ n.divisors, f n) =
+       ∑ a ∈ Icc 1 D, ∑ b ∈ Icc 1 (D/a), f (a*b) := by
+-  rw [← Finset.sum_finset_product (divisorPairs D) (Icc 1 D) Nat.divisors (mem_divisorPairs_rows D),
+-    ← Finset.sum_finset_product (factorPairs D) (Icc 1 D) (fun a => Icc 1 (D/a)) (mem_factorPairs_rows D)]
+-  apply sum_bij' (fun p _ => (p.2,p.1/p.2)) (fun p _ => (p.1*p.2,p.1))
++  have h1 : (∑ n ∈ Icc 1 D, ∑ e ∈ n.divisors, f n) = ∑ p ∈ divisorPairs D, f p.1 :=
++    (Finset.sum_finset_product (divisorPairs D) (Icc 1 D) Nat.divisors (mem_divisorPairs_rows D)
++      (f := fun p => f p.1)).symm
++  have h2 : (∑ a ∈ Icc 1 D, ∑ b ∈ Icc 1 (D/a), f (a*b)) = ∑ p ∈ factorPairs D, f (p.1*p.2) :=
++    (Finset.sum_finset_product (factorPairs D) (Icc 1 D) (fun a => Icc 1 (D/a)) (mem_factorPairs_rows D)
++      (f := fun p => f (p.1*p.2))).symm
++  rw [h1, h2]
++  refine sum_bij' (fun p _ => (p.2,p.1/p.2)) (fun p _ => (p.1*p.2,p.1)) ?_ ?_ ?_ ?_ ?_
+   · intro p hp
+     obtain ⟨hn,he⟩ := (mem_divisorPairs_rows D p).mp hp
+     have hnp := (mem_Icc.mp hn).1
+--- a/HorizonSingularBridge.lean
++++ b/HorizonSingularBridge.lean
+@@ -150,7 +150,10 @@
+   unfold Horizon.ChannelMain.truncatedSingular GoldbachDensity.truncatedSingular
+   push_cast
+   change (∑ d ∈ Icc 1 D, coeff N d) = _
+-  exact h
++  rw [h]
++  apply sum_congr rfl
++  intro s _
++  split_ifs <;> simp
+ 
+ /-- The certified Rankin error is now a bound on the historical truncation. -/
+ theorem truncatedSingular_finite_error {eps : ℝ} (heps : 0 < eps) :
+@@ -217,7 +220,7 @@
+   apply sum_le_sum
+   intro s hsm
+   split_ifs with h
+-  · simp only [sub_self, abs_zero, mul_zero]; positivity
++  · simp only [localProduct, sub_self, abs_zero, mul_zero]; positivity
+   · rw [sub_zero]
+     exact mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt (by exact_mod_cast (not_le.mp h).le)) (abs_nonneg _)
+ 

@@ -1,0 +1,63 @@
+Compilation T264-A, 11/12/2026 (audit). Base T263-F3 (40 modules + manifeste + upstream/) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+Corrections (voir CORRECTIONS_T264A.patch), aucun énoncé modifié :
+ HorizonGlobalNorm : import HorizonFullModelNorm ajouté (absent de la chaîne) ; 'residual' qualifié (conflit avec _root_.residual de Mathlib).
+ HorizonChannelMass : 'dsimp only' avant deux rw (projections (p,a).1 non réduites) ; 'push_cast at h' (cast ↑3) ; mul_le_mul_right₀ inexistant remplacé par le_of_mul_le_mul_right.
+
+== lake build ==
+Build completed successfully (18336 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+HorizonRamanujanCoprime : code 0
+HorizonPracharInterface : code 0
+HorizonStrideModel : code 0
+HorizonAllStarts : code 0
+HorizonQuarterSieve : code 0
+HorizonQuarterPrefix : code 0
+HorizonQuarterArithmetic : code 0
+HorizonPrefixAssembly : code 0
+HorizonFullModelNorm : code 0
+HorizonDyadicCover : code 0
+HorizonPrimeDefect : code 0
+HorizonFourWindowPrefix : code 0
+HorizonDivisorGrowth : code 0
+HorizonAbelEnergy : code 0
+HorizonDirichletBlocks : code 0
+HorizonBlockAssembly : code 0
+HorizonFrequencyPrachar : code 0
+HorizonSmoothEnergy : code 0
+HorizonLocalReflection : code 0
+HorizonFrozenSupport : code 0
+HorizonGlobalNorm : code 0
+HorizonChannelMass : code 0
+
+== Axiomes (17 déclarations) ==
+'Horizon.Global.chebConst_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.mangoldtC_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.mangoldtC_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.mangoldt_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.residual_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.smoothed_residual_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.reflected_residual_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.mem_factorPairs_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.mem_divisorPairs_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.factorPairs_left_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.mangoldt_Icc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.factorPairs_weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.prime_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.rough_factor_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.semi_mass_log_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.semi_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Global.channelIndicator_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python ==
+total 4949

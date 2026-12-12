@@ -1,0 +1,33 @@
+--- a/HorizonUniformSpectrum.lean
++++ b/HorizonUniformSpectrum.lean
+@@ -37,8 +37,8 @@
+   simp only [mangoldtC, damp, mangoldtWeight, neg_div, Complex.ofReal_mul]
+ 
+ theorem fourier_phase (n : ℕ) (t : ℝ) :
+-    AddCircle.fourier (n : ℤ) (t : AddCircle (1 : ℝ)) = phase ((n : ℝ)*t) := by
+-  rw [AddCircle.fourier_coe_apply, phase]
++    fourier (n : ℤ) (t : AddCircle (1 : ℝ)) = phase ((n : ℝ)*t) := by
++  rw [fourier_coe_apply, phase]
+   congr 1
+   push_cast
+   ring
+@@ -175,7 +175,7 @@
+     rw [twist_eq_of_circle _ hcircle]
+     simpa only [twistSeries, damp_pow] using hf
+   have hqlog := Real.log_le_log hq (hqX.trans (Real.sqrt_le_self_iff.mpr (Or.inr (by linarith : 1 ≤ X))))
+-  have hterm := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (add_le_add le_rfl hqlog) (Real.exp_pos 6).le) (show 0 ≤ X/(D : ℝ) by positivity)
++  have hterm := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (add_le_add (le_refl (1 : ℝ)) hqlog) (Real.exp_pos 6).le) (show 0 ≤ X/(D : ℝ) by positivity)
+   have hoff := mul_le_mul_of_nonneg_left hqX (show 0 ≤ 2*(D : ℝ) by positivity)
+   rw [twist_residual_split D X alpha (by linarith)]
+   calc
+--- a/HorizonWeightLocal.lean
++++ b/HorizonWeightLocal.lean
+@@ -45,7 +45,7 @@
+   have he : (n : ℝ)/(X : ℝ)-((n+q : ℕ) : ℝ)/(X : ℝ) = -((q : ℝ)/(X : ℝ)) := by
+     push_cast
+     ring
+-  rw [he,abs_neg,abs_of_nonneg (by positivity)] at h
++  rw [he,abs_neg,abs_of_nonneg (show (0 : ℝ) ≤ (q : ℝ)/(X : ℝ) by positivity)] at h
+   rw [scaledWeight,scaledWeight,← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs]
+   exact h.trans_eq (by ring)
+ 

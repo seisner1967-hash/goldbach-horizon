@@ -1,0 +1,58 @@
+Compilation T264-C2c, 11/12/2026 (audit). Base T264-C2b compilée (192 fichiers) identique octet pour octet ; seul lakefile.toml modifié (3 racines ajoutées).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont inchangé (SHA256 cdd98688…).
+
+Corrections (voir CORRECTIONS_T264C2c.patch), internes aux preuves, aucun énoncé modifié :
+ HorizonMixedDecay : aucune (compile tel quel).
+ HorizonTransitionBudget
+  - band_integral_le : hi1.add hi2 est intégrable sous forme Pi (f+g) alors que le but porte la somme
+    ponctuelle ; intégrabilité déclarée sous forme ponctuelle (hi12) avant integral_add.
+  - budget_scale : 'rw [← inv_pow, …]' dans le mauvais sens ; 'rw [inv_pow, …]'.
+
+== lake env lean (modules nouveaux, après correction) ==
+HorizonMixedDecay : code 0
+HorizonTransitionBudget : code 0
+
+== lake build ==
+Build completed successfully (18390 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker (modules nouveaux) ==
+HorizonMixedDecay : code 0
+HorizonTransitionBudget : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (14 déclarations, T264C2cCheck.lean) ==
+'Horizon.MixedDecay.inverse_decay_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.MixedDecay.mixed_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.MixedDecay.mixed_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.MixedDecay.scaled_decay_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.MixedDecay.scaled_decay_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.MixedDecay.mixed_envelope_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.MixedDecay.smooth_character_window_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.TransitionBudget.window_deriv_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.TransitionBudget.multiplier_deriv_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.TransitionBudget.interval_indicator_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.TransitionBudget.interval_indicator_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.TransitionBudget.band_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.TransitionBudget.derivative_band_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.TransitionBudget.budget_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Relevé pour C2d (borne ponctuelle uniforme, Mathlib fc4f59e5) ==
+norm_iteratedFDeriv_mul_le (Analysis/Calculus/ContDiff/Bounds.lean, l. 273) : Leibniz en norme.
+iteratedDeriv_comp_const_mul (l. 399), iteratedDeriv_comp_add_const (l. 464), iteratedDeriv_comp_neg (l. 403),
+iteratedDeriv_comp_const_sub (l. 475) dans Analysis/Calculus/IteratedDeriv/Lemmas.lean : chaîne affine.
+HasCompactSupport.exists_bound_of_continuous (to_additive, Analysis/Normed/Group/Bounded.lean l. 101) :
+borne des dérivées k ≥ 1 de Real.smoothTransition (nulles hors de [0,1]).
+
+== Tests Python (python3 -I test_T264C2c.py) ==
+mixed_scalar_exact 15000
+scaled_kernel_exact 15000
+cubic_exact 15000
+budget_scale_exact 10000
+band_integral_exact 30000
+band_gain_exact 30000
+parameters_exact 100
+truncated_kernel_exact 2000
+total 117100
+Sortie identique à TEST_T264C2c.txt.

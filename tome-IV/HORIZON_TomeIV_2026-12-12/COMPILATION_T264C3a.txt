@@ -1,0 +1,80 @@
+Compilation T264-C3a, 11/12/2026 (audit). Base T264-C2f compilée (227 fichiers) identique octet pour octet ; seul lakefile.toml modifié (3 racines ajoutées).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont inchangé (SHA256 cdd98688…). Déclarations amont utilisées, toutes publiques : squarefree_ramanujan_sum
+(l. 4586), weighted_euler_bound (l. 3565), weighted_singular_sum (l. 3630), truncated_singular_error (l. 3646),
+singular_product_lower (l. 3493), norm_moebius_le (l. 4854), modulusOf, localProduct, primesThrough, localTerm,
+rationalPhase, truncatedSingular. Les lemmes amont privés totient_primeSupport et sum_moduli_by_support sont
+redémontrés dans Horizon.SingularBridge (attribution Apache-2.0 en tête du module) ; aucune collision de noms.
+
+Corrections (voir CORRECTIONS_T264C3a.patch), toutes internes aux preuves, aucun énoncé modifié :
+ HorizonRamanujanL1, divisor_factor_sum :
+  - réécriture inverse de Finset.sum_finset_product impossible (unification d'ordre supérieur ?f (c,a) contre f n) ;
+    deux 'have' avec f explicite, puis rw.
+  - 'apply sum_bij'' reportait hi/hj (dont dépendent left_inv/right_inv) en fin de liste ; 'refine … ?_ ?_ ?_ ?_ ?_'
+    conserve l'ordre des puces.
+ HorizonSingularBridge
+  - truncatedSingular_eq_upstream : push_cast ne fait pas traverser le cast ℝ→ℂ à travers un 'if' ;
+    conclusion par sum_congr + split_ifs.
+  - wider_rankin_error : simp ne déplie pas localProduct ; ajouté à la liste.
+
+== lake env lean (modules nouveaux, après correction) ==
+HorizonRamanujanL1 : code 0
+HorizonSingularBridge : code 0
+
+== lake build ==
+Build completed successfully (18412 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker (modules nouveaux) ==
+HorizonRamanujanL1 : code 0
+HorizonSingularBridge : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (24 déclarations, T264C3aCheck.lean) ==
+'Horizon.RowBudget.full_class_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.shiftedRow_add_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.reflected_divisor_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.antidiagonal_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.shiftedRow_l1_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.rowWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.divisor_factor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.harmonic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.divisor_count_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.divisor_harmonic_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.rowWeight_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.rowWeight_div_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.RowBudget.finite_main_log_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularBridge.rationalPhase_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularBridge.positive_ramanujan_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularBridge.totient_primeSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularBridge.coeff_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularBridge.coeff_nonSquarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularBridge.sum_moduli_by_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularBridge.truncatedSingular_eq_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularBridge.truncatedSingular_finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularBridge.truncatedSingular_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularBridge.supportTrunc_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularBridge.wider_rankin_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Relevé pour C3b ==
+twinConstant est un tprod (HorizonSingularSeries.lean l. 8) ; twin_hasProd (HorizonNormalization.lean) est déjà
+certifié et utilisé via HasProd.tendsto_prod_nat dans twinConstant_ge_half.
+
+== Tests Python (python3 -I test_T264C3a.py) ==
+full_classes 18604
+reflected_classes 4680
+row_L1 900
+signed_period 900
+reduced_weight 900
+divisor_pairs_count 300
+divisor_pairs_harmonic 300
+divisor_count_budget 300
+divisor_harmonic_budget 300
+squarefree_coeff 8080
+product_expansion 500
+two_cutoff_bridge 1800
+tail_triangle 1800
+rankin_squared 1800
+finite_positive 250
+total 41414
+Sortie identique à TEST_T264C3a.txt.

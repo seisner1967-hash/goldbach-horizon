@@ -1,0 +1,47 @@
+Compilation T264-C2a, 11/12/2026 (audit). Base T264-C1 compilée (174 fichiers) identique octet pour octet ; seul lakefile.toml modifié (2 racines ajoutées).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont inchangé (SHA256 cdd98688…). Déclarations amont utilisées ou citées, toutes publiques :
+sequenceTwist_changeLevel (l. 5189), badMass_bound (l. 5108), charCoefficient_inversion (l. 3722),
+progression_error_of_character_error (l. 123).
+
+Corrections (voir CORRECTIONS_T264C2a.patch) :
+ weightedClass_boundary : 'rw [sum_filter]' réécrivait le mauvais membre ; remplacé par 'rw [← sum_filter]'.
+ finite_main_two_budget : 'truncatedSingular' ambigu (GoldbachDensity.truncatedSingular de l'amont, ouvert,
+   contre ChannelMain.truncatedSingular) ; qualifié en Horizon.ChannelMain.truncatedSingular, la version
+   complexe de finite_main_error_le. Correction touchant le texte d'un énoncé : levée d'ambiguïté, sens inchangé.
+
+== lake env lean HorizonProgressionSmooth.lean (après correction) ==
+code 0
+
+== lake build ==
+Build completed successfully (18376 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker ==
+HorizonProgressionSmooth : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (6 déclarations, T264C2aCheck.lean) ==
+'Horizon.ProgressionSmooth.interval_class_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ProgressionSmooth.weightedClass_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ProgressionSmooth.centered_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ProgressionSmooth.multiplier_envelope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ProgressionSmooth.nonprincipal_sequence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ProgressionSmooth.finite_main_two_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Relevé pour C3 (amont, sans compilation nouvelle) ==
+localTerm n p = 1/(p-1) si p | n, sinon -1/(p-1)^2 (l. 3478) : c'est μ(p)²c_p(n)/φ(p)².
+GoldbachDensity.truncatedSingular n P (l. 3627) = somme multiplicative sur les d ≤ P sans facteur carré.
+truncated_singular_error (l. 3646) : |∏_{p≤P}(1+localTerm n p) − truncatedSingular n P| ≤ C·n^ε/√P.
+singular_product_lower (l. 3493), truncated_singular_positive (l. 3668 ; exige n ≤ P^4).
+
+== Tests Python (python3 -I test_T264C2a.py) ==
+interval_class 4000
+weighted_boundary 1500
+centered_perturbation 9439
+ramanujan_row 10100
+divisor_sum 200
+two_budget 250
+semiprime_class 2878
+total 28367
+Sortie identique à TEST_T264C2a.txt.

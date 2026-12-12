@@ -1,0 +1,77 @@
+Compilation T264-B ter, 11/12/2026 (audit). Base T264-B bis compilée (145 fichiers) identique octet pour octet ; seul lakefile.toml modifié (6 racines ajoutées).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont upstream/GrhGoldbachExceptionDensity.lean inchangé.
+
+Corrections (voir CORRECTIONS_T264Bter.patch), aucun énoncé modifié :
+ HorizonArcKernel, damped_inverse_le : simp only réécrivait (1-r·e(t))⁻¹ en 1/(1-r·e(t)) avant
+   norm_inv ; ajout de norm_div, norm_one dans la même liste.
+ HorizonArcGeometry, off_reciprocal_le :
+   - '| |t p| - |t p'| |' (2 occurrences) non analysable par le parseur ; écrit '|(|t p| - |t p'|)|' ;
+   - '|t p-t p'|*(' lu comme le jeton '|*' ; espace ajoutée ;
+   - hM : 1 ≤ D^2 n'est pas un but de positivity ; remplacé par Nat.one_le_pow _ _ hD.
+ HorizonProfileBridge, model_profile_arc_compare : '(1:ℝ)≤s.1' lu comme la notation Mathlib '≤s'
+   (Graph.IsSpanningSubgraph) ; espaces ajoutées.
+ HorizonArcModelBound, HorizonCompactWeight : aucune.
+
+== lake env lean (modules nouveaux, après correction) ==
+HorizonArcKernel : code 0
+HorizonCompactWeight : code 0
+HorizonArcGeometry : code 0
+HorizonArcModelBound : code 0
+HorizonProfileBridge : code 0
+
+== lake build ==
+Build completed successfully (18362 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker (modules nouveaux) ==
+HorizonArcKernel : code 0
+HorizonArcGeometry : code 0
+HorizonArcModelBound : code 0
+HorizonCompactWeight : code 0
+HorizonProfileBridge : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (28 déclarations, T264BterCheck.lean) ==
+'Horizon.ArcKernel.exp_remainder_three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcKernel.exp_den_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcKernel.resonant_inverse_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcKernel.centered_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcKernel.phase_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcKernel.phase_chord_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcKernel.damped_inverse_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcGeometry.fullPair_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcGeometry.frac_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcGeometry.frac_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcGeometry.shifted_fraction_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcGeometry.centered_pair_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcGeometry.off_reciprocal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcModel.weight_norm_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcModel.off_model_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ArcModel.model_arc_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.W_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.W_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.W_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.g_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.g_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.damp_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.compact_weight_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ProfileBridge.arcZ_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ProfileBridge.arcZ_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ProfileBridge.reduced_mem_fullPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ProfileBridge.profile_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ProfileBridge.model_profile_arc_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python (python3 -I test_T264Bter.py) ==
+harmonic_bound_exact 2880
+center_and_gap_exact 52851
+bin_injection_exact 52851
+resonance_pair_exact 1102
+chord_float 3000
+kernel_float 3000
+remainder_float 3000
+resonant_error_float 3000
+model_truncated_profile_float 600
+model_full_profile_float 600
+total 122884
+Sortie identique à TEST_T264Bter.txt.

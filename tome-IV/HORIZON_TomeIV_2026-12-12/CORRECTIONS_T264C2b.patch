@@ -1,0 +1,110 @@
+--- a/HorizonSmoothWindow.lean
++++ b/HorizonSmoothWindow.lean
+@@ -74,7 +74,7 @@
+   have H : ∀ j : ℕ, ∃ G : SchwartzMap ℝ ℂ, (G : ℝ → ℂ) = iteratedDeriv j g := by
+     intro j
+     induction j with
+-    | zero => exact ⟨hs.toSchwartzMap hd, by simp only [iteratedDeriv_zero, HasCompactSupport.toSchwartzMap_toFun]⟩
++    | zero => exact ⟨hs.toSchwartzMap hd, by rw [iteratedDeriv_zero]; rfl⟩
+     | succ j ih =>
+       obtain ⟨G,hG⟩ := ih
+       refine ⟨SchwartzMap.derivCLM ℝ ℂ G, ?_⟩
+@@ -110,7 +110,8 @@
+ def decayKernel (t : ℝ) : ℝ := (1+|t|)^(- (2 : ℝ))
+ 
+ theorem decayKernel_integrable : Integrable decayKernel := by
+-  simpa only [decayKernel, Real.norm_eq_abs] using
++  unfold decayKernel
++  simpa only [Real.norm_eq_abs] using
+     (integrable_one_add_norm (E := ℝ) (μ := volume) (r := 2) (by norm_num))
+ 
+ /-- A polynomial envelope of degree one times cubic Fourier decay has an
+@@ -119,7 +120,7 @@
+     (h : ∀ t : ℝ, (1+|t|^3)*‖psi t‖ ≤ M) (t : ℝ) :
+     (1+|t|)*‖psi t‖ ≤ 4*M*decayKernel t := by
+   have hx : 0 < 1+|t| := by positivity
+-  rw [decayKernel, Real.rpow_neg hx.le, Real.rpow_natCast]
++  rw [decayKernel, Real.rpow_neg hx.le, Real.rpow_two]
+   rw [← div_eq_mul_inv]
+   apply (le_div_iff₀ (pow_pos hx 2)).2
+   have h1 := mul_le_mul_of_nonneg_right (cubic_comparison |t| (abs_nonneg t)) (norm_nonneg (psi t))
+--- a/HorizonCharacterEnvelope.lean
++++ b/HorizonCharacterEnvelope.lean
+@@ -44,13 +44,13 @@
+   have hy : 0 < Y := by linarith
+   let r := Real.exp (-1/Y)
+   have hr : 0 < r := Real.exp_pos _
+-  have hlt : r < 1 := Real.exp_lt_one_iff.mpr (by dsimp [r]; exact div_neg_of_neg_of_pos (by norm_num) hy)
++  have hlt : r < 1 := Real.exp_lt_one_iff.mpr (by exact div_neg_of_neg_of_pos (by norm_num) hy)
+   have hz : ‖r‖ < 1 := by simpa [Real.norm_eq_abs, abs_of_pos hr] using hlt
+   have hrpow (n : ℕ) : r^n = Real.exp (-(n : ℝ)/Y) := by
+     dsimp [r]; rw [← Real.exp_nat_mul]; congr 1; ring
+   let a : ℕ → ℝ := fun n => vonMangoldt n * r^n
+   have ha (n : ℕ) : a n = ‖mangoldtWeight Y n‖ := by rw [show a n = vonMangoldt n*r^n by rfl, hrpow, damped_norm]
+-  have hs : Summable a := by simpa only [ha] using mangoldtWeight_summable hY
++  have hs : Summable a := (mangoldtWeight_summable hY).congr (fun n => (ha n).symm)
+   have hg := hasSum_geometric_of_lt_one hr.le hlt
+   have hn := hasSum_coe_mul_geometric_of_norm_lt_one hz
+   have hc := hasSum_sum_range_mul_of_summable_norm (f := a) (g := fun n => r^n) hs.norm hg.summable.norm
+@@ -85,7 +85,7 @@
+   calc
+     _ = ((∑' n, a n)*(1-r)⁻¹)*(1-r) := by field_simp
+     _ ≤ _ := hh
+-    _ = Horizon.Global.chebConst*(r/(1-r)+1) := by field_simp; ring
++    _ = Horizon.Global.chebConst*(r/(1-r)+1) := by field_simp
+     _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add hratio le_rfl) Horizon.Global.chebConst_nonneg
+ 
+ theorem arcZ_re (Y t : ℝ) : (arcZ Y t).re = Y⁻¹ := by
+@@ -108,11 +108,7 @@
+   intro n
+   unfold charDamp mangoldtWeight phase
+   simp only [Complex.ofReal_mul, Complex.ofReal_exp]
+-  rw [show chi (n : ZMod q)*((vonMangoldt n : ℂ)*Complex.exp ((-(n : ℝ)/Y : ℝ) : ℂ))*
+-      Complex.exp (I*((2*Real.pi*((n : ℝ)*(-t/Y)) : ℝ) : ℂ)) =
+-      (chi (n : ZMod q)*(vonMangoldt n : ℂ)) *
+-      (Complex.exp ((-(n : ℝ)/Y : ℝ) : ℂ) *
+-        Complex.exp (I*((2*Real.pi*((n : ℝ)*(-t/Y)) : ℝ) : ℂ))) by ring,
++  rw [show ∀ (x y e₁ e₂ : ℂ), x*(y*e₁)*e₂ = x*y*(e₁*e₂) from fun x y e₁ e₂ => by ring,
+     ← Complex.exp_add]
+   congr 2
+   unfold arcZ
+@@ -152,8 +148,8 @@
+     have hdl : 0 < (d : ℝ) := Nat.cast_pos.mpr (NeZero.pos d)
+     have hdq : (d : ℝ) ≤ q := by exact_mod_cast Nat.le_of_dvd (NeZero.pos q) hd
+     apply hh.trans
+-    exact mul_le_mul_of_nonneg_left (add_le_add (Real.log_le_log (mul_pos hdl (by dsimp [T]; positivity))
+-      (mul_le_mul_of_nonneg_right hdq (by dsimp [T]; positivity))) (le_refl 2)) (mul_nonneg hC.le hU)
++    exact mul_le_mul_of_nonneg_left (add_le_add (Real.log_le_log (mul_pos hdl (by positivity))
++      (mul_le_mul_of_nonneg_right hdq (by positivity))) (le_refl 2)) (mul_nonneg hC.le hU)
+   rw [twist_arc_eq]
+   have H := nonprincipal_sequence_bound q hY w hw (C*U*L) hprim chi hchi
+   simpa only [sequenceTwist, smoothedTwist, w, mul_assoc, U, L, T, z] using H
+@@ -252,7 +248,7 @@
+   let g := windowMultiplier a b delta
+   let M := (∫ u : ℝ, ‖g u‖) + ((2*Real.pi)^3)⁻¹ * ∫ u : ℝ, ‖iteratedDeriv 3 g u‖
+   let A := badMass q Y+C*Real.sqrt Y*(Real.log ((q : ℝ)*(2+Y))+2)
+-  have hM : 0 ≤ M := by dsimp [M]; positivity [integral_nonneg (fun u : ℝ => norm_nonneg (g u)), integral_nonneg (fun u : ℝ => norm_nonneg (iteratedDeriv 3 g u))]
++  have hM : 0 ≤ M := by dsimp [M]; positivity [integral_nonneg (μ := volume) (fun u : ℝ => norm_nonneg (g u)), integral_nonneg (μ := volume) (fun u : ℝ => norm_nonneg (iteratedDeriv 3 g u))]
+   have hbad : 0 ≤ badMass q Y := tsum_nonneg fun n => by split_ifs <;> positivity [vonMangoldt_nonneg (n := n)]
+   have hq : (1 : ℝ) ≤ q := by exact_mod_cast NeZero.one_le (n := q)
+   have hlog := Real.log_nonneg (show (1 : ℝ) ≤ (q : ℝ)*(2+Y) by nlinarith)
+@@ -261,7 +257,7 @@
+     (windowMultiplier_smooth a b delta) (fun k _ => compact_derivatives_integrable g
+       (windowMultiplier_compact a b delta hd) (windowMultiplier_smooth a b delta) k)
+   have ht (t : ℝ) : ‖twistSeries (charDamp chi Y) (0-t/Y)‖ ≤ A*(1+|t|) := by
+-    simpa only [zero_sub, A] using h q chi hchi Y t hY
++    simpa only [zero_sub, neg_div, A] using h q chi hchi Y t hY
+   have H := linear_envelope_transfer (charDamp chi Y) (charDamp_summable chi Y hY) psi Y 0 A M hA hM ht hdecay
+   have hzero : phase 0 = 1 := by simp [phase]
+   simp only [mul_zero,hzero,mul_one,hpsi] at H
+--- a/HorizonCenteredCharacters.lean
++++ b/HorizonCenteredCharacters.lean
+@@ -83,7 +83,7 @@
+       _ = _ := by simp only [sum_const, card_univ, nsmul_eq_mul, hcard]
+   have he : (q.totient : ℂ)*(A : ℂ) - (V : ℂ) = ((q.totient : ℝ)*A-V : ℝ) := by push_cast; ring
+   rw [he, Complex.norm_real, Real.norm_eq_abs] at hs
+-  have hfactor : (q.totient : ℝ)*A-V = (q.totient : ℝ)*(A-V/(q.totient : ℝ)) := by field_simp; ring
++  have hfactor : (q.totient : ℝ)*A-V = (q.totient : ℝ)*(A-V/(q.totient : ℝ)) := by field_simp
+   rw [hfactor, abs_mul, abs_of_pos hphi] at hs
+   exact le_of_mul_le_mul_left hs hphi
+ 

@@ -1,0 +1,61 @@
+Compilation T263-F1, 11/12/2026 (audit). Base T263-E ter (30 modules + manifeste + upstream/) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+Corrections (voir CORRECTIONS_T263F1.patch), aucun énoncé modifié :
+ - 'partial' est un mot-clé réservé de Lean : définition renommée partialSum (16 occurrences, deux fichiers) ;
+ - block_local_injective : 'simp only [Prod.mk.injEq] at h' (terme non réduit après intro sur Function.Injective).
+
+== lake build ==
+Build completed successfully (18316 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+HorizonRamanujanCoprime : code 0
+HorizonPracharInterface : code 0
+HorizonStrideModel : code 0
+HorizonAllStarts : code 0
+HorizonQuarterSieve : code 0
+HorizonQuarterPrefix : code 0
+HorizonQuarterArithmetic : code 0
+HorizonPrefixAssembly : code 0
+HorizonFullModelNorm : code 0
+HorizonDyadicCover : code 0
+HorizonPrimeDefect : code 0
+HorizonFourWindowPrefix : code 0
+HorizonDivisorGrowth : code 0
+HorizonAbelEnergy : code 0
+HorizonDirichletBlocks : code 0
+
+== Axiomes (22 déclarations) ==
+'Horizon.Frequency.abel_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.energy_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.energy_mul_const_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.energy_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.energy_sum_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.abel_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.abel_short_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.phase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.phase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.phase_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.phase_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.phase_shift_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.dirichlet_phase_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.phase_stride_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.phase_slow_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.block_reconstruct' depends on axioms: [propext]
+'Horizon.Frequency.block_local_injective' depends on axioms: [propext]
+'Horizon.Frequency.slow_block_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.slow_blocks_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.block_index_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.block_index_card_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python ==
+total 131862

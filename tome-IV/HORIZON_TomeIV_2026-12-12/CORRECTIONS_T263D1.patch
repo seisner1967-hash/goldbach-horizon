@@ -1,0 +1,43 @@
+--- original/HorizonQuarterArithmetic.lean	2026-12-10 21:55:35.194451806 +0100
++++ corrige/HorizonQuarterArithmetic.lean	2026-12-10 21:53:52.942197512 +0100
+@@ -57,6 +57,7 @@
+   rw [scaledExcessProduct, excessProduct, ArithmeticFunction.prodPrimeFactors_apply hn0,
+     ArithmeticFunction.prodPrimeFactors_apply hn0, prod_div_distrib]
+   congr 1
++  rw [← Nat.cast_prod]
+   exact_mod_cast Nat.prod_primeFactors_of_squarefree hn
+ 
+ /-- Squarefree divisor expansion suffices: μ² vanishes elsewhere. -/
+@@ -66,7 +67,10 @@
+     ArithmeticFunction.IsMultiplicative.prodPrimeFactors localExcess
+   rw [← hm.prodPrimeFactors_one_add_of_squarefree hn]
+   have hphi : (n.totient : ℝ) = (n : ℝ)*
+-      ∏ p ∈ n.primeFactors, (1-(p : ℝ)⁻¹) := Nat.totient_eq_mul_prod_factors n
++      ∏ p ∈ n.primeFactors, (1-(p : ℝ)⁻¹) := by
++    have hq := congrArg (fun q : ℚ => (q : ℝ)) (Nat.totient_eq_mul_prod_factors n)
++    push_cast at hq
++    exact hq
+   have hpos : 0 < (n.totient : ℝ) := by exact_mod_cast Nat.totient_pos.mpr hn0
+   have hnR : (0 : ℝ) < n := by exact_mod_cast hn0
+   have hprod : (∏ p ∈ n.primeFactors, (1-(p : ℝ)⁻¹)) ≠ 0 := by
+@@ -111,6 +115,7 @@
+           1/(((n : ℝ)+1)*((n : ℝ)+2)) by field_simp <;> ring]
+       apply (div_le_div_iff₀ (by positivity) (by positivity)).2
+       nlinarith
++    rw [show (n : ℝ)+1+1 = (n : ℝ)+2 by ring]
+     linarith
+ 
+ /-- Uniform bound for every finite family of primes. -/
+@@ -124,10 +129,10 @@
+       have hB : p ≤ B := Finset.le_sup (f := id) hp
+       exact mem_image.mpr ⟨p-2, mem_range.mpr (by omega), by omega⟩
+     calc
+-      _ ≤ ∑ p ∈ (range B).image (fun j => j+2), 1/(p : ℝ)^2 :=
++      _ ≤ ∑ p ∈ (range B).image (fun j : ℕ => j+2), 1/((p : ℕ) : ℝ)^2 :=
+         sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => by positivity)
+       _ = ∑ j ∈ range B, 1/((j : ℝ)+2)^2 := by
+-        rw [sum_image (by intro a ha b hb hab; omega)]
++        rw [sum_image (fun a _ b _ hab => Nat.add_right_cancel hab)]
+         push_cast <;> rfl
+       _ ≤ _ := (reciprocal_square_range_le B).trans (by linarith [show 0 ≤ 1/((B : ℝ)+1) by positivity])
+   calc

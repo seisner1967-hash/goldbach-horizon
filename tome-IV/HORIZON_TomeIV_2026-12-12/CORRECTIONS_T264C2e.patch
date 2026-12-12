@@ -1,0 +1,34 @@
+--- a/HorizonSharpWindow.lean
++++ b/HorizonSharpWindow.lean
+@@ -138,8 +138,7 @@
+   have hHr : 0 < (H : ℝ) := by exact_mod_cast hH
+   have hnR : (u : ℝ)+(H : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+   unfold smoothMangoldt
+-  rw [window_zero _ _ _ _ (div_pos hHr hYr) (Or.inr (by rw [← add_div];
+-    exact div_le_div_of_nonneg_right hnR hYr.le)), mul_zero]
++  rw [window_zero _ _ _ _ (div_pos hHr hYr) (Or.inr (by rw [← add_div]; exact div_le_div_of_nonneg_right hnR hYr.le)), mul_zero]
+ 
+ /-- Boundary error for von Mangoldt, with no distribution assumption. -/
+ theorem sharp_smooth_point (Y l u H n : ℕ) (hY : 1 ≤ Y) (hH : 0 < H)
+@@ -200,8 +199,7 @@
+     intro n hn
+     push_cast
+     ring
+-  · intro n hn
+-    have h : u+H ≤ n := by simp only [mem_range,not_lt] at hn; omega
++  · have h : u+H ≤ n := by simp only [mem_range,not_lt] at hn; omega
+     have hz := smoothMangoldt_zero Y l u H n hY hH h
+     unfold smoothMangoldt at hz
+     have hzC : ((Λ n * window ((l : ℝ)/(Y : ℝ)) ((u : ℝ)/(Y : ℝ)) ((H : ℝ)/(Y : ℝ)) ((n : ℝ)/(Y : ℝ)) : ℝ) : ℂ) = 0 := by rw [hz]; simp
+--- a/HorizonSharpPrime.lean
++++ b/HorizonSharpPrime.lean
+@@ -84,8 +84,7 @@
+   rw [sum_filter,sum_filter,sum_div,← sum_sub_distrib]
+   apply sum_congr rfl
+   intro n hn
+-  by_cases h1 : n % d = b <;> by_cases h2 : n.Coprime d <;>
+-    simp only [h1,h2,if_true,if_false,one_mul,zero_mul,zero_div] <;> ring
++  split_ifs <;> ring
+ 
+ /-- Removing logarithmic weights by the certified monotone Abel lemma.
+ The prefix budget is explicit; this lemma is independent of GRH. -/

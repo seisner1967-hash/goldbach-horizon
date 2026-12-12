@@ -1,0 +1,49 @@
+--- original/HorizonRamanujanCoprime.lean	2026-12-10 20:56:05.315597110 +0100
++++ corrige/HorizonRamanujanCoprime.lean	2026-12-10 20:51:47.294003618 +0100
+@@ -64,7 +64,7 @@
+   have ha : x % m < m := Nat.mod_lt _ hm
+   have hb : 0 < m := hm
+   have hpoint (a : ℕ) : wave m a x = wave m (x % m) a * conj (wave m 0 a) := by
+-    simp only [wave_std, ZMod.natCast_mod, Nat.cast_zero, zero_mul,
++    simp only [wave_std, ZMod.natCast_mod, Nat.cast_zero, mul_zero, one_mul,
+       AddChar.map_zero_eq_one, map_one, mul_one, mul_comm]
+   simp_rw [hpoint]
+   rw [wave_orthogonal hm ha hb]
+@@ -104,7 +104,7 @@
+       apply sum_congr rfl
+       intro a _
+       exact (wave_rescale hm (hB d hd).1 (hB d hd).2 a x).symm
+-    _ = ∑ a ∈ A.image b, wave m a x := (sum_image hi).symm
++    _ = ∑ a ∈ A.image b, wave m a x := (sum_image (f := fun a => wave m a x) hi).symm
+     _ = _ := by rw [him, full_wave_sum m x hm]
+ 
+ /-- Möbius inversion in antidiagonal form; also valid for x = 0. -/
+--- original/HorizonStrideModel.lean	2026-12-10 20:56:05.315706148 +0100
++++ corrige/HorizonStrideModel.lean	2026-12-10 20:56:05.304081497 +0100
+@@ -119,10 +119,18 @@
+     calc
+       _ = ∑ _j ∈ range J, Complex.ofReal ((m : ℝ)/(m.totient : ℝ) - delta m D) :=
+         sum_congr rfl (fun j hj => strideModel_coprime m D _ hm (hc j hj))
+-      _ = _ := by simp [nsmul_eq_mul]
++      _ = _ := by rw [sum_const, card_range, nsmul_eq_mul]
+   rw [hs]
+   unfold Horizon.Prachar.prefixError
+   push_cast
+   ring
+ 
++/-- Ajout d'audit (10/12/2026) : la coprimalité du départ x suffit,
++car gcd(m, x+m(j+1)) = gcd(m, x). -/
++theorem reduced_stride_prefix_of_coprime (m D x J : ℕ) (hm : 0 < m) (hc : m.Coprime x) :
++    (∑ j ∈ range J, ((ArithmeticFunction.vonMangoldt (x+m*(j+1)) : ℂ) -
++      strideModel m D (x+m*(j+1)))) =
++    Complex.ofReal (Horizon.Prachar.prefixError m J x + (J : ℝ)*delta m D) :=
++  reduced_stride_prefix m D x J hm fun j _ => (Nat.coprime_add_mul_left_right m x (j+1)).2 hc
++
+ end Horizon.Ramanujan
+--- original/T263BCheck.lean	2026-12-10 20:56:05.316157912 +0100
++++ corrige/T263BCheck.lean	2026-12-10 20:56:05.304404688 +0100
+@@ -11,3 +11,4 @@
+ #print axioms Horizon.Ramanujan.strideModel_coprime
+ #print axioms Horizon.Ramanujan.reduced_stride_prefix
+ #print axioms Horizon.Prachar.prachar_at_scale
++#print axioms Horizon.Ramanujan.reduced_stride_prefix_of_coprime

@@ -1,0 +1,39 @@
+Compilation T264-B, 11/12/2026 (audit). Base T264-A (43 modules + manifeste + upstream/) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont upstream/GrhGoldbachExceptionDensity.lean inchangé (SHA256 cdd98688f629374c4635eb35f2ff636c49e0569a23d755d9e511e1027d73a1f4).
+Déclarations amont utilisées par HorizonLogArcs : toutes publiques (aucune 'private').
+
+Correction (voir CORRECTIONS_T264B.patch), aucun énoncé modifié :
+ HorizonLogArcs, preuve de additive_dirichlet_arc_log_bound (l. 126) : mul_le_mul attend
+ en quatrième argument 0 ≤ K*X^(3/4) (membre majorant de gauche), le candidat fournissait
+ 0 ≤ J*V. Remplacé par (mul_pos hK (Real.rpow_pos_of_pos hx _)).le.
+
+== lake build upstream.GrhGoldbachExceptionDensity (nouvelle racine) ==
+Build completed successfully (18251 jobs). 3 min 29 s.
+
+== lake env lean HorizonLogArcs.lean ==
+code 0 (après correction ; 2 erreurs à la même ligne avant).
+
+== lake build ==
+Build completed successfully (18342 jobs). Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker (modules nouveaux du graphe) ==
+HorizonLogArcs : code 0
+upstream.GrhGoldbachExceptionDensity : code 0
+(Les 43 modules de la base sont inchangés ; leurs rejeux figurent dans COMPILATION_T264A.txt et antérieurs.)
+
+== Axiomes (4 déclarations, T264BCheck.lean) ==
+'Horizon.LogArcs.additive_dirichlet_arc_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.LogArcs.rational_arc_log_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.LogArcs.totient_ratio_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.LogArcs.minor_profile_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python (python3 -I test_T264B.py) ==
+separation_exact 20757
+rank_exact 20757
+reciprocal_exact 537
+log_scalar_float 1000
+matching_kernel_float 500
+total 43551
+Sortie identique à TEST_T264B.txt.

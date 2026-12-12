@@ -1,0 +1,71 @@
+--- a/HorizonDensitySlices.lean	2026-12-11 17:17:18.043189468 +0100
++++ b/HorizonDensitySlices.lean	2026-12-11 17:17:18.044608651 +0100
+@@ -41,7 +41,8 @@
+   have hi' := mem_range.mp hi
+   have he : (i+1)*h ≤ H := (Nat.le_div_iff_mul_le hh).mp (by omega)
+   ext n
+-  simp only [cell,mem_filter,mem_range,mem_Ico,balancedLabel,balancedEnd]
++  simp only [cell,mem_filter,mem_range,mem_Ico]
++  simp only [balancedLabel,balancedEnd]
+   by_cases hl : i+1 = H/h
+   · rw [if_pos hl, show H/h-1=i by omega]
+     constructor
+@@ -97,7 +98,7 @@
+   have hb : (∑ i ∈ I, (cell (range H) lab i).card) = H := by
+     rw [card_partition (range H) I lab (fun n hn => balancedLabel_mem H h n hh hH),card_range]
+   obtain ⟨i,hi,hd⟩ := density_average I (fun i => (cell S lab i).card)
+-    (fun i => (cell (range H) lab i).card) S.card H hI (by rw [ha,hb])
++    (fun i => (cell (range H) lab i).card) S.card H hI (by rw [ha,hb]; exact le_of_eq (Nat.mul_comm _ _))
+   have hc : cell S lab i = S.filter (fun n => i*h ≤ n ∧ n < balancedEnd H h i) := by
+     ext n
+     simp only [cell,mem_filter]
+@@ -133,11 +134,11 @@
+       rw [← sum_filter]
+       simp
+     simp_rw [hcard]
+-    rw [← Finset.sum_product,← sum_filter,he]
++    rw [← Finset.sum_product (f := fun p => if p ∈ S then (1:ℕ) else 0),← sum_filter,he]
+     simp
+   obtain ⟨i,hi,hd⟩ := density_average I
+     (fun i => ((range H).filter (fun j => (i,j) ∈ S)).card) (fun _ => 1)
+-    S.card I.card hI (by rw [hs]; simp)
++    S.card I.card hI (by rw [hs]; simp only [sum_const,smul_eq_mul,mul_one]; exact le_of_eq (Nat.mul_comm _ _))
+   exact ⟨i,hi,by simpa using hd⟩
+ 
+ /-- Actual GAP slice in integer coordinates, assuming a proper parameterization. -/
+@@ -147,7 +148,7 @@
+       (↑(I ×ˢ range H) : Set (ι × ℕ))) :
+     ∃ i ∈ I,
+       (A ∩ (I ×ˢ range H).image (fun p => base p.1+q*(p.2:ℤ))).card ≤
+-      I.card * ((range H).filter (fun j => base i+q*(j:ℤ) ∈ A)).card := by
++      I.card * ((range H).filter (fun j : ℕ => base i+q*(j:ℤ) ∈ A)).card := by
+   let P := I ×ˢ range H
+   let f := fun p : ι × ℕ => base p.1+q*(p.2:ℤ)
+   let S := P.filter (fun p => f p ∈ A)
+@@ -167,7 +168,7 @@
+   rw [himage] at hc
+   obtain ⟨i,hi',hd⟩ := dense_slice I H S hI hs
+   have hf : (range H).filter (fun j => (i,j) ∈ S) =
+-      (range H).filter (fun j => base i+q*(j:ℤ) ∈ A) := by
++      (range H).filter (fun j : ℕ => base i+q*(j:ℤ) ∈ A) := by
+     ext j
+     simp only [S,P,f,mem_filter,mem_product,hi',true_and]
+     tauto
+--- a/HorizonDenseTranslate.lean	2026-12-11 17:17:18.043214930 +0100
++++ b/HorizonDenseTranslate.lean	2026-12-11 17:17:18.044629871 +0100
+@@ -34,6 +34,7 @@
+     let V := T.filter (fun t => t+b ∈ A)
+     have hi : Set.InjOn (fun t : ℤ => t+b) (↑V : Set ℤ) := by
+       intro t ht u hu he
++      have he' : t+b = u+b := he
+       omega
+     have he : V.image (fun t => t+b) = A := by
+       ext a
+@@ -93,6 +94,7 @@
+     intro k hk j hj he
+     have h1 := hmin k hk
+     have h2 := hmin j hj
++    have he' : k-k0 = j-k0 := he
+     omega
+   refine ⟨card_image_of_injOn hi,?_⟩
+   intro j hj

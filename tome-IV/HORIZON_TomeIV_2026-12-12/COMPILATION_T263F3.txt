@@ -1,0 +1,53 @@
+Compilation T263-F3, 11/12/2026 (audit). Base T263-F2 (37 modules + manifeste + upstream/) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+Correction unique (voir CORRECTIONS_T263F3.patch), aucun énoncé modifié :
+ - 'λ' est un mot-clé de Lean 4 (synonyme de 'fun') : variable renommée 'lam' (23 occurrences, deux fichiers). Aucune autre modification.
+
+== lake build ==
+Build completed successfully (18330 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+HorizonRamanujanCoprime : code 0
+HorizonPracharInterface : code 0
+HorizonStrideModel : code 0
+HorizonAllStarts : code 0
+HorizonQuarterSieve : code 0
+HorizonQuarterPrefix : code 0
+HorizonQuarterArithmetic : code 0
+HorizonPrefixAssembly : code 0
+HorizonFullModelNorm : code 0
+HorizonDyadicCover : code 0
+HorizonPrimeDefect : code 0
+HorizonFourWindowPrefix : code 0
+HorizonDivisorGrowth : code 0
+HorizonAbelEnergy : code 0
+HorizonDirichletBlocks : code 0
+HorizonBlockAssembly : code 0
+HorizonFrequencyPrachar : code 0
+HorizonSmoothEnergy : code 0
+HorizonLocalReflection : code 0
+HorizonFrozenSupport : code 0
+
+== Axiomes (10 déclarations) ==
+'Horizon.Frequency.phase_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.reflectionBudget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.reflection_start_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.reflection_energy_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.reflected_energy_of_prachar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.local_threshold_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.reflected_bad_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.corr_norm_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.corr_freeze_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.frozen_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python ==
+total 773925

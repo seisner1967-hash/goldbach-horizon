@@ -1,0 +1,18 @@
+--- original/HorizonFrequencyPrachar.lean	2026-12-11 07:46:11.297483768 +0100
++++ corrige/HorizonFrequencyPrachar.lean	2026-12-11 07:43:08.106482083 +0100
+@@ -55,6 +55,7 @@
+     unfold partialSum
+     apply sum_congr rfl
+     intro i _
++    show f (x+q*(b+r*i)) = f (shiftStart q r b x+(q*r)*(i+1))
+     congr 1
+     have hh : q*r ≤ x+q*b := (hx x hxs).trans (Nat.le_add_right _ _)
+     have hshift : shiftStart q r b x+q*r=x+q*b := Nat.sub_add_cancel hh
+@@ -62,6 +63,7 @@
+       _ = x+q*b+(q*r)*i := by ring
+       _ = (shiftStart q r b x+q*r)+(q*r)*i := by rw [hshift]
+       _ = _ := by ring
++  dsimp only
+   rw [he]
+ 
+ /-- Uniformising the finite budget only requires δ ≥ the tail at the actual stride. -/

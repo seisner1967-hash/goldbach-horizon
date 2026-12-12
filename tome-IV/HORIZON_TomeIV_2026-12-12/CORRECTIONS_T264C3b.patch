@@ -1,0 +1,10 @@
+--- a/HorizonSingularLimit.lean
++++ b/HorizonSingularLimit.lean
+@@ -40,6 +40,7 @@
+           show (p : ℝ) - 2 ≠ 0 by linarith] <;> ring
+       · simp [hp, h2, hbig, hd, parityFactor, twinFactor, correctionFactor,
+           GoldbachDensity.localTerm, sub_eq_add_neg]
++        ring
+   · have h2 : p ≠ 2 := by
+       intro he
+       exact hp (he.symm ▸ Nat.prime_two)

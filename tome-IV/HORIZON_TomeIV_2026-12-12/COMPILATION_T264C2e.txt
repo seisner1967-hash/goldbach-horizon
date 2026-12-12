@@ -1,0 +1,64 @@
+Compilation T264-C2e, 11/12/2026 (audit). Base T264-C2d compilée (209 fichiers) identique octet pour octet ; seul lakefile.toml modifié (3 racines ajoutées).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont inchangé (SHA256 cdd98688…).
+
+Corrections (voir CORRECTIONS_T264C2e.patch), toutes internes aux preuves, aucun énoncé modifié :
+ HorizonSharpWindow
+  - smoothMangoldt_zero : bloc 'by rw [...];' coupé en fin de ligne dans un terme parenthésé (le 'exact' suivant
+    n'était pas rattaché) ; regroupé sur une ligne.
+  - smooth_finiteTwist : le but créé par '(fun n hn => ?_)' contient déjà n, hn ; 'intro n hn' redondant supprimé.
+ HorizonSharpPrime
+  - centered_as_sum : simp only [h2] ne réécrit pas 'if n.Coprime d' (Coprime se déplie en gcd = 1, utilisé comme
+    règle) ; double by_cases remplacé par 'split_ifs <;> ring'.
+
+== lake env lean (modules nouveaux, après correction) ==
+HorizonSharpWindow : code 0
+HorizonSharpPrime : code 0
+
+== lake build ==
+Build completed successfully (18400 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker (modules nouveaux) ==
+HorizonSharpWindow : code 0
+HorizonSharpPrime : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (17 déclarations, T264C2eCheck.lean) ==
+'Horizon.SharpWindow.interval_class_card_real_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpWindow.weightedClass_boundary_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpWindow.reducedWeight_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpWindow.centered_weight_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpWindow.edge_class_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpWindow.smoothMangoldt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpWindow.sharp_smooth_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpWindow.smooth_finiteTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpWindow.sharp_mangoldt_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpPrime.theta_class_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpPrime.sharp_theta_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpPrime.centered_as_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpPrime.log_abel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpPrime.sum_sharp_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpPrime.theta_centered_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpPrime.prime_centered_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SharpPrime.sharp_prime_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Relevé pour C2f (définitions historiques, HorizonTwoChannels.lean) ==
+roughSemi N r : ∃ p q premiers, p ≤ q, N < p^3, N < q^3, p*q = r (l. 19) ;
+population c N = (central N).filter (eligible c N), central N = Icc ((N+2)/3) (2N/3).
+Conformes à la section 4 de la NOTE.
+
+== Tests Python (python3 -I test_T264C2e.py) ==
+edge_card_exact 8000
+sharp_reindex_exact 8000
+support_exact 8000
+class_boundary_exact 145018
+centered_boundary_exact 145018
+reduced_group_exact 8000
+proper_power_support_exact 500
+proper_power_rectangle_exact 500
+abel_unweight_exact 4000
+semi_population_exact 681
+semi_centered_exact 3796
+total 331513
+Sortie identique à TEST_T264C2e.txt.

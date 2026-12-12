@@ -1,0 +1,74 @@
+diff -uN pa/HorizonLocalConversion.lean pb/HorizonLocalConversion.lean
+--- a/HorizonLocalConversion.lean	2026-12-11 18:45:52.123411376 +0100
++++ b/HorizonLocalConversion.lean	2026-12-11 18:45:52.125263256 +0100
+@@ -102,7 +102,7 @@
+       · simp [h0]; positivity
+       · have hp : (0:ℝ) < Z := by exact_mod_cast Nat.pos_of_ne_zero h0
+         have h1 : (1:ℝ) ≤ Z := by exact_mod_cast (show 1 ≤ Z by omega)
+-        have hll := Real.log_le_log hp (by exact_mod_cast hz Z hZ)
++        have hll := Real.log_le_log hp (show (Z:ℝ) ≤ (Y:ℝ) by exact_mod_cast hz Z hZ)
+         have hn := Real.log_nonneg h1
+         have hh : 1+Real.log (Z:ℝ) ≤ L := by linarith
+         have hz' : (Z:ℝ) ≤ (Y:ℝ) := by exact_mod_cast hz Z hZ
+diff -uN pa/T265A1Audit.lean pb/T265A1Audit.lean
+--- a/T265A1Audit.lean	1970-01-01 01:00:00.000000000 +0100
++++ b/T265A1Audit.lean	2026-12-11 18:45:52.125398831 +0100
+@@ -0,0 +1,49 @@
++/- SPDX-License-Identifier: Apache-2.0
++T265-A1, corollaire d'audit (contre-audit du 11/12/2026).
++Ingrédient générique des conversions « pour X assez grand » de T265-A :
++toute constante fois une puissance de L = 1 + log(6x) est finalement ≤ x.
++Avec C = C18^8 et n = 72B, c'est la forme finale du critère de queue. -/
++import HorizonLocalConversion
++
++open Filter Real
++
++namespace Horizon.LocalConversion.Audit
++
++theorem eventually_logpow_le (C : ℝ) (n : ℕ) :
++    ∀ᶠ x : ℝ in atTop, C * (1 + Real.log (6*x))^n ≤ x := by
++  have hε : (0:ℝ) < 1/((|C|+1)*2^n) := by positivity
++  have h1 := (Real.isLittleO_pow_log_id_atTop (n := n)).def hε
++  have h2 : ∀ᶠ x : ℝ in atTop, 6 * Real.exp 1 ≤ x := eventually_ge_atTop _
++  filter_upwards [h1, h2] with x hx hx6
++  have he : (1:ℝ) ≤ Real.exp 1 := by
++    have := Real.add_one_le_exp (1:ℝ); linarith
++  have hx1 : (1:ℝ) ≤ x := by nlinarith
++  have hxpos : (0:ℝ) < x := by linarith
++  have hlogx : Real.log 6 + 1 ≤ Real.log x := by
++    have h := Real.log_le_log (by positivity) hx6
++    rwa [Real.log_mul (by norm_num) (Real.exp_pos 1).ne', Real.log_exp] at h
++  have hlog6x : Real.log (6*x) = Real.log 6 + Real.log x :=
++    Real.log_mul (by norm_num) hxpos.ne'
++  have hlnn : 0 ≤ Real.log x := Real.log_nonneg hx1
++  have hbase0 : 0 ≤ 1 + Real.log (6*x) := by
++    have := Real.log_nonneg (show (1:ℝ) ≤ 6*x by linarith); linarith
++  have hbase : 1 + Real.log (6*x) ≤ 2 * Real.log x := by rw [hlog6x]; linarith
++  have hpow : (1 + Real.log (6*x))^n ≤ 2^n * (Real.log x)^n := by
++    rw [← mul_pow]; exact pow_le_pow_left₀ hbase0 hbase n
++  have hsmall : (Real.log x)^n ≤ 1/((|C|+1)*2^n) * x := by
++    have hn : 0 ≤ (Real.log x)^n := pow_nonneg hlnn n
++    simpa [Real.norm_eq_abs, abs_of_nonneg hn, abs_of_nonneg hlnn, abs_of_pos hxpos] using hx
++  have h2n : (0:ℝ) < 2^n := by positivity
++  calc
++    C * (1 + Real.log (6*x))^n ≤ |C| * (1 + Real.log (6*x))^n :=
++      mul_le_mul_of_nonneg_right (le_abs_self C) (pow_nonneg hbase0 n)
++    _ ≤ |C| * (2^n * (1/((|C|+1)*2^n) * x)) := by
++      gcongr
++      exact hpow.trans (mul_le_mul_of_nonneg_left hsmall h2n.le)
++    _ = (|C| / (|C|+1)) * x := by field_simp
++    _ ≤ 1 * x := by
++      gcongr
++      rw [div_le_one (by positivity)]; linarith
++    _ = x := one_mul x
++
++end Horizon.LocalConversion.Audit
+diff -uN pa/lakefile.toml pb/lakefile.toml
+--- a/lakefile.toml	2026-12-11 18:45:52.123440483 +0100
++++ b/lakefile.toml	2026-12-11 18:45:52.125299940 +0100
+@@ -9,4 +9,4 @@
+ 
+ [[lean_lib]]
+ name = "HorizonJalon"
+-roots = ["HorizonJalon", "HorizonFourier", "HorizonRamanujan", "HorizonSingularSeries", "HorizonNormalization", "HorizonTwoChannels", "HorizonRamanujanTail", "T262Check", "HorizonTailBound", "T263ACheck", "HorizonRamanujanCoprime", "HorizonPracharInterface", "HorizonStrideModel", "T263BCheck", "HorizonAllStarts", "T263CCheck", "HorizonQuarterSieve", "HorizonQuarterPrefix", "T263DCheck", "HorizonQuarterArithmetic", "T263D1Check", "HorizonPrefixAssembly", "T263ECheck", "HorizonFullModelNorm", "HorizonDyadicCover", "HorizonPrimeDefect", "HorizonFourWindowPrefix", "T263EbisCheck", "HorizonDivisorGrowth", "T263EterCheck", "HorizonAbelEnergy", "HorizonDirichletBlocks", "T263F1Check", "HorizonBlockAssembly", "HorizonFrequencyPrachar", "HorizonSmoothEnergy", "T263F2Check", "HorizonLocalReflection", "HorizonFrozenSupport", "T263F3Check", "HorizonGlobalNorm", "HorizonChannelMass", "T264ACheck", "upstream.GrhGoldbachExceptionDensity", "HorizonLogArcs", "T264BCheck", "HorizonFareyBins", "HorizonSchwartzTransfer", "HorizonDampedModel", "T264BbisCheck", "HorizonArcKernel", "HorizonArcGeometry", "HorizonArcModelBound", "HorizonCompactWeight", "HorizonProfileBridge", "T264BterCheck", "HorizonUniformSpectrum", "HorizonWeightLocal", "T264BquaterCheck", "HorizonChannelMain", "T264C1Check", "HorizonProgressionSmooth", "T264C2aCheck", "HorizonSmoothWindow", "HorizonCharacterEnvelope", "HorizonCenteredCharacters", "T264C2bCheck", "HorizonMixedDecay", "HorizonTransitionBudget", "T264C2cCheck", "HorizonUniformDerivatives", "T264C2dCheck", "HorizonSharpWindow", "HorizonSharpPrime", "T264C2eCheck", "HorizonSemiAggregation", "HorizonChannelDistribution", "T264C2fCheck", "HorizonRamanujanL1", "HorizonSingularBridge", "T264C3aCheck", "HorizonSingularLimit", "HorizonCompleteMain", "T264C3bCheck", "HorizonFiniteEnergy", "HorizonEnergyAssembly", "T264D1Check", "T264D1Audit", "HorizonPopulationFreeze", "HorizonWindowEnergy", "T264D2Check", "HorizonGridFreeze", "HorizonCompactReflection", "T264D3Check", "HorizonDensitySlices", "HorizonDenseTranslate", "T265B0Check", "HorizonStructureInput", "HorizonStructureRarity", "T265B1Check", "HorizonLocalConversion", "T265A1Check"]
++roots = ["HorizonJalon", "HorizonFourier", "HorizonRamanujan", "HorizonSingularSeries", "HorizonNormalization", "HorizonTwoChannels", "HorizonRamanujanTail", "T262Check", "HorizonTailBound", "T263ACheck", "HorizonRamanujanCoprime", "HorizonPracharInterface", "HorizonStrideModel", "T263BCheck", "HorizonAllStarts", "T263CCheck", "HorizonQuarterSieve", "HorizonQuarterPrefix", "T263DCheck", "HorizonQuarterArithmetic", "T263D1Check", "HorizonPrefixAssembly", "T263ECheck", "HorizonFullModelNorm", "HorizonDyadicCover", "HorizonPrimeDefect", "HorizonFourWindowPrefix", "T263EbisCheck", "HorizonDivisorGrowth", "T263EterCheck", "HorizonAbelEnergy", "HorizonDirichletBlocks", "T263F1Check", "HorizonBlockAssembly", "HorizonFrequencyPrachar", "HorizonSmoothEnergy", "T263F2Check", "HorizonLocalReflection", "HorizonFrozenSupport", "T263F3Check", "HorizonGlobalNorm", "HorizonChannelMass", "T264ACheck", "upstream.GrhGoldbachExceptionDensity", "HorizonLogArcs", "T264BCheck", "HorizonFareyBins", "HorizonSchwartzTransfer", "HorizonDampedModel", "T264BbisCheck", "HorizonArcKernel", "HorizonArcGeometry", "HorizonArcModelBound", "HorizonCompactWeight", "HorizonProfileBridge", "T264BterCheck", "HorizonUniformSpectrum", "HorizonWeightLocal", "T264BquaterCheck", "HorizonChannelMain", "T264C1Check", "HorizonProgressionSmooth", "T264C2aCheck", "HorizonSmoothWindow", "HorizonCharacterEnvelope", "HorizonCenteredCharacters", "T264C2bCheck", "HorizonMixedDecay", "HorizonTransitionBudget", "T264C2cCheck", "HorizonUniformDerivatives", "T264C2dCheck", "HorizonSharpWindow", "HorizonSharpPrime", "T264C2eCheck", "HorizonSemiAggregation", "HorizonChannelDistribution", "T264C2fCheck", "HorizonRamanujanL1", "HorizonSingularBridge", "T264C3aCheck", "HorizonSingularLimit", "HorizonCompleteMain", "T264C3bCheck", "HorizonFiniteEnergy", "HorizonEnergyAssembly", "T264D1Check", "T264D1Audit", "HorizonPopulationFreeze", "HorizonWindowEnergy", "T264D2Check", "HorizonGridFreeze", "HorizonCompactReflection", "T264D3Check", "HorizonDensitySlices", "HorizonDenseTranslate", "T265B0Check", "HorizonStructureInput", "HorizonStructureRarity", "T265B1Check", "HorizonLocalConversion", "T265A1Check", "T265A1Audit"]

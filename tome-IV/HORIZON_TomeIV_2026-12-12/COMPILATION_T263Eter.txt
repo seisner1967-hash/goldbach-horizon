@@ -1,0 +1,43 @@
+Compilation T263-E ter, 11/12/2026 (audit). HorizonDivisorGrowth.lean compilé SANS MODIFICATION.
+Base T263-E bis (28 modules + manifeste + upstream/) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+== lake build ==
+Build completed successfully (18310 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+HorizonRamanujanCoprime : code 0
+HorizonPracharInterface : code 0
+HorizonStrideModel : code 0
+HorizonAllStarts : code 0
+HorizonQuarterSieve : code 0
+HorizonQuarterPrefix : code 0
+HorizonQuarterArithmetic : code 0
+HorizonPrefixAssembly : code 0
+HorizonFullModelNorm : code 0
+HorizonDyadicCover : code 0
+HorizonPrimeDefect : code 0
+HorizonFourWindowPrefix : code 0
+HorizonDivisorGrowth : code 0
+
+== Axiomes (7 déclarations) ==
+'Horizon.Ramanujan.exponent_succ_le_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisor_factor_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisor_factor_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisor_card_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.ratio_totient_le_divisor_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.delta_le_divisor_card_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.delta_scaled_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Avertissements non bloquants : 5.
+
+== Tests Python ==
+total 45725

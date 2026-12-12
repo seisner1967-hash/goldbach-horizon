@@ -1,0 +1,58 @@
+--- a/HorizonFinalGrowth.lean	2026-12-11 20:26:35.154972124 +0100
++++ b/HorizonFinalGrowth.lean	2026-12-11 20:26:35.157214698 +0100
+@@ -79,7 +79,7 @@
+   have hpow := (tendsto_rpow_atTop (show 0 < 1-5*β by linarith)).comp htop
+   have hlarge : ∀ᶠ X : ℕ in atTop, C+1 ≤ (logScale X)^(1-5*β) :=
+     hpow.eventually (eventually_ge_atTop _)
+-  have hlog := htop.eventually ((Real.isLittleO_log_rpow_atTop hβ).bound (by norm_num : (0:ℝ)<1))
++  have hlog := htop.eventually ((isLittleO_log_rpow_atTop hβ).bound (by norm_num : (0:ℝ)<1))
+   filter_upwards [eventually_log_large 1,hlarge,hlog] with X hL hbig hlg
+   let L := logScale X
+   let t := L^β
+@@ -97,6 +97,6 @@
+   rw [he] at hh
+   refine ⟨hL,ht,?_,by simpa only [mul_comm] using hh⟩
+   simpa only [Function.comp_apply, Real.norm_eq_abs, abs_of_nonneg (Real.log_nonneg hL),
+-    abs_of_nonneg (Real.rpow_nonneg hL0.le β),one_mul] using hlg
++    abs_of_nonneg (Real.rpow_nonneg (show (0:ℝ) ≤ logScale X by linarith) β),one_mul] using hlg
+ 
+ end Horizon.FinalGrowth
+--- a/HorizonQuantitativeTarget.lean	2026-12-11 20:26:35.155007427 +0100
++++ b/HorizonQuantitativeTarget.lean	2026-12-11 20:26:35.157249925 +0100
+@@ -93,7 +93,10 @@
+     dsimp [L,logScale,c0]; rw [Real.log_mul (by norm_num) hx.ne']; ring
+   obtain ⟨hu,hv,hw⟩ := growth_const_bounds G Q C L t b e f J hG hC ht hlarge
+   change 4*(c0+1+(b:ℝ)*cK)*t < L at hu
+-  change 4*(cH+c0+2)*t < L at hv
++  replace hv : 4*(cH+c0+2)*t < L := by
++    have hEq : (4*(hConst G Q b e f+1+Real.log 6+2)*t : ℝ) = 4*(hConst G Q b e f+(1+Real.log 6)+2)*t := by ring
++    rw [hEq] at hv
++    exact hv
+   change 4*C*cE^4*(cM+2*cE)*t^5 < L at hw
+   by_contra hn
+   have hsize : Real.sqrt (X:ℝ)*Real.exp (-t) < (S.card:ℝ) := lt_of_not_ge hn
+@@ -121,7 +124,7 @@
+     omega
+   obtain ⟨A,q,M,hA,hAS,hAsize,hsmall,hq,hM,hdir,hSand⟩ := hstruct S (4*X+1) K hne hK hspan hBSG
+   have ha : (0:ℝ) < A.card := by exact_mod_cast hA.card_pos
+-  have ha1 : (1:ℝ) ≤ A.card := by exact_mod_cast (show 1 ≤ A.card by omega)
++  have ha1 : (1:ℝ) ≤ A.card := by exact_mod_cast (show 1 ≤ A.card from hA.card_pos)
+   let Kb := K^b
+   have hkb : (0:ℝ) < Kb := by dsimp [Kb]; positivity
+   have hkb1 : (1:ℝ) ≤ Kb := by dsimp [Kb]; push_cast; exact one_le_pow₀ hk1
+@@ -168,6 +171,7 @@
+   dsimp only [Θ] at hlogh
+   rw [Real.log_mul (by norm_num) (by positivity),Real.log_mul (by positivity) (by positivity),Real.log_pow,
+     Real.log_pow,Real.log_mul hQpos.ne' (by positivity),Real.log_pow] at hlogh
++  push_cast at hlogh
+   have hqlog := Real.log_le_sub_one_of_pos hQpos
+   have h2log := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)
+   have hflog := mul_le_mul_of_nonneg_left hlog (show 0 ≤ (f:ℝ) by positivity)
+@@ -182,6 +186,7 @@
+   rw [Real.log_mul (by norm_num) hm0.ne'] at hzlog
+   have hz4 := congrArg Real.log s.z_fourth
+   rw [Real.log_pow] at hz4
++  push_cast at hz4
+   have hc0t' : c0+2 ≤ (c0+2)*t := by nlinarith only [mul_nonneg (show 0 ≤ c0+2 by linarith) (sub_nonneg.mpr ht)]
+   have hhlogmax : Real.log (h:ℝ) ≤ Real.log (s.Hmax:ℝ) := by
+     nlinarith only [hzlog,hz4,hLx,hHlog,hv,hc0t',h2log,hc0]

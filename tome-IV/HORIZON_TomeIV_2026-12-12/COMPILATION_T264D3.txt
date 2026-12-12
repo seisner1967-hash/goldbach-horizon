@@ -1,0 +1,33 @@
+HORIZON T264-D3 — journal de compilation (contre-audit du 11/12/2026)
+
+Environnement : Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Base : Horizon_T264D2_compile — 264/265 fichiers identiques à l'octet (seul lakefile.toml diffère : 3 racines ajoutées).
+Pièces jointes séparées (7 fichiers + 4 doublons « (1) ») identiques à celles du ZIP.
+Amont : upstream/GrhGoldbachExceptionDensity.lean, SHA256 cdd98688f629374c…, inchangé.
+Motifs interdits (sorry, admit, axiom, opaque, unsafe, implemented_by, #eval, run_cmd, macro, set_option) : aucun.
+
+Énoncés certifiés réutilisés, vérifiés : scaledWeight_step (K : ℝ≥0), scaledWeight_zero, scaledWeight_norm_le,
+reflected_energy_of_prachar, reflected_bad_count, freeze_population_sq, indicator_corr, frozen_real_threshold,
+changed_prime_card, changed_semi_card, grid_window, moving_window_energy.
+
+1. HorizonGridFreeze.lean — compile tel quel (0 erreur, 0 avertissement).
+2. HorizonCompactReflection.lean — compile tel quel (0 erreur, 0 avertissement).
+   Aucune correction, aucun énoncé modifié.
+3. lake build : Build completed successfully (18 438 tâches).
+4. lake env lean T264D3Check.lean : 10/10 déclarations dans les axiomes standards
+   (9 -> [propext, Classical.choice, Quot.sound] ; changeBudget_mono -> [propext], sous-ensemble).
+   T264D1Check (14) et T264D2Check (27) rejoués : inchangés.
+5. leanchecker HorizonGridFreeze : code 0. leanchecker HorizonCompactReflection : code 0.
+6. python3 -I test_T264D3.py (lancé depuis un répertoire séparé) : 17 422 contrôles exacts, code 0,
+   sortie identique octet par octet à TEST_T264D3.txt.
+
+Vérification papier :
+   - support de réflexion : r ≤ ⌊2a/3⌋ et qH ≤ X/200 ≤ a/200 donnent r + qH ≤ a ; r ≥ ⌈(a+2)/3⌉ > 0. Correct.
+   - pas du poids : Kq/X ≤ (K/100)/(2H) dès que 200qH ≤ X. Correct.
+   - comptage : |B|(λ/2)² ≤ Σ_k |F_a(n_k)|², puis la borne de réflexion. Correct.
+   - ordre de grandeur : reflectionBudget = 64(1+c²)(1+4π²)·H²·prefixBudget(C, ⌊3X/2⌋, D, R, δ) ;
+     prefixBudget ≍ X·R·L⁴ + R²·defectEnergy + 12R²·Y·δ + (3X+D⁴)·R·e⁶·(1+log D).
+     Sous R·defectEnergy ≪ X·L⁴ et R·δ ≪ L⁴ : |B| ≪ (H/R)·L^(2A+3) ≍ √H·L^(2A+3) pour R ≍ √H. Confirmé (papier).
+   - conséquence pour T265 : une progression admissible ℓ avec |S ∩ ℓ| ≥ α|ℓ| vérifie |ℓ| ≪ α⁻²·L^(4A+6).
+
+Compteur : 447 (T264-D2) + 10 = 457 déclarations certifiées, hors corollaires d'audit.

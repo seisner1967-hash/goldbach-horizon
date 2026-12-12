@@ -1,0 +1,51 @@
+Compilation T264-C3b, 11/12/2026 (audit). Base T264-C3a compilée (236 fichiers) identique octet pour octet ; seul lakefile.toml modifié (3 racines ajoutées).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont inchangé (SHA256 cdd98688…).
+Définition historique vérifiée : Horizon.TwoChannels.residual S c N = signal c N − S N * mass c N (HorizonTwoChannels l. 50).
+
+Correction (voir CORRECTIONS_T264C3b.patch), interne à une preuve, aucun énoncé modifié :
+ HorizonSingularLimit, factor_split (cas p impair ne divisant pas N) : simp laissait
+   -1/(p+-1)^2 = -((p+-1)^2)⁻¹ ; 'ring' ajouté.
+ HorizonCompleteMain : aucune (compile tel quel).
+
+== lake env lean (modules nouveaux, après correction) ==
+HorizonSingularLimit : code 0
+HorizonCompleteMain : code 0
+
+== lake build ==
+Build completed successfully (18418 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker (modules nouveaux) ==
+HorizonSingularLimit : code 0
+HorizonCompleteMain : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (13 déclarations, T264C3bCheck.lean) ==
+'Horizon.SingularLimit.factor_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularLimit.parity_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularLimit.correction_filter_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularLimit.correction_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularLimit.eulerPrefix_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularLimit.eulerPrefix_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularLimit.eulerPrefix_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularLimit.singular_tail_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SingularLimit.singular_tail_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompleteMain.signal_complete_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompleteMain.channel_complete_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompleteMain.channel_complete_log_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompleteMain.large_residual_to_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python (python3 -I test_T264C3b.py) ==
+pointwise_factor 15100
+prefix_factorization 7400
+correction_stability 4950
+support_expansion 210
+rankin_triangle 2250
+rankin_square 2250
+signal_identity 5000
+signal_error 5000
+threshold 5000
+log_exponents 100
+total 47260
+Sortie identique à TEST_T264C3b.txt.

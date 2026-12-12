@@ -1,0 +1,38 @@
+HORIZON T265-A1 — journal de compilation (contre-audit du 11/12/2026)
+
+Environnement : Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Base : Horizon_T265B1_compile — 291/292 fichiers identiques à l'octet (seul lakefile.toml diffère : 2 racines ajoutées).
+Pièces jointes séparées (6 fichiers + 4 doublons « (1) ») identiques à celles du ZIP.
+Amont : upstream/GrhGoldbachExceptionDensity.lean, SHA256 cdd98688f629374c…, inchangé.
+Motifs interdits (sorry, admit, axiom, opaque, unsafe, implemented_by, #eval, run_cmd, macro, set_option) : aucun.
+
+Énoncés certifiés réutilisés, vérifiés : delta_scaled_pow_le (k = 9 -> divisorGrowthConstant 18),
+defectEnergy_real_le (√(3Y)·logb 2 (3Y)·log(3Y)²), prefixBudget, reflectionBudget, fourScales, localCap_of_prachar.
+
+1. HorizonLocalConversion.lean — 1 correction, preuve seulement :
+   four_scale_sum_le, l. 105 : `Real.log_le_log hp (by exact_mod_cast hz Z hZ)`
+   -> `Real.log_le_log hp (show (Z:ℝ) ≤ (Y:ℝ) by exact_mod_cast hz Z hZ)`.
+   Cause : la borne droite de log_le_log est une métavariable au moment du cast (`↑Z ≤ ?m`).
+   Aucun énoncé modifié.
+2. lake build : Build completed successfully (18 454 tâches ; 18 456 avec le corollaire d'audit).
+3. lake env lean T265A1Check.lean : 10/10 déclarations -> [propext, Classical.choice, Quot.sound].
+   T264D1 (14), T264D2 (27), T264D3 (10), T265B0 (15), T265B1 (16) rejoués : inchangés.
+4. leanchecker HorizonLocalConversion : code 0.
+5. python3 -I test_T265A1.py (lancé depuis un répertoire séparé) : 47 000 contrôles exacts, code 0,
+   sortie identique octet par octet à TEST_T265A1.txt.
+
+Corollaire d'audit (hors compteur) — T265A1Audit.lean, racine ajoutée au lakefile :
+   eventually_logpow_le (C : ℝ) (n : ℕ) : ∀ᶠ x in atTop, C·(1 + log(6x))^n ≤ x.
+   Preuve via Real.isLittleO_pow_log_id_atTop. Axiomes standards ; leanchecker T265A1Audit : code 0.
+   Avec C = C18^8 et n = 72B, c'est l'ingrédient de la forme finale du critère de queue.
+
+Vérification papier :
+   - critère de queue : (C18·X·R⁹)⁸ ≤ C18⁸·X⁸·(R⁸)⁹ ≤ C18⁸·X¹⁷ ; puis ((D+1)·δ·R)⁹ ≤ C18·m·R⁹ ≤ (D+1)⁹ ;
+     k = 9 est le plus petit k tel que X^(1/k + 1/8) = o(X^(1/4)). Correct.
+   - prefixBudget ≤ (32C + 4F + 24 + 12e⁶)·X·R·L⁴ : les quatre termes vérifiés (2Y+1+D⁴ ≤ 6X). Correct.
+   - reflectionBudget = 64(1+c²)(1+4π²)·H²·prefixBudget. Correct.
+   - rareté : |B| ≤ 8Q·M·√h·L^(2A+3) via h ≤ 2R√h. Correct (exposant 9 pour A = 3).
+   - taille de C18 = (18¹⁸)^(2¹⁸) : log₁₀ C18 ≈ 5,92·10⁶ ; le critère exige X ≥ C18⁸·L^(72B),
+     soit X ≳ 10^(4,74·10⁷). Purement asymptotique.
+
+Compteur : 488 (T265-B1) + 10 = 498 déclarations certifiées, hors corollaires d'audit.

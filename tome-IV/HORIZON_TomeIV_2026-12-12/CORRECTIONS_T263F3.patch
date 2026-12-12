@@ -1,0 +1,53 @@
+--- original/HorizonLocalReflection.lean	2026-12-11 08:10:08.860140269 +0100
++++ corrige/HorizonLocalReflection.lean	2026-12-11 08:07:01.652866061 +0100
+@@ -124,23 +124,23 @@
+       rw [← mul_assoc, hmul]
+ 
+ /-- A finite threshold bound, valid for any subset of indices. -/
+-theorem local_threshold_energy (H : ℕ) (B : Finset ℕ) (u : ℕ → ℂ) (λ : ℝ)
+-    (hλ : 0 ≤ λ) (hB : B ⊆ range H) (hbad : ∀ k ∈ B, λ ≤ ‖u k‖) :
+-    (B.card : ℝ)*λ^2 ≤ ∑ k ∈ range H, ‖u k‖^2 := by
++theorem local_threshold_energy (H : ℕ) (B : Finset ℕ) (u : ℕ → ℂ) (lam : ℝ)
++    (hlam : 0 ≤ lam) (hB : B ⊆ range H) (hbad : ∀ k ∈ B, lam ≤ ‖u k‖) :
++    (B.card : ℝ)*lam^2 ≤ ∑ k ∈ range H, ‖u k‖^2 := by
+   calc
+-    _ = ∑ _k ∈ B, λ^2 := by rw [sum_const, nsmul_eq_mul]
+-    _ ≤ ∑ k ∈ B, ‖u k‖^2 := sum_le_sum (fun k hk => pow_le_pow_left₀ hλ (hbad k hk) 2)
++    _ = ∑ _k ∈ B, lam^2 := by rw [sum_const, nsmul_eq_mul]
++    _ ≤ ∑ k ∈ B, ‖u k‖^2 := sum_le_sum (fun k hk => pow_le_pow_left₀ hlam (hbad k hk) 2)
+     _ ≤ _ := sum_le_sum_of_subset_of_nonneg hB (fun _ _ _ => sq_nonneg _)
+ 
+ /-- A count bound with all scales still in integer powers. -/
+ theorem reflected_bad_count (K B : Finset ℕ) (f h : ℕ → ℂ) (a q H R : ℕ)
+-    (λ A : ℝ) (hλ : 0 ≤ λ) (hB : B ⊆ range H)
+-    (hbad : ∀ k ∈ B, λ ≤ ‖corr K f h (a+q*k)‖)
++    (lam A : ℝ) (hlam : 0 ≤ lam) (hB : B ⊆ range H)
++    (hbad : ∀ k ∈ B, lam ≤ ‖corr K f h (a+q*k)‖)
+     (he : (R : ℝ)^2*((H : ℝ)^2*∑ k ∈ range H, ‖corr K f h (a+q*k)‖^2) ≤
+       A*((H : ℝ)*∑ r ∈ K, ‖h r‖^2)) :
+-    (R : ℝ)^2*((H : ℝ)^2*((B.card : ℝ)*λ^2)) ≤
++    (R : ℝ)^2*((H : ℝ)^2*((B.card : ℝ)*lam^2)) ≤
+       A*((H : ℝ)*∑ r ∈ K, ‖h r‖^2) := by
+-  have hb := local_threshold_energy H B (fun k => corr K f h (a+q*k)) λ hλ hB hbad
++  have hb := local_threshold_energy H B (fun k => corr K f h (a+q*k)) lam hlam hB hbad
+   exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hb (sq_nonneg _)) (sq_nonneg _)).trans he
+ 
+ end Horizon.Frequency
+--- original/HorizonFrozenSupport.lean	2026-12-11 08:10:08.859996958 +0100
++++ corrige/HorizonFrozenSupport.lean	2026-12-11 08:07:01.689342341 +0100
+@@ -58,11 +58,11 @@
+ 
+ /-- A perturbation of at most half a positive threshold leaves half of the
+ threshold in the frozen correlation. -/
+-theorem frozen_threshold (u v : ℂ) (λ : ℝ) (hλ : 0 ≤ λ)
+-    (hu : λ ≤ ‖u‖) (hd : ‖u-v‖^2 ≤ (λ/2)^2) : λ/2 ≤ ‖v‖ := by
+-  have hh : ‖u-v‖ ≤ λ/2 := by
++theorem frozen_threshold (u v : ℂ) (lam : ℝ) (hlam : 0 ≤ lam)
++    (hu : lam ≤ ‖u‖) (hd : ‖u-v‖^2 ≤ (lam/2)^2) : lam/2 ≤ ‖v‖ := by
++  have hh : ‖u-v‖ ≤ lam/2 := by
+     by_contra! hh
+-    have hp : 0 < (‖u-v‖-λ/2)*(‖u-v‖+λ/2) :=
++    have hp : 0 < (‖u-v‖-lam/2)*(‖u-v‖+lam/2) :=
+       mul_pos (sub_pos.mpr hh) (by linarith)
+     nlinarith
+   have ht : ‖u‖ ≤ ‖u-v‖+‖v‖ := by

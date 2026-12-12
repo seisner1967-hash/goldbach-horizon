@@ -1,0 +1,68 @@
+HORIZON — T265-E — Journal de compilation (contre-audit du 11/12/2026)
+
+Environnement : Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Base : T265-B2 compilé. 355 fichiers sur 356 identiques ; seul lakefile.toml change
+(2 racines ajoutées). 8 fichiers nouveaux. Les 14 pièces jointes, doublons compris, sont
+identiques à l'archive. Empreinte amont cdd98688f629374c… conforme. Aucun sorry, admit,
+axiom, opaque ou native_decide.
+
+1. Compilation : HorizonGoldbachExceptions compile du premier coup, sans erreur ni
+   avertissement. AUCUNE CORRECTION, aucun énoncé modifié.
+2. `lake build` : Build completed successfully (18498 jobs).
+3. `lake env lean T265ECheck.lean` : 8/8 déclarations sur les axiomes standards, plus
+   Chebyshev.tendsto_theta_div_atTop. Énoncé élaboré :
+   dyadic_goldbach_of_published_inputs (hGRH : PrimitiveGRH) (hp : PracharIntegralRestricted)
+     (hb : BSGTwoSet) (hs : SandersProperGAP) (β : ℝ) : 0 < β → β < 1/5 →
+     ∃ C, 0 < C ∧ ∃ X₀, ∀ X : ℕ, X₀ ≤ X →
+       ↑(exceptions X).card ≤ C * √↑X * Real.exp (-Real.log ↑X ^ β)
+   Précédence contrôlée par `rfl` : -(log X)^β = -((log X)^β).
+4. leanchecker HorizonGoldbachExceptions : code 0.
+5. Rejeu : 38 fichiers *Check.lean antérieurs (dont T265B2Check), 542 #print axioms, tous
+   inclus dans {propext, Classical.choice, Quot.sound}.
+6. Python : sortie identique à TEST_T265E.txt, 25 005 contrôles, 0,7 s.
+
+7. BASE DE CONFIANCE (AUDIT_BaseConfiance_T265E.lean, nouveau fichier d'audit, hors racines).
+   Méthode : on parcourt l'énoncé final, hypothèses comprises, puis les corps des
+   définitions, transitivement. Résultat : seulement 16 constantes hors Mathlib/Lean.
+     Horizon.GoldbachExceptions.GoldbachException   [HorizonGoldbachExceptions]
+     Horizon.GoldbachExceptions.exceptions   [HorizonGoldbachExceptions]
+     Horizon.PracharBridge.PracharIntegralRestricted   [HorizonPracharRestricted]
+     Horizon.PracharBridge.integralVariance   [HorizonPracharIntegral]
+     Horizon.PracharBridge.integralVariance._proof_1   [HorizonPracharIntegral]
+     Horizon.PracharBridge.intervalError   [HorizonPracharBridge]
+     Horizon.PublishedStructure.BSGTwoSet   [HorizonPublishedBSG]
+     Horizon.PublishedStructure.Box   [HorizonPublishedSanders]
+     Horizon.PublishedStructure.SandersProperGAP   [HorizonPublishedSanders]
+     Horizon.PublishedStructure.SandersProperGAP._proof_1   [HorizonPublishedSanders]
+     Horizon.PublishedStructure.gapValue   [HorizonPublishedSanders]
+     Horizon.PublishedStructure.intEnergy   [HorizonPublishedBSG]
+     Horizon.PublishedStructure.intPairCount   [HorizonPublishedBSG]
+     Horizon.PublishedStructure.symmetricGAP   [HorizonPublishedSanders]
+     Horizon.UniformSpectrum.PrimitiveGRH   [HorizonUniformSpectrum]
+     Horizon.UniformSpectrum.PrimitiveGRH._proof_1   [HorizonUniformSpectrum]
+   (Les trois `_proof_1` sont des obligations de preuve automatiques, sans effet sur le sens.)
+   Conséquence : aucune définition de la chaîne historique (residual, badBoth,
+   singularSeries, LocalCap…) n'intervient dans le sens de l'énoncé final. Un relecteur n'a
+   besoin de lire que ces définitions, environ 60 lignes, pour savoir ce qui est certifié.
+
+8. Mathématiques (vérifiées sur papier) : signal = 0 pour une exception ; inclusion
+   ]N/3, 2N/3] ⊆ central N ; 19/20·2/3 − 21/20·1/3 = 17/60 > 1/4 ; log N ≤ 2 log X ;
+   seuil strict pour A = 2. Correct.
+
+9. ÉTAT DE L'ART (recherche du 11/12/2026, sources non arbitrées) :
+   - Aquila, « Additive energy and the exceptional set in Goldbach's problem »,
+     hexagon:2611.01316 (v1 29/11/2026, v2 06/12/2026, déclaré « primarily AI-generated »).
+     Sous GRH : E(X) ≪_β √X exp(−(log X)^β) pour tout β < 1/4. Même méthode : Prachar via
+     Goldston–Yıldırım, énergie |D|⁴ ≪ L¹²√H E(D), BSG, Plünnecke–Ruzsa, Chang/Konyagin.
+     Pas de formalisation Lean.
+   - Alpha Squared Labs, dépôt Lean-Goldbach (28/11/2026) : E(X) ≪ X^{69/200+ε} sous GRH,
+     annoncé formalisé en Lean. Non vérifié ici.
+   - Alpöge (20/11/2026) : preuve Lean de RH et de GRH pour les fonctions L de Dirichlet,
+     certifiée par le Lean FRO et la Mathlib Initiative le 21/11. Réécriture compacte
+     lsernau/grh-lean (Lean 4.35.0, Mathlib 56a00585).
+   => La borne T265-E n'est ni nouvelle (Aquila, avec β < 1/4) ni la meilleure annoncée
+      (X^{0,345}). Le Tome IV ne peut revendiquer ni record ni priorité sur cette borne.
+      L'apport propre de HORIZON : une certification Lean indépendante de la voie par
+      l'énergie, avec une base de confiance explicite.
+
+Compteur : 567 (T265-B2) + 8 = 575 déclarations certifiées, hors corollaires d'audit.

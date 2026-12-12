@@ -1,0 +1,33 @@
+HORIZON T264-D1 — journal de compilation (contre-audit du 11/12/2026)
+
+Environnement : Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Base : Horizon_T264C3b_compile — 245/246 fichiers identiques à l'octet (seul lakefile.toml diffère : 3 racines ajoutées).
+Amont : upstream/GrhGoldbachExceptionDensity.lean, SHA256 cdd98688f629374c…, inchangé.
+Motifs interdits (sorry, admit, axiom, opaque, unsafe, implemented_by, #eval, run_cmd, macro) : aucun.
+
+1. HorizonFiniteEnergy.lean — compile tel quel (0 erreur ; avertissements de style seulement :
+   if_pos/if_neg dépréciés, `<;>` superflu ligne 79, variable hq non référencée).
+2. HorizonEnergyAssembly.lean — 1 correction :
+   ligne 153, `simp only [spectrum, …]` -> `simp only [FiniteEnergy.spectrum, …]`.
+   Cause : ambiguïté avec `_root_.spectrum` de Mathlib (théorie spectrale des algèbres) ;
+   le simp échouait et laissait le but non résolu. Aucun énoncé modifié.
+3. lake build : Build completed successfully (18 424 tâches ; 18 426 avec le corollaire d'audit).
+4. lake env lean T264D1Check.lean : 14/14 déclarations -> [propext, Classical.choice, Quot.sound].
+5. leanchecker HorizonFiniteEnergy : code 0. leanchecker HorizonEnergyAssembly : code 0.
+6. python3 -I test_T264D1.py (lancé depuis un répertoire séparé) : 25 466 contrôles
+   (exact 24 986, flottants 480), code 0, sortie identique octet par octet à TEST_T264D1.txt.
+
+Corollaire d'audit (hors compteur) — T264D1Audit.lean, racine ajoutée au lakefile :
+   pairCoeff_corr_of_zero, compact_residual_zero, compact_frozen_energy_unordered
+   -> axiomes standards ; leanchecker T264D1Audit : code 0.
+   compact_frozen_energy_unordered = compact_frozen_energy SANS l'hypothèse
+   (∀ n ∈ S, ∀ r ∈ B, r ≤ n), puisque smoothedResidual D (scaledWeight X) 0 = 0
+   (W_zero, 0 ≤ 7/24). Pour r > n, le terme tronqué f(n-r) = f 0 est nul,
+   et pairCoeff n'a aucun couple i+r = n.
+
+Vérification papier : points 1–8 de la NOTE corrects. Exposant recalculé :
+   λ⁴|S|⁴ ≤ E_f·E_g²·U²·E(S), λ = X·L^(-A), E_f = O(XL), E_g = O(X/L),
+   U = spectralBudget·K = O(X^(3/4)·L^(B+1)) pour D = X^(1/4)·L^(-B) (terme X/D dominant)
+   => |S|⁴ ≪ X^(1/2)·L^(4A+2B+1)·E(S) = √X·L^51 pour A = 3, B = 19.
+
+Compteur : 406 (T264-C3b) + 14 = 420 déclarations certifiées, hors corollaires d'audit.

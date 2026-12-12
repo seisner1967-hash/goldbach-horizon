@@ -1,0 +1,57 @@
+--- a/HorizonArcKernel.lean
++++ b/HorizonArcKernel.lean
+@@ -70,7 +70,7 @@
+   have hl := phase_chord_lower t ht
+   have hc := damped_chord_le r (phase t) hr hr1 (phase_norm t)
+   have hd : 0 < ‖1-(r : ℂ)*phase t‖ := by linarith
+-  simp only [norm_inv, inv_eq_one_div, div_div]
++  simp only [norm_inv, inv_eq_one_div, div_div, norm_div, norm_one]
+   apply (div_le_div_iff₀ hd (by positivity)).mpr
+   linarith
+ 
+--- a/HorizonArcGeometry.lean
++++ b/HorizonArcGeometry.lean
+@@ -112,7 +112,7 @@
+     nlinarith [mul_le_mul_of_nonneg_left ha (sq_nonneg (D:ℝ))]
+   have hsep : ∀ p ∈ S, ∀ p' ∈ S, p ≠ p' →
+       decide (0 ≤ t p) = decide (0 ≤ t p') →
+-      1 ≤ ((D^2:ℕ):ℝ)*| |t p| - |t p'| | := by
++      1 ≤ ((D^2:ℕ):ℝ)*|(|t p| - |t p'|)| := by
+     intro p hp p' hp' hne hside
+     obtain ⟨ha,haD⟩ := fullPair_reduced (mem_erase.mp hp).2
+     obtain ⟨ha',haD'⟩ := fullPair_reduced (mem_erase.mp hp').2
+@@ -122,20 +122,20 @@
+     have hD1 : (p.1:ℝ)≤D := by exact_mod_cast haD
+     have hD2 : (p'.1:ℝ)≤D := by exact_mod_cast haD'
+     have hh := (div_le_iff₀ (mul_pos hd hd')).mp h
+-    have he : |t p-t p'| = | |t p| - |t p'| | := by
++    have he : |t p-t p'| = |(|t p| - |t p'|)| := by
+       by_cases h0 : 0≤t p
+       · have h0' : 0≤t p' := by simpa [h0] using hside.symm
+         rw [abs_of_nonneg h0,abs_of_nonneg h0']
+       · have h0' : ¬ 0≤t p' := by simpa [h0] using hside.symm
+         rw [abs_of_nonpos (le_of_not_ge h0),abs_of_nonpos (le_of_not_ge h0')]
+         rw [show -t p - -t p' = -(t p-t p') by ring,abs_neg]
+-    change 1 ≤ |t p-t p'|*((p.1:ℝ)*(p'.1:ℝ)) at hh
++    change 1 ≤ |t p-t p'| * ((p.1:ℝ)*(p'.1:ℝ)) at hh
+     rw [he] at hh
+     push_cast
+     exact hh.trans (by simpa [mul_comm, pow_two] using
+       mul_le_mul_of_nonneg_left (mul_le_mul hD1 hD2 hd'.le hDr.le) (abs_nonneg (|t p|-|t p'|)))
+   have h := twoSides_reciprocal_le S (fun p => decide (0≤t p)) (D^2) (D^2)
+-    (fun p => |t p|) (2*(D:ℝ)*(s.1:ℝ)) (by positivity) (by positivity) (by positivity)
++    (fun p => |t p|) (2*(D:ℝ)*(s.1:ℝ)) (by positivity) (Nat.one_le_pow _ _ hD) (by positivity)
+     hpos hmin hmax hsep
+   push_cast at h
+   exact h
+--- a/HorizonProfileBridge.lean
++++ b/HorizonProfileBridge.lean
+@@ -59,7 +59,7 @@
+   have h := model_arc_compare D s b (Real.exp (-X⁻¹)) (arcZ X b) hD hs hb
+     (Real.exp_pos _).le hr hz (arcZ_small X b hX hb8) (arcZ_exponential X b)
+   have hn : 0 ≤ (Real.exp 6*(1+Real.log (s.1:ℝ)))*(X/(D:ℝ)) := by
+-    have hlog := Real.log_nonneg (show (1:ℝ)≤s.1 by exact_mod_cast hs.1)
++    have hlog := Real.log_nonneg (show (1:ℝ) ≤ s.1 by exact_mod_cast hs.1)
+     positivity
+   by_cases hm : s ∈ fullPairs D
+   · rw [if_pos hm,← profile_weight] at h

@@ -1,0 +1,88 @@
+Compilation T264-C2b, 11/12/2026 (audit). Base T264-C2a compilée (182 fichiers) identique octet pour octet ; seul lakefile.toml modifié (4 racines ajoutées).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont inchangé (SHA256 cdd98688…).
+
+Corrections (voir CORRECTIONS_T264C2b.patch), toutes internes aux preuves, aucun énoncé modifié :
+ HorizonSmoothWindow
+  - compact_derivatives_integrable : toSchwartzMap_toFun porte sur la forme appliquée ; but non appliqué fermé par rfl.
+  - decayKernel_integrable : simp ne déplie pas une définition non appliquée ; 'unfold decayKernel' explicite.
+  - linear_times_cubic : (2:ℝ) est un littéral, non un cast ; Real.rpow_natCast remplacé par Real.rpow_two.
+ HorizonCenteredCharacters
+  - centered_weighted_class_le : 'field_simp; ring' → 'field_simp' (but déjà fermé).
+ HorizonCharacterEnvelope
+  - dampedMass_le : 'dsimp [r]' sans effet retiré ; Summable a obtenu par Summable.congr (simp ne réécrit
+    pas une variable non appliquée) ; 'field_simp; ring' → 'field_simp'.
+  - twist_arc_eq : après simp les casts de la phase sont distribués ; le 'show … by ring' est remplacé par
+    une réassociation générique x*(y*e₁)*e₂ = x*y*(e₁*e₂) avant ← Complex.exp_add.
+  - nonprincipal_arc_bound : deux 'dsimp [T]' sans effet retirés (positivity seul suffit).
+  - smooth_character_window : mesure explicite (μ := volume) pour integral_nonneg ; 'neg_div' ajouté au simpa
+    de ht : zero_sub donnait −(t/Y) face à (−t)/Y, et l'unification des deux séries dépassait le délai.
+
+== lake env lean (modules nouveaux, après correction) ==
+HorizonSmoothWindow : code 0
+HorizonCenteredCharacters : code 0
+HorizonCharacterEnvelope : code 0
+
+== lake build ==
+Build completed successfully (18384 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker (modules nouveaux) ==
+HorizonSmoothWindow : code 0
+HorizonCharacterEnvelope : code 0
+HorizonCenteredCharacters : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (27 déclarations, T264C2bCheck.lean) ==
+'Horizon.SmoothWindow.window_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.window_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.window_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.window_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.windowMultiplier_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.windowMultiplier_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.window_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.compact_derivatives_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.inverse_cubic_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.cubic_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.decayKernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.linear_times_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SmoothWindow.linear_envelope_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CharacterEnvelope.charDamp_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CharacterEnvelope.twist_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CharacterEnvelope.dampedMass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CharacterEnvelope.arcZ_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CharacterEnvelope.arcZ_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CharacterEnvelope.twist_arc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CharacterEnvelope.nonprincipal_arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CharacterEnvelope.nonprincipal_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CharacterEnvelope.smooth_character_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CenteredCharacters.finiteTwist_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CenteredCharacters.weighted_class_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CenteredCharacters.centered_weighted_class_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CenteredCharacters.adjacent_diff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CenteredCharacters.abel_monotone_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Remarque d'audit (non appliquée) ==
+Real.one_add_pow_mul_norm_fourier_le vaut pour tout n : (1+|u|^n)‖𝓕f u‖ ≤ ‖f‖₁ + (2π)^{-n}‖f^{(n)}‖₁.
+Le minimum des bornes n=1 et n=3 donne ∫(1+|t|)|ψ| ≤ 8√(M₁M₃) au lieu de 8M₃ : perte δ^{-2} sans
+argument de bande (au lieu de δ^{-3}), δ^{-1} avec le support des dérivées dans les bandes.
+
+== Tests Python (python3 -I test_T264C2b.py) ==
+support_exact 29260
+boundary_exact 35200
+window_float 74580
+plateau_exact 5060
+cubic_exact 10000
+envelope_exact 10000
+abel_identity_exact 1500
+abel_monotone_exact 1500
+variation_exact 1500
+centered_total_exact 1806
+arc_geometry_float 4000
+large_frequency_float 3793
+phase_float 4000
+geometric_float 4000
+mellin_float 414
+parameters_exact 49
+total 186662
+Sortie identique à TEST_T264C2b.txt.

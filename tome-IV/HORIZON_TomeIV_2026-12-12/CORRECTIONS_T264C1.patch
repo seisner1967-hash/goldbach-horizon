@@ -1,0 +1,20 @@
+--- a/HorizonChannelMain.lean
++++ b/HorizonChannelMain.lean
+@@ -86,7 +86,7 @@
+       ((N : ℝ) - (r % d : ℕ)) * ((a : ℝ) / (d : ℝ)) +
+         ((-((r / d : ℕ) : ℤ) * (a : ℤ) : ℤ) : ℝ) := by
+     rw [hdecomp]
+-    push_cast
++    simp only [Int.cast_mul, Int.cast_neg, Int.cast_natCast]
+     field_simp <;> ring
+   rw [he, phase_add, phase_int, mul_one]
+ 
+@@ -168,7 +168,7 @@
+   have hll : (X : ℝ) ≤ 3*((N-r : ℕ) : ℝ) := by exact_mod_cast hl
+   have huu : 3*((N-r : ℕ) : ℝ) ≤ 4*(X : ℝ) := by exact_mod_cast hu
+   unfold scaledWeight
+-  simp only [W_plateau _ ((le_div_iff₀ hx).2 (by linarith)) ((div_le_iff₀ hx).2 (by linarith)), Complex.ofReal_one]
++  simp only [W_plateau (((N-r : ℕ) : ℝ)/(X : ℝ)) ((le_div_iff₀ hx).2 (by linarith)) ((div_le_iff₀ hx).2 (by linarith)), Complex.ofReal_one]
+ 
+ /-- The signal minus its finite rational model is the compact residual
+     correlation minus the prime-power defect, with the certified sign Λ-F_D. -/

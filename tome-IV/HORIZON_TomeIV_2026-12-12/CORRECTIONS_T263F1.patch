@@ -1,0 +1,90 @@
+--- original/HorizonAbelEnergy.lean	2026-12-11 05:07:55.628335885 +0100
++++ corrige/HorizonAbelEnergy.lean	2026-12-11 05:03:49.380026130 +0100
+@@ -11,17 +11,17 @@
+ def energy {ι : Type*} (S : Finset ι) (u : ι → ℂ) : ℝ :=
+   ∑ x ∈ S, ‖u x‖^2
+ 
+-def partial (z : ℕ → ℂ) (n : ℕ) : ℂ := ∑ j ∈ range n, z j
++def partialSum (z : ℕ → ℂ) (n : ℕ) : ℂ := ∑ j ∈ range n, z j
+ 
+ /-- Abel's identity with the endpoint weight at n, valid also at n = 0. -/
+ theorem abel_finite (z w : ℕ → ℂ) (n : ℕ) :
+-    (∑ j ∈ range n, z j*w j) = partial z n*w n +
+-      ∑ j ∈ range n, partial z (j+1)*(w j-w (j+1)) := by
++    (∑ j ∈ range n, z j*w j) = partialSum z n*w n +
++      ∑ j ∈ range n, partialSum z (j+1)*(w j-w (j+1)) := by
+   induction n with
+-  | zero => simp [partial]
++  | zero => simp [partialSum]
+   | succ n ih =>
+     simp only [sum_range_succ]
+-    rw [ih, show partial z (n+1) = partial z n + z n by simp [partial, sum_range_succ]]
++    rw [ih, show partialSum z (n+1) = partialSum z n + z n by simp [partialSum, sum_range_succ]]
+     ring
+ 
+ theorem energy_nonneg {ι : Type*} (S : Finset ι) (u : ι → ℂ) :
+@@ -79,17 +79,17 @@
+     (w : ℕ → ℂ) (n : ℕ) (U δ : ℝ) (hU : 0 ≤ U)
+     (hend : ‖w n‖ ≤ 1)
+     (hdiff : ∀ j < n, ‖w j-w (j+1)‖ ≤ δ)
+-    (hp : ∀ j ≤ n, energy S (fun x => partial (z x) j) ≤ U) :
++    (hp : ∀ j ≤ n, energy S (fun x => partialSum (z x) j) ≤ U) :
+     energy S (fun x => ∑ j ∈ range n, z x j*w j) ≤
+       2*(1+(n : ℝ)^2*δ^2)*U := by
+-  let E : ι → ℂ := fun x => partial (z x) n*w n
+-  let V : ℕ → ι → ℂ := fun j x => partial (z x) (j+1)*(w j-w (j+1))
++  let E : ι → ℂ := fun x => partialSum (z x) n*w n
++  let V : ℕ → ι → ℂ := fun j x => partialSum (z x) (j+1)*(w j-w (j+1))
+   have he : energy S E ≤ U := by
+-    have h := energy_mul_const_le S (fun x => partial (z x) n) (w n) 1 hend
+-    exact (show energy S E ≤ energy S (fun x => partial (z x) n) by simpa [E] using h).trans (hp n le_rfl)
++    have h := energy_mul_const_le S (fun x => partialSum (z x) n) (w n) 1 hend
++    exact (show energy S E ≤ energy S (fun x => partialSum (z x) n) by simpa [E] using h).trans (hp n le_rfl)
+   have hv (j : ℕ) (hj : j ∈ range n) : energy S (V j) ≤ δ^2*U := by
+     have hj' := mem_range.mp hj
+-    exact (energy_mul_const_le S (fun x => partial (z x) (j+1)) _ δ (hdiff j hj')).trans
++    exact (energy_mul_const_le S (fun x => partialSum (z x) (j+1)) _ δ (hdiff j hj')).trans
+       (mul_le_mul_of_nonneg_left (hp (j+1) (by omega)) (sq_nonneg _))
+   have hsum : energy S (fun x => ∑ j ∈ range n, V j x) ≤ (n : ℝ)^2*(δ^2*U) := by
+     simpa only [card_range] using energy_sum_uniform S (range n) V (δ^2*U) hv
+@@ -110,7 +110,7 @@
+     (w : ℕ → ℂ) (n R : ℕ) (U c : ℝ) (hU : 0 ≤ U) (hc : 0 ≤ c)
+     (hR : 0 < R) (hn : n ≤ R) (hend : ‖w n‖ ≤ 1)
+     (hdiff : ∀ j < n, ‖w j-w (j+1)‖ ≤ c/(R : ℝ))
+-    (hp : ∀ j ≤ n, energy S (fun x => partial (z x) j) ≤ U) :
++    (hp : ∀ j ≤ n, energy S (fun x => partialSum (z x) j) ≤ U) :
+     energy S (fun x => ∑ j ∈ range n, z x j*w j) ≤ 2*(1+c^2)*U := by
+   have hRp : 0 < (R : ℝ) := by exact_mod_cast hR
+   have hnR : (n : ℝ) ≤ R := by exact_mod_cast hn
+--- original/HorizonDirichletBlocks.lean	2026-12-11 05:07:55.628559445 +0100
++++ corrige/HorizonDirichletBlocks.lean	2026-12-11 05:05:28.781091353 +0100
+@@ -84,9 +84,8 @@
+ theorem block_local_injective (r R : ℕ) :
+     Function.Injective (fun t : ℕ => (blockIndex r R t,localIndex r R t)) := by
+   intro t u h
+-  have hb := congrArg Prod.fst h
+-  have hl := congrArg Prod.snd h
+-  rw [block_reconstruct r R t, block_reconstruct r R u, hb, hl]
++  simp only [Prod.mk.injEq] at h
++  rw [block_reconstruct r R t, block_reconstruct r R u, h.1, h.2]
+ 
+ /-- The actual block labels occupy a small rectangle. -/
+ theorem block_index_card_le (r R T : ℕ) (hr : 0 < r) :
+@@ -116,7 +115,7 @@
+ theorem slow_block_energy {ι : Type*} (S : Finset ι) (z : ι → ℕ → ℂ)
+     (n R : ℕ) (s γ U : ℝ) (hR : 0 < R) (hn : n ≤ R) (hU : 0 ≤ U)
+     (hγ : |γ| ≤ 1/((R : ℝ)+1))
+-    (hp : ∀ j ≤ n, energy S (fun x => partial (z x) j) ≤ U) :
++    (hp : ∀ j ≤ n, energy S (fun x => partialSum (z x) j) ≤ U) :
+     energy S (fun x => ∑ j ∈ range n, z x j*phase (s+(j : ℝ)*γ)) ≤
+       2*(1+(2*Real.pi)^2)*U := by
+   exact abel_short_block S z (fun j => phase (s+(j : ℝ)*γ)) n R U (2*Real.pi)
+@@ -129,7 +128,7 @@
+     (z : κ → ι → ℕ → ℂ) (n : κ → ℕ) (s : κ → ℝ) (R : ℕ) (γ U : ℝ)
+     (hR : 0 < R) (hU : 0 ≤ U) (hγ : |γ| ≤ 1/((R : ℝ)+1))
+     (hn : ∀ b ∈ B, n b ≤ R)
+-    (hp : ∀ b ∈ B, ∀ j ≤ n b, energy S (fun x => partial (z b x) j) ≤ U) :
++    (hp : ∀ b ∈ B, ∀ j ≤ n b, energy S (fun x => partialSum (z b x) j) ≤ U) :
+     energy S (fun x => ∑ b ∈ B, ∑ j ∈ range (n b), z b x j*phase (s b+(j : ℝ)*γ)) ≤
+       (B.card : ℝ)^2*(2*(1+(2*Real.pi)^2)*U) := by
+   apply energy_sum_uniform

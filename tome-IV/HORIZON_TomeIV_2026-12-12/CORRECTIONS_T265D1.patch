@@ -1,0 +1,68 @@
+--- a/HorizonPracharBridge.lean	2026-12-11 21:05:14.336484405 +0100
++++ b/HorizonPracharBridge.lean	2026-12-11 21:05:14.339479281 +0100
+@@ -15,7 +15,7 @@
+   (∑ n ∈ (Ioc y (y+h)).filter (fun n : ℕ => (n : ZMod q) = a),
+     ArithmeticFunction.vonMangoldt n) - (h : ℝ)/(q.totient : ℝ)
+ 
+-def sampledVariance (q X h : ℕ) : ℝ :=
++def sampledVariance (q X h : ℕ) [NeZero q] : ℝ :=
+   ∑ a : (ZMod q)ˣ, ∑ y ∈ Ico X (4*X), (intervalError a y h)^2
+ 
+ /-- Published Prachar bound after enlarging the integration interval to
+@@ -57,7 +57,8 @@
+       have hk0 : k ≠ 0 := by intro h; subst k; simp at hk; omega
+       obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk0
+       have hlt : q*(j+1) < q*(J+1) := by
+-        rw [Nat.mul_succ]
++        rw [Nat.succ_eq_add_one] at hk
++        have hJ1 : q*(J+1) = q*J+q := by ring
+         omega
+       have hj : j < J := by
+         have := Nat.lt_of_mul_lt_mul_left hlt
+@@ -66,7 +67,7 @@
+   unfold intervalError prefixError
+   rw [← he,Finset.sum_image (fun j _ k _ hh => by
+     change x+q*(j+1)=x+q*(k+1) at hh
+-    exact Nat.add_right_cancel (Nat.eq_of_mul_eq_mul_left hq (Nat.add_left_cancel hh)))] <;> simp only [Nat.cast_mul]
++    exact Nat.add_right_cancel (Nat.eq_of_mul_eq_mul_left hq (Nat.add_left_cancel hh)))] <;> simp only [Nat.cast_mul] <;> rfl
+ 
+ /-- Sampling boxes for a fixed reduced class are disjoint. -/
+ theorem sample_injective {q : ℕ} [NeZero q] (a : (ZMod q)ˣ) (X : ℕ) :
+--- a/HorizonPracharIntegral.lean	2026-12-11 21:05:14.338127682 +0100
++++ b/HorizonPracharIntegral.lean	2026-12-11 21:05:14.339500723 +0100
+@@ -11,7 +11,7 @@
+ 
+ /-- For integer h and real y≥0, the ordinary (y,y+h] prime-power
+ sum is exactly the integer window at floor y, since h is integral. -/
+-def integralVariance (q X h : ℕ) : ℝ :=
++def integralVariance (q X h : ℕ) [NeZero q] : ℝ :=
+   ∑ a : (ZMod q)ˣ, ∫ y in (X:ℝ)..(2*X:ℝ), (intervalError a ⌊y⌋₊ h)^2
+ 
+ /-- Prachar as quoted in Goldston–Yıldırım, CJM 50 (1998), (1.1)–(1.4),
+@@ -29,6 +29,7 @@
+       (Set.Ioo (n:ℝ) ((n:ℝ)+1)) := by
+     intro y hy
+     have hn : 0 ≤ y := (Nat.cast_nonneg n).trans hy.1.le
++    show f ⌊y⌋₊ = f n
+     rw [(Nat.floor_eq_iff hn).mpr ⟨hy.1.le,hy.2⟩]
+   constructor
+   · apply (intervalIntegrable_congr_uIoo (by
+@@ -56,7 +57,7 @@
+       Finset.sum_Ico_succ_top hk]
+ 
+ /-- The factor 3 from [X,4X] is exactly two adjacent dyadic intervals. -/
+-theorem sampled_eq_integrals (q X h : ℕ) : sampledVariance q X h =
++theorem sampled_eq_integrals (q X h : ℕ) [NeZero q] : sampledVariance q X h =
+     integralVariance q X h + integralVariance q (2*X) h := by
+   unfold sampledVariance integralVariance
+   rw [← Finset.sum_add_distrib]
+@@ -68,7 +69,8 @@
+   push_cast at h1 h2
+   change (∑ y ∈ Ico X (4*X), f y) =
+     (∫ y in (X:ℝ)..(2*X:ℝ), f ⌊y⌋₊) +
+-    ∫ y in (2*X:ℝ)..(2*(2*X):ℝ), f ⌊y⌋₊
++    ∫ y in ((2*X:ℕ):ℝ)..(2*((2*X:ℕ):ℝ)), f ⌊y⌋₊
++  push_cast
+   rw [show (2:ℝ)*(2*X)=4*X by ring,h1,h2]
+   exact (Finset.sum_Ico_consecutive f (by omega : X ≤ 2*X) (by omega : 2*X ≤ 4*X)).symm
+ 

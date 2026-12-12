@@ -1,0 +1,33 @@
+--- a/HorizonSemiAggregation.lean
++++ b/HorizonSemiAggregation.lean
+@@ -109,7 +109,7 @@
+     (∑ z ∈ semiPairs N, f (z.1*z.2)) =
+       ∑ p ∈ semiOuter N, ∑ q ∈ semiRow N p, f (p*q) := by
+   unfold semiPairs
+-  rw [sum_filter, Finset.sum_product]
++  rw [sum_filter, Finset.product_eq_sprod, Finset.sum_product]
+   apply sum_congr rfl
+   intro p hp
+   dsimp only
+@@ -196,7 +196,7 @@
+       (Icc l u).filter Nat.Prime := by
+     ext q
+     simp only [mem_filter,mem_range,mem_Icc]
+-    omega
++    exact ⟨fun h => h.2, fun h => ⟨by have := h.1.2; omega, h⟩⟩
+   rw [← he, sum_filter]
+   apply sum_congr rfl
+   intro q hq
+--- a/HorizonChannelDistribution.lean
++++ b/HorizonChannelDistribution.lean
+@@ -72,7 +72,9 @@
+       have hh := hsharp d b N ((N+2)/3) (2*N/3) H hb hlow hlu hu hH hHN
+       unfold mass
+       rw [population_centered _ d b (fun r hr => Nat.Coprime.symm (hs r hr).2)]
+-      change |∑ r ∈ (Icc ((N+2)/3) (2*N/3)).filter Nat.Prime, classCoefficient d b r| ≤ _
++      have hpop : population .prime N = (Icc ((N+2)/3) (2*N/3)).filter Nat.Prime := by
++        ext r; simp [population, central, eligible]
++      rw [hpop]
+       rw [prime_row_centered _ _ N d b hu]
+       exact hh
+   | semi =>

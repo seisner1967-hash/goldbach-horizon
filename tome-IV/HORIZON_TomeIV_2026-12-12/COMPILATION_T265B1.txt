@@ -1,0 +1,35 @@
+HORIZON T265-B1 — journal de compilation (contre-audit du 11/12/2026)
+
+Environnement : Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Base : Horizon_T265B0_compile — 282/283 fichiers identiques à l'octet (seul lakefile.toml diffère : 3 racines ajoutées).
+Pièces jointes séparées (7 fichiers + 4 doublons « (1) ») identiques à celles du ZIP.
+Amont : upstream/GrhGoldbachExceptionDensity.lean, SHA256 cdd98688f629374c…, inchangé.
+Motifs interdits (sorry, admit, axiom, opaque, unsafe, implemented_by, #eval, run_cmd, macro, set_option) : aucun.
+
+1. HorizonStructureInput.lean — compile tel quel (appel à Finset.pluennecke_ruzsa_inequality_nsmul_sub_nsmul_add
+   et conversion ℚ≥0 -> ℕ compris).
+2. HorizonStructureRarity.lean — compile tel quel.
+   Aucune correction, aucun énoncé modifié.
+3. lake build : Build completed successfully (18 450 tâches).
+4. lake env lean T265B1Check.lean : 16/16 déclarations dans les axiomes standards
+   (14 -> [propext, Classical.choice, Quot.sound] ; integerImage_card -> [propext, Quot.sound] ;
+   direction_injective -> [propext]).
+   T264D1Check (14), T264D2Check (27), T264D3Check (10), T265B0Check (15) rejoués : inchangés.
+5. leanchecker HorizonStructureInput : code 0. leanchecker HorizonStructureRarity : code 0.
+6. python3 -I test_T265B1.py (lancé depuis un répertoire séparé) : 44 298 contrôles exacts, code 0,
+   sortie identique octet par octet à TEST_T265B1.txt.
+
+Sémantique de `(n:ℕ) • A` (Finset ℤ, scope Pointwise) : vérifiée. L'instance élaborée dans SandersDirection est
+   Finset.nsmul (somme itérée A+…+A), non Finset.smulFinset (dilatation {n·a}) ;
+   `(2:ℕ) • A = A + A` par two_nsmul et `1 ∈ (2:ℕ) • {0,1}` compilent.
+
+Contenu des interfaces Prop (vérifié sur papier) :
+   - BSGPolynomial : conséquence correcte du BSG classique à deux ensembles (|A'|,|B'| ≥ cK^(−C)|S|,
+     |A'+B'| ≤ CK^C|S|) via Ruzsa |A'+A'|·|B'| ≤ |A'+B'|², les constantes étant absorbées dans K^b (K ≥ 2).
+   - SandersDirection : conséquence correcte du théorème 11.3 de Sanders (2012). Pour P symétrique de rang d,
+     |P| ≤ (2M)^d où M = plus grand nombre de termes 0,q,…,N q d'une direction ; d'où
+     log|A| ≤ (C₁+C₂)·ℓ⁴·(log M + log 2ℓ) puisque log 2 ≤ log 2ℓ pour K ≥ 2. Cas P = {0} : q = 1, M = 1.
+     La propreté n'est pas même nécessaire pour cette conséquence.
+   Aucune des deux n'est vide ni trop forte ; les théorèmes conditionnels ne sont pas vacuement vrais.
+
+Compteur : 472 (T265-B0) + 16 = 488 déclarations certifiées, hors corollaires d'audit.

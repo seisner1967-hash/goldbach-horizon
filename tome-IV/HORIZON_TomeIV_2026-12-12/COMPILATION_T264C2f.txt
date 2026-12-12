@@ -1,0 +1,62 @@
+Compilation T264-C2f, 11/12/2026 (audit). Base T264-C2e compilée (218 fichiers) identique octet pour octet ; seul lakefile.toml modifié (3 racines ajoutées).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont inchangé (SHA256 cdd98688…).
+
+Corrections (voir CORRECTIONS_T264C2f.patch), toutes internes aux preuves, aucun énoncé modifié :
+ HorizonSemiAggregation
+  - semi_row_sum : le but porte Finset.product (fonction) alors que Finset.sum_product attend la notation ×ˢ ;
+    Finset.product_eq_sprod inséré avant.
+  - prime_row_centered : omega ne traite pas une équivalence contenant l'atome q.Prime ; les deux sens écrits
+    explicitement (omega seulement pour q < 2Y+1).
+ HorizonChannelDistribution
+  - channel_centered_of_grh : 'change' échoue car population est définie sous 'classical' (instance de
+    décidabilité classique) alors que '.filter Nat.Prime' utilise l'instance de Nat.Prime ; remplacé par une
+    égalité d'ensembles prouvée par ext/simp, puis rw.
+
+== lake env lean (modules nouveaux, après correction) ==
+HorizonSemiAggregation : code 0
+HorizonChannelDistribution : code 0
+
+== lake build ==
+Build completed successfully (18406 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker (modules nouveaux) ==
+HorizonSemiAggregation : code 0
+HorizonChannelDistribution : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (17 déclarations, T264C2fCheck.lean) ==
+'Horizon.SemiAggregation.minFac_ordered_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SemiAggregation.factorPair_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SemiAggregation.semiRow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SemiAggregation.semiPairs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SemiAggregation.semi_population_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SemiAggregation.semi_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SemiAggregation.residue_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SemiAggregation.coefficient_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SemiAggregation.population_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SemiAggregation.prime_row_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SemiAggregation.semiOuter_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.SemiAggregation.semi_centered_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelDistribution.rough_gt_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelDistribution.population_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelDistribution.semiOuter_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelDistribution.channel_centered_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelDistribution.channel_main_truncated_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python (python3 -I test_T264C2f.py) ==
+population_bijection 1000
+no_duplicate 1000
+reduced_population 6709
+centered_rows 16790
+triangle 16790
+canonical_pair 10818
+row_scales 3170
+rough_scale 3170
+row_endpoints 10000
+residue_permutation 1260
+reduced_preimage 37702
+coefficient_transport 37702
+total 146111
+Sortie identique à TEST_T264C2f.txt.

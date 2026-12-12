@@ -1,0 +1,59 @@
+Compilation T264-C2d, 11/12/2026 (audit). Base T264-C2c compilée (201 fichiers) identique octet pour octet ; seul lakefile.toml modifié (2 racines ajoutées).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont inchangé (SHA256 cdd98688…).
+Remarque : dans le répertoire de build de l'auditeur, AuditCheck.lean et audit/HorizonTailBound_preuve_independante.lean
+diffèrent des copies archivées ; ils ne sont ni racines du lakefile ni importés par aucun module (hors graphe).
+
+Corrections (voir CORRECTIONS_T264C2d.patch) :
+ affine_deriv : identifiant 'hg∞' invalide (∞ n'est pas un caractère d'identifiant) ; renommé 'hgi'.
+ ofReal_iteratedDeriv : l'énoncé '(iteratedDeriv k f u : ℂ)' ne typait pas (élaboration directe dans ℂ, f attendu
+   ℝ → ℂ) ; écrit '((iteratedDeriv k f u : ℝ) : ℂ)'. Seule modification du texte d'un énoncé : annotation de type,
+   sens inchangé (coercion de la dérivée réelle). Même annotation dans le 'have he' de la preuve.
+   '(by simp)' pour ↑k < ∞ dans WithTop ℕ∞ remplacé par WithTop.coe_lt_coe.mpr (ENat.coe_lt_top k).
+ Les erreurs de multiplier_deriv_bound et multiplier_plateau_deriv découlaient du lemme précédent (inconnu) ;
+ aucune modification nécessaire.
+
+== lake env lean HorizonUniformDerivatives.lean (après correction) ==
+code 0
+
+== lake build ==
+Build completed successfully (18394 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker ==
+HorizonUniformDerivatives : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (12 déclarations, T264C2dCheck.lean) ==
+'Horizon.UniformDerivatives.transition_deriv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformDerivatives.transition_deriv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformDerivatives.transition_bound_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformDerivatives.affine_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformDerivatives.affine_transition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformDerivatives.product_deriv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformDerivatives.ofReal_iteratedDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformDerivatives.multiplier_deriv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformDerivatives.multiplier_plateau_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformDerivatives.multiplier_deriv_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformDerivatives.uniform_window_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformDerivatives.smooth_character_window_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python (python3 -I test_T264C2d.py) ==
+binomial_exact 4
+surrogate_derivatives_exact 1204
+affine_left_exact 10000
+affine_right_exact 10000
+leibniz_window_exact 10000
+leibniz_multiplier_exact 10000
+outside_exact 7420
+band_majorant_exact 10000
+plateau_exact 444
+l1_order0_exact 2500
+l1_order1_exact 2500
+l1_order3_exact 2500
+mixed_budget1_exact 2500
+mixed_budget3_exact 2500
+parameters_exact 100
+energy_exponent_exact 100
+total 71772
+Sortie identique à TEST_T264C2d.txt.

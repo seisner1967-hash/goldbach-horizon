@@ -1,0 +1,59 @@
+HORIZON — T265-B2 + D2 — Journal de compilation (contre-audit du 11/12/2026)
+
+Environnement : Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Base : T265-D1 compilé. 345 fichiers sur 346 identiques ; seul lakefile.toml change (4 racines
+ajoutées). 8 fichiers nouveaux. Les 13 pièces jointes, doublons compris, sont identiques à
+l'archive. Empreinte amont cdd98688f629374c… conforme. Aucun sorry/admit/axiom/opaque/
+native_decide. Aucun dépôt distant modifié, aucun script amont exécuté.
+
+1. Compilation : 3 erreurs, corrigées par 3 modifications de preuve (CORRECTIONS_T265B2.patch).
+   (a) HorizonPublishedBSG / intPairCount_zero : `fun he => …` sans type, donc `▸` impossible.
+       Remplacé par `fun he : i+j=n => …`.
+   (b) HorizonPublishedBSG / intEnergy_eq : `by push_cast` laissait `↑a+↑b = ↑a+↑b`
+       (instances de transtypage distinctes). Remplacé par `(Nat.cast_add a b).symm`.
+   (c) HorizonPublishedSanders / sandersDirection_of_properGAP : hypothèse d'injectivité
+       non bêta-réduite pour omega. Remplacé par `add_right_injective a`.
+   HorizonPracharRestricted : compilé sans modification.
+   AUCUN ÉNONCÉ MODIFIÉ (définitions, interfaces, théorèmes).
+
+2. `lake build` : Build completed successfully (18494 jobs).
+
+3. `lake env lean T265B2Check.lean` : 16/16 déclarations dépendent uniquement de
+   [propext, Classical.choice, Quot.sound]. Aucun sorryAx.
+   #check : quantitative_of_restricted_published_inputs (hGRH : PrimitiveGRH)
+     (hp : PracharIntegralRestricted) (hb : BSGTwoSet) (hs : SandersProperGAP) :
+     QuantitativeTarget singularSeries
+
+4. leanchecker : HorizonPublishedBSG 0 ; HorizonPublishedSanders 0 ; HorizonPracharRestricted 0.
+
+5. Rejeu : 37 fichiers *Check.lean antérieurs, 526 #print axioms, tous inclus dans
+   {propext, Classical.choice, Quot.sound}. Lignes repliées recollées avant comparaison.
+
+6. Python : `python3 -I test_T265B2.py`, lancé depuis un répertoire isolé. Sortie identique
+   octet pour octet à TEST_T265B2.txt : 26 001 contrôles, 0,8 s.
+
+7. Fidélité des interfaces, vérifiée sur les sources :
+   - BSGTwoSet ↔ Zhao, théorème 7.13.7. Mêmes hypothèses |A|,|B| ≤ n et E(A,B) ≥ n³/K,
+     où E compte les quadruplets, c'est-à-dire Σ r(s)². Conclusions en K^{O(1)}.
+     L'interface restreint K à un entier ≥ 2 et absorbe les constantes ; elle n'est pas
+     plus forte que le théorème publié.
+   - SandersProperGAP ↔ Sanders 2012, théorème 11.3. G sans torsion ;
+     |A+S| ≤ K·min(|A|,|S|) ; progression propre et symétrique contenue dans
+     (A−A)+(S−S) ; d(K) = O(log⁴ 2K) ; taille ≥ exp(−h(K))|A+S| avec
+     h(K) = O(log⁴ 2K · log(2 log 2K)). Coordonnées |l_i| ≤ L_i, L_i ∈ ℕ. Dans ℤ,
+     H est trivial. L'interface reprend exactement ces conventions.
+   - PrimitiveGRH utilise `DirichletCharacter.LFunction`, c'est-à-dire le prolongement
+     analytique de Mathlib, et non `LSeries`. Celle-ci vaut 0 par convention hors de la
+     zone de convergence, ce qui rendrait l'hypothèse fausse et le théorème vide.
+     PrimitiveGRH est donc la vraie GRH : pas de vacuité.
+   - Déductions vérifiées sur papier : b = 4c via Ruzsa ; |P| ≤ (2M)^d ;
+     log|A| ≤ 2C ℓ⁴ (log M + log 2ℓ).
+
+8. Pour T265-E : la révision Mathlib épinglée contient le théorème des nombres premiers
+   (Mathlib/NumberTheory/LSeries/WeakPNT.lean : Chebyshev.tendsto_theta_div_atTop,
+   Nat.isEquivalent_primeCounting, axiomes standards vérifiés). Attention : les seules
+   bornes de Chebyshev de Mathlib, θ(n) ≥ n log 2 − … et θ(x) ≤ x log 4, ne suffisent pas
+   pour l'intervalle [N/3, 2N/3] (rapport 2, borne nulle). singularSeries_ge_one est
+   déjà certifié.
+
+Compteur : 551 (T265-D1) + 16 = 567 déclarations certifiées, hors corollaires d'audit.

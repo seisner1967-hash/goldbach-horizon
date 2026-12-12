@@ -1,0 +1,65 @@
+Compilation T264-B quater, 11/12/2026 (audit). Base T264-B ter compilée (157 fichiers) identique octet pour octet ; seul lakefile.toml modifié (3 racines ajoutées).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont upstream/GrhGoldbachExceptionDensity.lean inchangé. Déclarations amont nouvellement utilisées,
+toutes publiques : exists_rational_arc_approximation (l. 4384), mem_majorArcIndices (l. 4124),
+mangoldtWeight_summable (l. 3243).
+
+Corrections (voir CORRECTIONS_T264Bquater.patch) :
+ HorizonUniformSpectrum, fourier_phase : 'AddCircle.fourier' et 'AddCircle.fourier_coe_apply' n'existent pas ;
+   remplacés par 'fourier' et 'fourier_coe_apply' (racine), la constante même qu'utilise
+   positiveFrequencySeries en amont. Seule correction touchant le texte d'un énoncé : nom de
+   constante, sens inchangé (l'énoncé original ne désignait aucune constante existante).
+ HorizonUniformSpectrum, uniform_damped_bound : 'le_rfl' ne permettait pas d'inférer le terme 1 ;
+   remplacé par 'le_refl (1 : ℝ)'.
+ HorizonWeightLocal, scaledWeight_step : 'abs_of_nonneg (by positivity)' sans argument explicite
+   s'unifiait avec |W(n/X)-W((n+q)/X)| ; argument précisé '0 ≤ q/X'.
+
+== lake env lean (modules nouveaux, après correction) ==
+HorizonUniformSpectrum : code 0
+HorizonWeightLocal : code 0
+
+== lake build ==
+Build completed successfully (18368 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker (modules nouveaux) ==
+HorizonUniformSpectrum : code 0
+HorizonWeightLocal : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (19 déclarations, T264BquaterCheck.lean) ==
+'Horizon.UniformSpectrum.damp_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.mangoldt_damp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.fourier_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.series_on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.twist_eq_of_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.model_damp_abs_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.residual_damp_abs_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.twist_residual_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.select_negative_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.complementary_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.spectralBudget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.uniform_damped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.UniformSpectrum.uniform_compact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.W_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.W_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.W_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.scaledWeight_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.scaledWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.CompactWeight.scaledWeight_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Compatibilité avec reflected_energy_of_prachar (HorizonLocalReflection, l. 77), relue sans compilation ==
+w = scaledWeight X (X : ℕ) : support (4n<X → 0) par scaledWeight_zero (X>0 découle de 100·q·2H ≤ X),
+borne ‖w‖ ≤ 1 par scaledWeight_norm_le, pas ‖w(x+qj)-w(x+q(j+1))‖ ≤ Kq/X ≤ (K/100)/(2H) par
+scaledWeight_step et 100·q·(2H) ≤ X. Avec c = K/100 les trois hypothèses sur w sont satisfaites.
+Instanciation non codée.
+
+== Tests Python (python3 -I test_T264Bquater.py) ==
+arc_geometry_exact 34092
+complement_exact 17046
+dirichlet_exact 6440
+support_exact 90600
+plateau_exact 30300
+damped_finite_float 500
+total 178978
+Sortie identique à TEST_T264Bquater.txt.

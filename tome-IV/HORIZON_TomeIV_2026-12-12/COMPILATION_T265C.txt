@@ -1,0 +1,51 @@
+HORIZON T265-C — journal de compilation (contre-audit du 11/12/2026)
+
+Environnement : Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Base : Horizon_T265A4_compile — 327/328 fichiers identiques à l'octet (seul lakefile.toml diffère : 3 racines ajoutées).
+Pièces jointes séparées (7 fichiers + 4 doublons « (1) ») identiques à celles du ZIP.
+Amont : upstream/GrhGoldbachExceptionDensity.lean, SHA256 cdd98688f629374c…, inchangé.
+Motifs interdits (sorry, admit, axiom, opaque, unsafe, implemented_by, #eval, run_cmd, macro, set_option) : aucun.
+
+1. HorizonFinalGrowth.lean — 2 corrections, preuves seulement :
+   a) eventually_growth : `Real.isLittleO_log_rpow_atTop` n'existe pas ; le lemme Mathlib est à la racine :
+      `isLittleO_log_rpow_atTop` (Mathlib/Analysis/SpecialFunctions/Pow/Asymptotics.lean, l. 355). La NOTE se trompe
+      sur l'espace de noms.
+   b) eventually_growth, simpa final : abs_of_nonneg énoncé sur la variable `let` L, que simp ne déplie pas ;
+      remplacé par le même lemme énoncé sur `logScale X`.
+2. HorizonQuantitativeTarget.lean — 4 corrections, preuves seulement :
+   a) exclude_large_set : `change 4*(cH+c0+2)*t < L at hv` échoue (associativité de + sur ℝ non définitionnelle)
+      -> égalité `ring` explicite puis `exact` (dépliage des `let`).
+   b) exclude_large_set : `omega` ne connaît pas A.Nonempty ⇒ 1 ≤ |A| -> `hA.card_pos`.
+   c) exclude_large_set : Real.log_pow produit des facteurs ((10:ℕ):ℝ), ((2:ℕ):ℝ) opaques pour (n)linarith
+      -> `push_cast at hlogh`.
+   d) exclude_large_set : idem ((4:ℕ):ℝ) -> `push_cast at hz4`.
+   Aucun énoncé modifié.
+3. lake build : Build completed successfully (18 480 tâches).
+4. lake env lean T265CCheck.lean : 6/6 déclarations -> [propext, Classical.choice, Quot.sound] ; aucun sorryAx.
+   T264D1 … T265A4 rejoués : inchangés (14, 27, 10, 15, 16, 10, 12, 15, 8).
+5. leanchecker HorizonFinalGrowth : code 0. leanchecker HorizonQuantitativeTarget : code 0.
+6. python3 -I test_T265C.py (lancé depuis un répertoire séparé) : 35 000 contrôles exacts, code 0,
+   sortie identique octet par octet à TEST_T265C.txt.
+
+ÉNONCÉ FINAL ÉLABORÉ (#check) :
+   Horizon.Quantitative.quantitativeTarget_of_inputs
+     (hGRH : Horizon.UniformSpectrum.PrimitiveGRH) (hp : Horizon.Prachar.PracharReducedPrefix)
+     (hbsg : Horizon.StructureInput.BSGPolynomial) (hsanders : Horizon.StructureInput.SandersDirection) :
+     Horizon.TwoChannels.QuantitativeTarget Horizon.TwoChannels.singularSeries
+   Axiomes : [propext, Classical.choice, Quot.sound]. Les quatre antécédents sont des arguments, aucun n'est un axiome.
+
+Définitions vérifiées (inchangées depuis leur introduction) :
+   - QuantitativeTarget singular : ∀ A β, 0 < A → 0 < β → β < 1/5 → ∃ K > 0, ∃ X₀, ∀ X ≥ X₀,
+     |badBoth singular A X| ≤ K·√X·exp(−(log X)^β) ;  badBoth = bad .prime ∪ bad .semi.
+   - PrimitiveGRH : ∀ Q, ∀ χ primitif mod Q, ∀ s, 0 < Re s < 1, L(χ, s) = 0 → Re s = 1/2
+     (formulation fidèle de GRH pour les fonctions L de Dirichlet primitives, RH comprise ; pas plus forte).
+   - PracharReducedPrefix : ∃ C > 0, ∀ q X J, 1 ≤ J, 3qJ ≤ X ⇒
+     Σ_{a ∈ (ℤ/q)ˣ} Σ_{x ∈ [X,2X], x ≡ a} (Σ_{j<J} Λ(x+q(j+1)) − qJ/φ(q))² ≤ C·X·J·(1+log X)⁴.
+
+Vérification papier de la contradiction : correcte.
+   BSG : log|A'| ≥ (L−c0)/2 − t − b·log K > L/4 ;  longueur interdite h = ⌊Θ⌋+1, Θ = K^(10b)(Q₀L^f)² ;
+   direction_local_obstruction ⇒ M ≤ 5L^J·h ⇒ log M ≤ c_M·t ;  Sanders ⇒ log|A'| ≤ C·c_E⁴(c_M+2c_E)·t⁵ = O(L^(5β)) ;
+   contradiction pour 5β < 1. Conclusion par canal |bad| ≤ √X·exp(−L^β) ≤ √X·exp(−(log X)^β), puis
+   badBoth_card_le, constante K = 2.
+
+Compteur : 533 (T265-A4) + 6 = 539 déclarations certifiées, hors corollaires d'audit.

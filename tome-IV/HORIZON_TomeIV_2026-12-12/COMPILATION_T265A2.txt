@@ -1,0 +1,39 @@
+HORIZON T265-A2 — journal de compilation (contre-audit du 11/12/2026)
+
+Environnement : Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Base : Horizon_T265A1_compile (T265A1Audit compris) — 300/301 fichiers identiques à l'octet
+(seul lakefile.toml diffère : 2 racines ajoutées).
+Pièces jointes séparées (6 fichiers + 5 doublons « (1)/(2) ») identiques à celles du ZIP.
+Amont : upstream/GrhGoldbachExceptionDensity.lean, SHA256 cdd98688f629374c…, inchangé.
+Motifs interdits (sorry, admit, axiom, opaque, unsafe, implemented_by, #eval, run_cmd, macro, set_option) : aucun.
+
+Énoncés certifiés réutilisés, vérifiés : prime_mass_le, semi_mass_le, globalBudget, spectralBudget,
+changeBudget, tailCriterion, eventually_logpow_le (T265A1Audit).
+
+1. HorizonGlobalConversion.lean — 2 corrections, preuves seulement :
+   a) spectral_conversion, l. 138 : `gcongr <;> positivity` laissait deux buts annexes que positivity ne
+      prouve pas sans hypothèses : 0 ≤ 1 + log(D²) et 0 ≤ e⁶·L. Ajout de deux alternatives explicites
+      (log_nonneg avec D ≥ 1 ; mul_nonneg avec L ≥ 1).
+   b) eventually_fourth_cutoff, l. 344 : après norm_num, le but est `256 ≤ X` dans ℕ alors que hx vit
+      dans ℝ -> `exact_mod_cast hx`.
+   Aucun énoncé modifié.
+2. lake build : Build completed successfully (18 460 tâches).
+3. lake env lean T265A2Check.lean : 12/12 déclarations -> [propext, Classical.choice, Quot.sound] ; aucun sorryAx.
+   T264D1 (14), T264D2 (27), T264D3 (10), T265B0 (15), T265B1 (16), T265A1 (10) rejoués : inchangés.
+4. leanchecker HorizonGlobalConversion : code 0.
+5. python3 -I test_T265A2.py (lancé depuis un répertoire séparé) : 13 949 contrôles exacts, code 0,
+   sortie identique octet par octet à TEST_T265A2.txt.
+
+Vérification papier :
+   - masse : log N ≥ L/2, log √N ≥ L/4, √N ≤ 2X/L (via L² ≤ X) ; M = 36·chebConst + 8 log 4 + 2 couvre
+     les deux canaux. L ≤ 2 log X dès X ≥ 6e. Correct.
+   - globalBudget(D, 2X+1) ≤ (6·chebConst + 8e⁶)·X·L ≈ 3 260·X·L. Correct.
+   - spectralBudget ≤ (C + 6 + 2e⁶)·Z³·L^(B+1) ≤ (C + 7 + 2e⁶)·Z³·L^(B+1). Correct.
+   - changeBudget ≤ 19H + 17T² + 2 (X ≤ 8T³) ; gel : 608·G·L^(2A+1) ≤ L^J suffit, garanti par
+     J ≥ 2A+2 et L ≥ 608·G (≈ 1,98·10⁶ ; critère volontairement grossier, il n'exploite pas J − 2A − 1 > 1).
+   - global_energy_numeric : 27·16·16 = 6 912 et Z⁶/X = Z² = √X ; exposant 4A + 2B + 1 + 3J. Correct.
+   - eventually_fourth_cutoff : Z/L^B ≥ 2 via 16·L^(4B) ≤ X ; 4D ≤ √X via Z ≥ 4 ; critère de queue via
+     X¹⁸ ≤ (D+1)⁷²·L^(72B) et C18⁸·L^(72B) ≤ X. Correct : le critère de queue de T265-A1 est désormais
+     établi asymptotiquement, non supposé.
+
+Compteur : 498 (T265-A1) + 12 = 510 déclarations certifiées, hors corollaires d'audit.

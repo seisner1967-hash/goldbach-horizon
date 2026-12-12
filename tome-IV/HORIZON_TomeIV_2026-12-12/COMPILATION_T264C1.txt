@@ -1,0 +1,54 @@
+Compilation T264-C1, 11/12/2026 (audit). Base T264-B quater compilée (166 fichiers) identique octet pour octet ; seul lakefile.toml modifié (2 racines ajoutées).
+Note : la racine de l'archive candidate s'appelait encore Horizon_T264Bquater_compile ; renommée Horizon_T264C1_compile ici.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fichier amont upstream/GrhGoldbachExceptionDensity.lean inchangé.
+Définitions historiques réutilisées vérifiées : residual = Λ − F_D, smoothedResidual D w n = residual D n * w n,
+primeDefect = Λ − θ, central N = Icc ((N+2)/3) (2N/3), signal c N = Σ_{r∈population} θ(N−r).
+
+Corrections (voir CORRECTIONS_T264C1.patch), aucun énoncé modifié :
+ shiftedRow_mod : push_cast réécrivait ((r/d : ℕ) : ℤ) en division entière (↑r/↑d : ℤ) ;
+   remplacé par simp only [Int.cast_mul, Int.cast_neg, Int.cast_natCast].
+ central_weight_one : 'W_plateau _' laissait l'argument en méta-variable (linarith impuissant) ;
+   argument explicite ((N-r : ℕ) : ℝ)/(X : ℝ).
+
+== lake env lean HorizonChannelMain.lean (après correction) ==
+code 0
+
+== lake build ==
+Build completed successfully (18372 jobs).. Aucun avertissement 'declaration uses sorry'.
+
+== leanchecker ==
+HorizonChannelMain : code 0
+(Les modules de la base sont inchangés ; leurs rejeux figurent dans les journaux antérieurs.)
+
+== Axiomes (13 déclarations, T264C1Check.lean) ==
+'Horizon.ChannelMain.phase_neg_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.reduced_phase_neg_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.shiftedRow_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.shiftedRow_eq_ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.shiftedRow_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.row_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.row_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.row_discrepancy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.central_weight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.signal_model_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.reflected_defect_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.finite_main_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ChannelMain.finite_main_error_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Disponibilité de l'estimation en progressions (relevé, 11/12/2026) ==
+Aucune occurrence de Bombieri–Vinogradov, grand crible, Siegel–Walfisz ou formule explicite dans Mathlib fc4f59e5
+ni dans le fichier amont. L'amont fournit seulement primitive_smoothedTwist_bound (l. 6037, borne lissée sous GRH).
+
+== Tests Python (python3 -I test_T264C1.py) ==
+reduced_row_identity 6560
+all_class_l1_bound 6560
+generic_row_discrepancy 10122
+generic_main_bound 500
+channel_row_discrepancy 2940
+channel_main_bound 370
+central_plateau 7012
+prime_power_rectangle 1000
+total 35064
+Sortie identique à TEST_T264C1.txt.

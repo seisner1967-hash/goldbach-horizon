@@ -1,0 +1,44 @@
+Compilation T263-C, 10/12/2026 (audit). HorizonAllStarts.lean compilé SANS MODIFICATION.
+Base T263-B (14 modules + manifeste) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+== lake build ==
+Build completed successfully (18282 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+HorizonRamanujanCoprime : code 0
+HorizonPracharInterface : code 0
+HorizonStrideModel : code 0
+HorizonAllStarts : code 0
+
+== Axiomes (17 déclarations) ==
+'Horizon.Ramanujan.ramanujan_add_stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisorTail_add_stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisorTail_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.completeStride_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.completeStride_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.completeStride_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.completeStride_reduced_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.completeStride_nonreduced_in_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.completeStride_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.strideModel_add_tail_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.strideModel_nonreduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisorTail_energy_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisorTail_energy_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisorTail_energy_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.stride_prefix_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.nonreduced_complete_prefix_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.stride_prefix_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Avertissements (non bloquants) : '<;> ring' jamais exécuté l.83 ; if_pos/if_neg dépréciés (4) ; linter letI.
+
+== Tests Python ==
+Total: 298795

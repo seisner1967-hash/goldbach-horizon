@@ -1,0 +1,33 @@
+--- a/HorizonUniformDerivatives.lean
++++ b/HorizonUniformDerivatives.lean
+@@ -68,8 +68,8 @@
+ theorem affine_deriv (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (k : ℕ) (m c u : ℝ) :
+     iteratedDeriv k (fun x => f (m * x + c)) u =
+       m^k * iteratedDeriv k f (m * u + c) := by
+-  have hg∞ : ContDiff ℝ ∞ (fun x => f (x + c)) := hf.comp (by fun_prop)
+-  have hg : ContDiff ℝ k (fun x => f (x + c)) := hg∞.of_le (by simp)
++  have hgi : ContDiff ℝ ∞ (fun x => f (x + c)) := hf.comp (by fun_prop)
++  have hg : ContDiff ℝ k (fun x => f (x + c)) := hgi.of_le (by simp)
+   rw [iteratedDeriv_comp_const_mul hg m, iteratedDeriv_comp_add_const]
+ 
+ theorem affine_transition_bound (C R m c u : ℝ) (k : ℕ) (hR : 0 ≤ R)
+@@ -118,16 +118,16 @@
+     _ = _ := by ring
+ 
+ theorem ofReal_iteratedDeriv (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (k : ℕ) (u : ℝ) :
+-    iteratedDeriv k (fun x => (f x : ℂ)) u = (iteratedDeriv k f u : ℂ) := by
++    iteratedDeriv k (fun x => (f x : ℂ)) u = ((iteratedDeriv k f u : ℝ) : ℂ) := by
+   induction k generalizing u with
+   | zero => simp
+   | succ k ih =>
+     have he : iteratedDeriv k (fun x => (f x : ℂ)) =
+-        fun x => (iteratedDeriv k f x : ℂ) := by
++        fun x => ((iteratedDeriv k f x : ℝ) : ℂ) := by
+       funext x
+       exact ih x
+     rw [iteratedDeriv_succ, iteratedDeriv_succ, he]
+-    exact ((hf.differentiable_iteratedDeriv k (by simp) u).hasDerivAt.ofReal_comp).deriv
++    exact ((hf.differentiable_iteratedDeriv k (WithTop.coe_lt_coe.mpr (ENat.coe_lt_top k)) u).hasDerivAt.ofReal_comp).deriv
+ 
+ /-- Uniform pointwise estimate, only needed on the compact support. -/
+ theorem multiplier_deriv_bound (C : ℝ) (hC : 1 ≤ C)

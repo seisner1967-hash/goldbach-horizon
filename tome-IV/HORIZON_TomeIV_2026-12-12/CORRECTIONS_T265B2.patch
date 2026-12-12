@@ -1,0 +1,31 @@
+--- a/HorizonPublishedBSG.lean	2026-12-11 21:39:26.354314548 +0100
++++ b/HorizonPublishedBSG.lean	2026-12-11 21:39:26.356127694 +0100
+@@ -45,7 +45,7 @@
+   intro i hi
+   apply sum_eq_zero
+   intro j hj
+-  rw [if_neg (fun he => hn (he ▸ add_mem_add hi hj))]
++  rw [if_neg (fun he : i+j=n => hn (he ▸ add_mem_add hi hj))]
+ 
+ theorem intEnergy_eq (S : Finset ℕ) (P : ℕ)
+     (hspan : ∀ i ∈ S, ∀ j ∈ S, i+j < P) :
+@@ -57,7 +57,7 @@
+     obtain ⟨a,ha,rfl⟩ := (mem_integerImage S i).mp hi
+     obtain ⟨b,hb,rfl⟩ := (mem_integerImage S j).mp hj
+     exact (mem_integerImage (range P) _).mpr
+-      ⟨a+b,mem_range.mpr (hspan a ha b hb),by push_cast⟩
++      ⟨a+b,mem_range.mpr (hspan a ha b hb),(Nat.cast_add a b).symm⟩
+   unfold intEnergy Horizon.FiniteEnergy.additiveEnergy
+   calc
+     _ = ∑ n ∈ integerImage (range P),
+--- a/HorizonPublishedSanders.lean	2026-12-11 21:39:26.357924531 +0100
++++ b/HorizonPublishedSanders.lean	2026-12-11 21:39:26.359494698 +0100
+@@ -200,7 +200,7 @@
+       intro n hn
+       obtain ⟨b,hb,rfl⟩ := mem_image.mp hn
+       exact add_mem_add ha hb
+-    have hi : Function.Injective (fun b : ℤ => a+b) := by intro x y hxy; omega
++    have hi : Function.Injective (fun b : ℤ => a+b) := add_right_injective a
+     simpa only [card_image_of_injective _ hi] using card_le_card hsub
+   let l := Real.log (2*(K:ℝ))
+   have hK' : (4:ℝ) ≤ 2*(K:ℝ) := by

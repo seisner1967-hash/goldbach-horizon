@@ -1,0 +1,55 @@
+HORIZON T265-A3 — journal de compilation (contre-audit du 11/12/2026)
+
+Environnement : Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Base : Horizon_T265A2_compile — 308/309 fichiers identiques à l'octet (seul lakefile.toml diffère : 3 racines ajoutées).
+Pièces jointes séparées (8 fichiers + 4 doublons « (1) », dont HorizonMainThreshold (1)) identiques à celles du ZIP.
+Amont : upstream/GrhGoldbachExceptionDensity.lean, SHA256 cdd98688f629374c…, inchangé.
+Motifs interdits (sorry, admit, axiom, opaque, unsafe, implemented_by, #eval, run_cmd, macro, set_option) : aucun.
+
+Énoncés certifiés réutilisés, vérifiés : channel_complete_log_of_grh (eps = 1/16), logBudget, channelAPError,
+primeAPError, sharpAPBudget, primePowerBudget, semiOuter/semiLower/semiUpper, semiOuter_bounds,
+rough_factor_log, harmonic_budget, badMass_bound, eventually_mass, eventually_logScale.
+
+1. HorizonMainConversion.lean — 5 corrections, preuves seulement :
+   a) prime_error_conversion / hband : `gcongr <;> linarith` décomposait H/d + 2 ≤ Y/(L^k d) + 3 en comparant
+      les dénominateurs (but faux L^k·d ≤ d). Remplacé par le raisonnement explicite
+      H/d ≤ Y/(L^k d) + 1/d, 1/d ≤ 1, puis deux mul_le_mul_of_nonneg.
+   b) prime_error_conversion, dernière étape : inégalité vraie (L ≤ L^(k+1), 1 ≤ √Y·L^(k+1)) mais nlinarith
+      ne reconnaissait pas 12√Y·L/log 2 et 12√Y/log 2·L comme le même terme. Égalités `ring` explicites
+      (hexp, h5) puis linarith.
+   c) channel_error_conversion : `Z^4 ≤ Z^6 := by gcongr` laissait `4 ≤ 6` -> pow_le_pow_right₀ hZ.
+   d) channel_error_conversion : `L^(k+1) ≤ L^(k+2) := by gcongr` laissait `1 ≤ 2` -> pow_le_pow_right₀ hL.
+   e) channel_error_conversion (semi) : `rw [div_eq_mul_inv, …]` réécrivait le mauvais membre -> `rw [mul_sum, sum_div]`.
+2. HorizonMainThreshold.lean — 3 corrections, preuves seulement :
+   a) defect_threshold : nlinarith ne reconnaissait pas 2/log 2·Z²·L²·(L^A·12) et 24/log 2·(L^A·L²)·Z² comme
+      le même terme -> chaîne calc explicite (ring, he, ring).
+   b) eventually_main : `D^3 ≤ D^4` et `D^1 ≤ D^4 := by gcongr` laissaient `3 ≤ 4`, `1 ≤ 4`
+      -> Nat.pow_le_pow_right.
+   Aucun énoncé modifié.
+3. lake build : Build completed successfully (18 466 tâches ; 18 468 avec le corollaire d'audit).
+4. lake env lean T265A3Check.lean : 15/15 déclarations -> [propext, Classical.choice, Quot.sound] ; aucun sorryAx.
+   T264D1…T265A2 rejoués : inchangés (14, 27, 10, 15, 16, 10, 12).
+5. leanchecker HorizonMainConversion : code 0. leanchecker HorizonMainThreshold : code 0.
+6. python3 -I test_T265A3.py (lancé depuis un répertoire séparé) : 32 500 contrôles exacts, code 0,
+   sortie identique octet par octet à TEST_T265A3.txt.
+
+Énoncé élaboré de eventually_main (vérifié par #check) : PrimitiveGRH → ∀ A B k, A+5 ≤ k → A+k+5 ≤ B →
+   ∀ᶠ X in atTop, ∀ D Z, 1 ≤ D → D⁴ ≤ X → 1 ≤ Z → Z⁴ = X → D·L^B ≤ Z → Z ≤ 2D·L^B → 4D ≤ √X →
+   ∀ c N, X ≤ N → N ≤ 2X → Even N → ‖R_c(N) − F_c(N)‖ ≤ X/L^A/4,  L = logScale X = 1 + log 6X.
+
+Corollaire d'audit (hors compteur) — T265A3Audit.lean, racine ajoutée au lakefile :
+   eventually_main_cutoff : sous PrimitiveGRH, pour X assez grand, il existe D (= ⌊X^(1/4)/L^B⌋) et Z
+   avec 1 ≤ D, D⁴ ≤ X, Z⁴ = X, 4D ≤ √X, tailCriterion X D, et la conclusion de eventually_main pour ce D.
+   Établit la non-vacuité de eventually_main (hypothèse D·L^B ≤ Z tirée de Nat.floor_le).
+   Axiomes standards ; leanchecker T265A3Audit : code 0.
+
+Vérification papier :
+   - prime_error_conversion : log l ≥ L/6 (l = ⌈N/3⌉ avec N ≤ l³ ; p³ > N pour les semipremiers) ;
+     (H/Y)⁻¹ ≤ 2L^k ; badMass, primePowerBudget ≤ √Y·L²/log 2. Constante R(C,U) correcte.
+   - agrégation : |semiOuter N| ≤ √N ≤ 2Z², Σ N/p ≤ 2XL, Cauchy–Schwarz -> Σ√(N/p) ≤ 2Z³L. Correct.
+   - logBudget ≤ e⁶(2R·X·L^(k+4−B) + 48X·L^(4−k)) ≤ C_main·X/L^(A+1) pour k ≥ A+5, B ≥ A+k+5. Correct.
+   - queue singulière (ε = 1/16) et défaut : critères (48MK)¹⁶L^(16(A+B)) ≤ X et (24/log 2)²L^(2(A+2)) ≤ X,
+     tous deux éventuels via eventually_logScale. Correct.
+   - pour A = 3 : k ∈ [8, B−8] ; avec B = 19, k = 9 convient (marges K−A = 6, B−A−K = 7).
+
+Compteur : 510 (T265-A2) + 15 = 525 déclarations certifiées, hors corollaires d'audit.

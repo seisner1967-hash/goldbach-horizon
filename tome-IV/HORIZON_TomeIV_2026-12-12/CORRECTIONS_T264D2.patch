@@ -1,0 +1,26 @@
+--- a/HorizonPopulationFreeze.lean	2026-12-11 16:39:22.935881463 +0100
++++ b/HorizonPopulationFreeze.lean	2026-12-11 16:39:22.937545229 +0100
+@@ -67,10 +67,10 @@
+       have hle : (p-m)*R^2 ≤ N-N0 := by omega
+       have hd := (Nat.le_div_iff_mul_le (by positivity : 0 < R^2)).mpr hle
+       exact mem_Icc.mpr ⟨hmp,by omega⟩
+-    exact (card_le_card hsub).trans (by simp only [Nat.card_Icc]; omega)
++    exact (card_le_card hsub).trans (by simp only [Nat.card_Icc]; generalize (N-N0)/R^2 = k; omega)
+   · have he : A = ∅ := by
+       ext p
+-      simp only [mem_empty,iff_false]
++      simp only [notMem_empty,iff_false]
+       intro hp
+       exact ha ⟨p,hp⟩
+     change A.card ≤ _
+--- a/HorizonWindowEnergy.lean	2026-12-11 16:39:22.935912937 +0100
++++ b/HorizonWindowEnergy.lean	2026-12-11 16:39:22.937574651 +0100
+@@ -73,7 +73,7 @@
+   intro n hn
+   let a : ℕ → ℝ := fun i => (pairCount (cell S label i) n : ℝ)
+   have hsum : (∑ i ∈ I, a i) ≤ (pairCount S n : ℝ) := by
+-    exact_mod_cast pairCount_partition_le S I label n
++    dsimp only [a]; exact_mod_cast pairCount_partition_le S I label n
+   change (∑ i ∈ I, (a i)^2) ≤ _
+   calc
+     _ ≤ ∑ i ∈ I, a i * (∑ j ∈ I, a j) := by

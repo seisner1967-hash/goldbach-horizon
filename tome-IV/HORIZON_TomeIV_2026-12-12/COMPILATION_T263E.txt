@@ -1,0 +1,50 @@
+Compilation T263-E, 10/12/2026 (audit). Les trois modules compilent SANS MODIFICATION.
+Base T263-D bis (21 modules + manifeste) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+== lake build ==
+Build completed successfully (18300 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+HorizonRamanujanCoprime : code 0
+HorizonPracharInterface : code 0
+HorizonStrideModel : code 0
+HorizonAllStarts : code 0
+HorizonQuarterSieve : code 0
+HorizonQuarterPrefix : code 0
+HorizonQuarterArithmetic : code 0
+HorizonPrefixAssembly : code 0
+HorizonFullModelNorm : code 0
+HorizonDyadicCover : code 0
+
+== Axiomes (17 déclarations) ==
+'Horizon.Ramanujan.fullModel_eq_stride_add_nondiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.completePrefix_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.theta_nonreduced_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.completePrefix_nonreduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.prefix_norm_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.defect_translate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.nonreduced_complete_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.reduced_energy_le_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.completePrefix_energy_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.fullPrefix_energy_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.fullPrefix_energy_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.mem_fullPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.fullModel_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.fullModel_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.dyadic_cover_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.four_window_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.reduced_energy_four_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Avertissements non bloquants : 5 (PrefixAssembly), 1 (DyadicCover), 0 (FullModelNorm).
+
+== Tests Python ==
+Total: 59147

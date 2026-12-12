@@ -1,0 +1,42 @@
+Compilation T263-D bis, 10/12/2026 (audit). Base T263-D (19 modules + manifeste) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+HorizonQuarterArithmetic : 5 corrections de forme (voir CORRECTIONS_T263D1.patch). Aucun énoncé modifié.
+
+== lake build ==
+Build completed successfully (18292 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+HorizonRamanujanCoprime : code 0
+HorizonPracharInterface : code 0
+HorizonStrideModel : code 0
+HorizonAllStarts : code 0
+HorizonQuarterSieve : code 0
+HorizonQuarterPrefix : code 0
+HorizonQuarterArithmetic : code 0
+
+== Axiomes (13 déclarations) ==
+'Horizon.Ramanujan.localExcess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.localExcess_scaled_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.excessProduct_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.scaledExcessProduct_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.scaledExcessProduct_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.ratio_sq_divisor_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.reciprocal_square_range_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.scaled_excess_euler_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.scaled_excess_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.squarefree_divisor_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.quarter_arithmetic_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.nondiv_prefix_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.full_model_coeff_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python ==
+Total: 1380

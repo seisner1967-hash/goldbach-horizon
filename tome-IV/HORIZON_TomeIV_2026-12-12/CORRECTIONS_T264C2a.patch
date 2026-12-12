@@ -1,0 +1,20 @@
+--- a/HorizonProgressionSmooth.lean
++++ b/HorizonProgressionSmooth.lean
+@@ -56,7 +56,7 @@
+       rw [Real.norm_eq_abs]
+       exact h n (mem_filter.mp hn).1
+     _ = ∑ n ∈ (S.filter (fun n => n % d = b)).filter (fun n => n ∈ B), (1 : ℝ) := by
+-      rw [sum_filter]
++      rw [← sum_filter]
+     _ ≤ ∑ n ∈ B.filter (fun n => n % d = b), (1 : ℝ) := by
+       apply sum_le_sum_of_subset_of_nonneg
+       · intro n hn
+@@ -145,7 +145,7 @@
+     (he : ∀ d ∈ Icc 1 D, ∀ b ∈ reducedNumerators d,
+       |classCount S d b - (S.card : ℝ) / (d.totient : ℝ)| ≤ U + V / (d : ℝ)) :
+     ‖(∑ r ∈ S, Horizon.Ramanujan.fullModel D (N-r)) -
+-      (S.card : ℂ) * truncatedSingular D N‖ ≤
++      (S.card : ℂ) * Horizon.ChannelMain.truncatedSingular D N‖ ≤
+       U * (∑ d ∈ Icc 1 D, rowWeight d N) +
+       V * (∑ d ∈ Icc 1 D, rowWeight d N / (d : ℝ)) := by
+   apply (finite_main_error_le S D N (fun d => U + V / (d : ℝ)) hS he).trans_eq

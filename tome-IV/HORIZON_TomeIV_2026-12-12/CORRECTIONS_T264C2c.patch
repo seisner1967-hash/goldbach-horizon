@@ -1,0 +1,22 @@
+--- a/HorizonTransitionBudget.lean
++++ b/HorizonTransitionBudget.lean
+@@ -68,7 +68,9 @@
+         (Icc b (b+delta)).indicator (fun _ => Q) u :=
+       integral_mono hf.norm ((hi1.add hi2).add hi3) h
+     _ = _ := by
+-      rw [integral_add (hi1.add hi2) hi3, integral_add hi1 hi2,
++      have hi12 : Integrable (fun u => (Icc a b).indicator (fun _ => P) u +
++          (Icc (a-delta) a).indicator (fun _ => Q) u) := hi1.add hi2
++      rw [integral_add hi12 hi3, integral_add hi1 hi2,
+         interval_indicator_integral a b P hab,
+         interval_indicator_integral (a-delta) a Q (by linarith),
+         interval_indicator_integral b (b+delta) Q (by linarith)]
+@@ -93,7 +95,7 @@
+   refine ⟨?_,h1,?_⟩
+   · rw [← one_div]
+     exact (le_div_iff₀ hd).2 (by simpa using hd1)
+-  · rw [← inv_pow, ← div_eq_mul_inv]
++  · rw [inv_pow, ← div_eq_mul_inv]
+     exact (le_div_iff₀ (pow_pos hd 2)).2 (by simpa only [mul_comm] using h3)
+ 
+ end Horizon.TransitionBudget

@@ -1,0 +1,57 @@
+HORIZON — T265-D1 — Journal de compilation (contre-audit du 11/12/2026)
+
+Environnement : Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Base : T265-C compilé. 336 fichiers sur 337 identiques ; seul lakefile.toml change (racines
+HorizonPracharBridge, HorizonPracharIntegral, T265D1Check). Les 12 pièces jointes, doublons
+compris, sont identiques aux fichiers de l'archive. Empreinte amont cdd98688f629374c… conforme.
+Aucun sorry/admit/axiom/opaque. Aucun dépôt distant modifié, aucun script amont exécuté.
+
+1. Compilation des candidats : 3 erreurs dans HorizonPracharBridge et 3 dans HorizonPracharIntegral,
+   corrigées par 7 modifications (CORRECTIONS_T265D1.patch, 15 lignes ajoutées ou retirées) :
+   (a) `def sampledVariance (q X h : ℕ) [NeZero q]` : sans ce lieur, `Fintype (ZMod q)ˣ`
+       n'est pas synthétisable et la définition est mal typée.
+   (b) interval_eq_prefix / hlt : `rw [Nat.mul_succ]; omega` échouait, car omega voyait
+       q*j.succ, q*j, q*J et q*(J+1) comme des atomes indépendants. Remplacé par
+       `rw [Nat.succ_eq_add_one] at hk` et `q*(J+1) = q*J+q` (ring), puis omega.
+   (c) interval_eq_prefix, fin de preuve : `<;> rfl` ajouté, car le but restant est
+       Λ(f j) = Λ(x+q(j+1)) avec f locale (`let`).
+   (d) `def integralVariance (q X h : ℕ) [NeZero q]` : même cause qu'en (a).
+   (e) floor_step : `show f ⌊y⌋₊ = f n` avant `rw`, car le but n'était pas bêta-réduit.
+   (f) `theorem sampled_eq_integrals (q X h : ℕ) [NeZero q]` : imposé par (a) et (d).
+   (g) sampled_eq_integrals : `↑(2*X)` n'est pas définitionnellement `2*↑X`. Le `change`
+       est donc écrit avec le transtypage explicite, puis suivi de `push_cast`.
+   MODIFICATIONS D'ÉNONCÉ SIGNALÉES : (a), (d) et (f) ajoutent le lieur d'instance
+   `[NeZero q]`. Elles sont mathématiquement neutres : q=0 n'a pas de sens ici, et
+   PracharSampledGRH, PracharIntegralGRH, PracharReducedPrefix ainsi que tous les
+   appelants quantifient déjà avec [NeZero q]. Le texte des deux interfaces Prop et
+   l'énoncé du théorème final sont inchangés.
+
+2. `lake build` : Build completed successfully (18486 jobs).
+
+3. `lake env lean T265D1Check.lean` : 12/12 déclarations dépendent uniquement de
+   [propext, Classical.choice, Quot.sound]. Aucun sorryAx.
+   #check : quantitative_of_prachar_integral (hGRH : PrimitiveGRH) (hv : PracharIntegralGRH)
+     (hbsg : BSGPolynomial) (hs : SandersDirection) : QuantitativeTarget singularSeries
+
+4. leanchecker : HorizonPracharBridge code 0 ; HorizonPracharIntegral code 0.
+
+5. Rejeu des Check précédents : 37 fichiers *Check.lean, 526 #print axioms, tous inclus dans
+   {propext, Classical.choice, Quot.sound}. Certains n'utilisent qu'un sous-ensemble :
+   [propext], [propext, Quot.sound]. Code 0 partout.
+
+6. Python : `OPENBLAS_NUM_THREADS=1 python3 -I test_T265D1.py`, lancé depuis un répertoire
+   isolé. Sortie identique octet pour octet à TEST_T265D1.txt (cmp). 803 couples (q,J),
+   71 949 égalités exactes et 600 inégalités de variance. Durée : 4,7 s CPU.
+
+7. Vérification de la référence (contre-audit) :
+   - Goldston–Yıldırım, CJM 50 (1998). La convention (1.3), x≥2, 1≤q≤x, 1≤h≤x, est posée
+     « throughout ». (1.4) attribue à Prachar, sous GRH, I(x,h,q) ≪ hx log² qx, la somme
+     portant sur les classes réduites (1.1). L'interface PracharIntegralGRH reprend
+     exactement ce domaine, restreint aux entiers X, h.
+   - arXiv 2507.15334 indique pour Prachar la plage h ∈ [q log^{2+ε}(qX), X]. Cette plage
+     concerne la conclusion asymptotique non triviale (PNT pour presque tous les
+     intervalles). Elle ne restreint pas la borne ≪ hx log²(qx). Pour h ≤ q, cette borne
+     est d'ailleurs triviale : au plus un terme par classe, donc ≪ hx log² x.
+   - Le texte primaire de 1974 n'a pas été consulté. Cette réserve subsiste.
+
+Compteur : 539 (T265-C) + 12 = 551 déclarations certifiées, hors corollaires d'audit.

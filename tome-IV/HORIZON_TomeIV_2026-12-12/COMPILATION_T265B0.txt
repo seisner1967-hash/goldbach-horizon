@@ -1,0 +1,46 @@
+HORIZON T265-B0 — journal de compilation (contre-audit du 11/12/2026)
+
+Environnement : Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Base : Horizon_T264D3_compile — 273/274 fichiers identiques à l'octet (seul lakefile.toml diffère : 3 racines ajoutées).
+Pièces jointes séparées (7 fichiers + 4 doublons « (1) ») identiques à celles du ZIP.
+Amont : upstream/GrhGoldbachExceptionDensity.lean, SHA256 cdd98688f629374c…, inchangé.
+Motifs interdits (sorry, admit, axiom, opaque, unsafe, implemented_by, #eval, run_cmd, macro, set_option) : aucun.
+
+1. HorizonDensitySlices.lean — 6 corrections :
+   a) balanced_cell_eq : `simp only [cell,mem_filter,mem_range,mem_Ico,balancedLabel,balancedEnd]`
+      scindé en deux simp (d'abord l'appartenance, ensuite balancedLabel/balancedEnd). Cause : déplier
+      balancedLabel sous `filter` rendait l'instance Decidable incohérente ; mem_filter ne s'appliquait plus,
+      le `rw [if_pos …]` échouait (motif mal typé) et les `rintro` tombaient sur List.Mem.
+   b) dense_balanced_block, l. 100 : but résiduel `#S * H ≤ H * #S` -> `exact le_of_eq (Nat.mul_comm _ _)`.
+   c) dense_slice, l. 136 : `rw [← Finset.sum_product]` -> argument explicite
+      `(f := fun p => if p ∈ S then (1:ℕ) else 0)` (unification d'ordre supérieur).
+   d) dense_slice, l. 140 : but résiduel `#S * #I ≤ #I * #S` -> `simp only [sum_const,smul_eq_mul,mul_one]`
+      puis `exact le_of_eq (Nat.mul_comm _ _)`.
+   e) dense_proper_direction — MODIFICATION DU TEXTE DE L'ÉNONCÉ (signalée) :
+      `(range H).filter (fun j => base i+q*(j:ℤ) ∈ A)` -> `(range H).filter (fun j : ℕ => base i+q*(j:ℤ) ∈ A)`.
+      Cause : l'annotation `(j:ℤ)` forçait j : ℤ ; Lean élaborait alors `range H` comme Finset ℤ par
+      coercion monadique (`do let a ← range H; pure ↑a`). Le cardinal était le même, mais l'énoncé ne
+      disait pas ce qu'annonce la NOTE. Après correction, l'énoncé élaboré porte sur `j ∈ Finset.range H`
+      (ℕ) avec `↑j : ℤ` (vérifié par #check ; aucune coercion monadique dans les 15 énoncés).
+   f) idem dans le `have hf` de la preuve.
+2. HorizonDenseTranslate.lean — 2 corrections, preuves seulement :
+   translate_count et reanchor_indices : dans les preuves Set.InjOn, `he` reste sous forme non bêta-réduite
+   `(fun t => t+b) t = (fun t => t+b) u`, que omega traite comme un atome ; ajout de
+   `have he' : t+b = u+b := he` (resp. `k-k0 = j-k0`) avant omega.
+3. lake build : Build completed successfully (18 444 tâches).
+4. lake env lean T265B0Check.lean : 15/15 déclarations dans les axiomes standards
+   (13 -> [propext, Classical.choice, Quot.sound] ; direction_span et reanchor_value -> [propext, Quot.sound]).
+   T264D1Check (14), T264D2Check (27), T264D3Check (10) rejoués : inchangés.
+5. leanchecker HorizonDensitySlices : code 0. leanchecker HorizonDenseTranslate : code 0.
+6. python3 -I test_T265B0.py (lancé depuis un répertoire séparé) : 71 034 contrôles exacts, code 0,
+   sortie identique octet par octet à TEST_T265B0.txt.
+
+Vérification de la référence : T. Sanders, On the Bogolyubov–Ruzsa lemma, Anal. PDE 5 (2012) 627–655.
+   Théorème 11.3, p. 649 (G sans torsion, |A+S| ≤ K·min(|A|,|S|)) : (A−A)+(S−S) contient une progression
+   de cosets propre et symétrique de dimension O(log⁴ 2K), de taille ≥ exp(−O(log⁴ 2K · log log K))·|A+S|.
+   Le théorème 1.1 général donne O(log⁶ 2K). Avec S = A dans ℤ : 2A−2A. Conforme à la NOTE.
+
+Mathlib épinglé : Finset.pluennecke_ruzsa_inequality_nsmul_sub_nsmul_add (Plünnecke–Ruzsa) est disponible ;
+   BSG et le lemme de Bogolyubov–Ruzsa (Sanders) ne le sont pas.
+
+Compteur : 457 (T264-D3) + 15 = 472 déclarations certifiées, hors corollaires d'audit.

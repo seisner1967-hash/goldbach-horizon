@@ -1,0 +1,54 @@
+--- original/HorizonGlobalNorm.lean	2026-12-11 08:38:42.634932262 +0100
++++ corrige/HorizonGlobalNorm.lean	2026-12-11 08:34:48.908193528 +0100
+@@ -1,6 +1,7 @@
+ /- SPDX-License-Identifier: Apache-2.0
+ T264-A. Finite global norm bounds. Candidate: not compiled by author. -/
+ import HorizonFrozenSupport
++import HorizonFullModelNorm
+ import Mathlib.NumberTheory.Chebyshev
+ 
+ open Finset
+@@ -56,7 +57,7 @@
+   rw [hneg] at h
+   have he : (fun n => mangoldtC n + -fullModel D n) = residual D := by
+     funext n
+-    simp [residual, sub_eq_add_neg]
++    simp [Horizon.Frequency.residual, sub_eq_add_neg]
+   rw [he] at h
+   have hm := mangoldt_energy_le M hM
+   have hf : energy (range M) (fullModel D) ≤
+--- original/HorizonChannelMass.lean	2026-12-11 08:38:42.634506091 +0100
++++ corrige/HorizonChannelMass.lean	2026-12-11 08:36:31.296317473 +0100
+@@ -98,6 +98,7 @@
+     _ ≤ ∑ p ∈ Icc 1 Y, Λ p * (chebConst*((Y/p : ℕ) : ℝ)) := by
+       apply sum_le_sum
+       intro p hp
++      dsimp only
+       rw [← mul_sum]
+       exact mul_le_mul_of_nonneg_left (mangoldt_Icc_le (Y/p))
+         ArithmeticFunction.vonMangoldt_nonneg
+@@ -106,6 +107,7 @@
+         (fun p => Icc 1 (Y/p)) (mem_factorPairs_rows Y), mul_sum]
+       apply sum_congr rfl
+       intro p hp
++      dsimp only
+       rw [sum_const, nsmul_eq_mul]
+       simp [Nat.card_Icc] <;> ring
+     _ ≤ _ := by
+@@ -134,6 +136,7 @@
+   have h := Real.log_le_log (show (0 : ℝ) < N by exact_mod_cast (show 0 < N by omega))
+     (show (N : ℝ) ≤ (p : ℝ)^3 by exact_mod_cast hrough.le)
+   rw [Real.log_pow] at h
++  push_cast at h
+   linarith
+ 
+ /-- For the rough channel we choose one witness pair per product.
+@@ -190,7 +193,7 @@
+   apply (le_div_iff₀ hl).2
+   have h' : (mass .semi N * Real.log (N : ℝ)) * Real.log (N : ℝ) ≤
+       (9*chebConst*(N : ℝ))*Real.log (N : ℝ) := by nlinarith only [h]
+-  exact (mul_le_mul_right₀ hl).mp h'
++  exact le_of_mul_le_mul_right h' hl
+ 
+ /-- An indicator has squared norm equal to its cardinality, exactly. -/
+ def channelIndicator (c : Channel) (N r : ℕ) : ℂ :=

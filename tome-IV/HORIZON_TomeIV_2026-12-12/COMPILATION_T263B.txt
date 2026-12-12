@@ -1,0 +1,43 @@
+Compilation T263-B, 10/12/2026 (audit). Base historique (T263-A) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (manifeste inchangé)
+
+HorizonPracharInterface : compilé sans modification.
+HorizonRamanujanCoprime : 2 corrections de tactique. HorizonStrideModel : 1 correction + 1 corollaire ajouté (voir CORRECTIONS_T263B.patch).
+
+== lake build ==
+Build completed successfully (18278 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+HorizonRamanujanCoprime : code 0
+HorizonPracharInterface : code 0
+HorizonStrideModel : code 0
+
+== Axiomes (12 déclarations + corollaire d'audit) ==
+'Horizon.Ramanujan.all_pairs_frequency_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.full_wave_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.ramanujan_divisor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.ramanujan_moebius_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.ramanujan_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.strideModel_add_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisorTail_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.sum_moebius_sq_div_totient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.full_stride_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.strideModel_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.reduced_stride_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Prachar.prachar_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.reduced_stride_prefix_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Fidélité de l'interface à l'amont (2aff6265) ==
+prefixError, classStarts : identiques au texte amont (espaces ignorés)
+PracharReducedPrefix : identique à la conclusion de reduced_prefix_variance
+
+== Tests Python ==
+Total: 139791 contrôles (groupes de tests réussis).

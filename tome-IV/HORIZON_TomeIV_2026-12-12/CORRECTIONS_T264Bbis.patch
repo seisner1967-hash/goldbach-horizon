@@ -1,0 +1,28 @@
+--- a/HorizonSchwartzTransfer.lean
++++ b/HorizonSchwartzTransfer.lean
+@@ -23,7 +23,7 @@
+ theorem compact_multiplier (g : ℝ → ℂ) (hs : HasCompactSupport g)
+     (hd : ContDiff ℝ ∞ g) : ∃ psi : 𝓢(ℝ, ℂ), ∀ u : ℝ, (𝓕 psi) u = g u := by
+   refine ⟨𝓕⁻ (hs.toSchwartzMap hd), fun u => ?_⟩
+-  simp only [fourier_fourierInv_eq, HasCompactSupport.toSchwartzMap_toFun]
++  simp only [FourierTransform.fourier_fourierInv_eq, HasCompactSupport.toSchwartzMap_toFun]
+ 
+ theorem fourier_phase_integral (psi : 𝓢(ℝ, ℂ)) (u : ℝ) :
+     (𝓕 psi) u = ∫ t : ℝ, phase (-(t*u))*psi t := by
+--- a/HorizonDampedModel.lean
++++ b/HorizonDampedModel.lean
+@@ -43,14 +43,12 @@
+   have h := finite_geom_hasSum (fullPairs D) (fun p => moebiusWeight p.1)
+     (fun p => (r : ℂ)*phase (alpha+(p.2 : ℝ)/(p.1 : ℝ))) (by
+       intro p hp
+-      dsimp only
+       rwa [norm_mul, Complex.norm_real, Real.norm_eq_abs, phase_norm, mul_one])
+   convert h using 1
+   funext n
+   rw [fullModel_expansion, sum_mul, sum_mul]
+   apply sum_congr rfl
+   intro p hp
+-  dsimp only
+   rw [wave_phase, phase_nat_mul n ((p.2 : ℝ)/(p.1 : ℝ)), phase_nat_mul n alpha, phase_add]
+   simp only [mul_pow]
+   ring

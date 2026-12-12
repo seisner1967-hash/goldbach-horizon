@@ -1,0 +1,29 @@
+Compilation T262-R, 10/12/2026 (audit). Base historique identique octet pour octet à Horizon_Jalon_Mathlib_compile.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (lake-manifest.json inchangé)
+
+== lake build ==
+Build completed successfully (18266 jobs).
+
+== leanchecker (rejeu noyau) ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+
+== Axiomes des 8 nouvelles déclarations ==
+'Horizon.Ramanujan.wave_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.wave_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.reducedNumerators_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.mem_ramPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.weighted_ramanujan_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.moebiusWeight_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisorTail_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisorTail_mean_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python exacts ==
+1576 cas exacts réussis (m=1..150, seuils aux frontières des diviseurs).
+
+Deux corrections de tactique/définition (voir CORRECTIONS_T262R.patch) ; énoncés inchangés.

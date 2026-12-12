@@ -1,0 +1,55 @@
+Compilation T263-F2, 11/12/2026 (audit). Base T263-F1 (33 modules + manifeste + upstream/) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+HorizonBlockAssembly et HorizonSmoothEnergy : compilés SANS MODIFICATION.
+HorizonFrequencyPrachar : 2 corrections dans shiftStart_sum (termes non réduits après 'unfold energy' ; 'show' et 'dsimp only'), voir CORRECTIONS_T263F2.patch. Aucun énoncé modifié.
+
+== lake build ==
+Build completed successfully (18324 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+HorizonRamanujanCoprime : code 0
+HorizonPracharInterface : code 0
+HorizonStrideModel : code 0
+HorizonAllStarts : code 0
+HorizonQuarterSieve : code 0
+HorizonQuarterPrefix : code 0
+HorizonQuarterArithmetic : code 0
+HorizonPrefixAssembly : code 0
+HorizonFullModelNorm : code 0
+HorizonDyadicCover : code 0
+HorizonPrimeDefect : code 0
+HorizonFourWindowPrefix : code 0
+HorizonDivisorGrowth : code 0
+HorizonAbelEnergy : code 0
+HorizonDirichletBlocks : code 0
+HorizonBlockAssembly : code 0
+HorizonFrequencyPrachar : code 0
+HorizonSmoothEnergy : code 0
+
+== Axiomes (14 déclarations) ==
+'Horizon.Frequency.blockLen_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.blockLen_le' depends on axioms: [propext]
+'Horizon.Frequency.block_rect_card_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.block_inverse' depends on axioms: [propext]
+'Horizon.Frequency.block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.twisted_energy_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.prefixBudget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.shiftStart_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.shiftStart_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.prefixBudget_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.frequency_energy_four_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.energy_mul_pointwise_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.abel_pointwise_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Frequency.weighted_frequency_energy_four_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python ==
+total 473545

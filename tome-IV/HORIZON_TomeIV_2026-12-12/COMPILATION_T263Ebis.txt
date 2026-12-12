@@ -1,0 +1,42 @@
+Compilation T263-E bis, 10/12/2026 (audit). Les deux modules compilent SANS MODIFICATION.
+Base T263-E (25 modules + manifeste) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+== lake build ==
+Build completed successfully (18306 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+HorizonRamanujanCoprime : code 0
+HorizonPracharInterface : code 0
+HorizonStrideModel : code 0
+HorizonAllStarts : code 0
+HorizonQuarterSieve : code 0
+HorizonQuarterPrefix : code 0
+HorizonQuarterArithmetic : code 0
+HorizonPrefixAssembly : code 0
+HorizonFullModelNorm : code 0
+HorizonDyadicCover : code 0
+HorizonPrimeDefect : code 0
+HorizonFourWindowPrefix : code 0
+
+== Axiomes (7 déclarations) ==
+'Horizon.Ramanujan.primeDefect_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.powerRectangle_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.primeDefect_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.defectEnergy_integer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.defectEnergy_real_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.fullPrefix_energy_four_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.fullPrefix_energy_four_windows_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python ==
+Total: 30801
+
+Dossier upstream/ : GrhGoldbachExceptionDensity.lean épinglé (blob 8ac4a3ee3f52287d227962ad495ee4252213f55e), ORIGIN.txt, COMPILATION_amont.txt.

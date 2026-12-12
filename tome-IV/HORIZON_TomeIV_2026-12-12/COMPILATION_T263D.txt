@@ -1,0 +1,43 @@
+Compilation T263-D, 10/12/2026 (audit). Base T263-C (16 modules + manifeste) identique octet pour octet.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+HorizonQuarterSieve : 4 corrections ; HorizonQuarterPrefix : 5 corrections (voir CORRECTIONS_T263D.patch). Aucun énoncé modifié.
+
+== lake build ==
+Build completed successfully (18288 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+HorizonRamanujanCoprime : code 0
+HorizonPracharInterface : code 0
+HorizonStrideModel : code 0
+HorizonAllStarts : code 0
+HorizonQuarterSieve : code 0
+HorizonQuarterPrefix : code 0
+
+== Axiomes (15 déclarations) ==
+'Horizon.Ramanujan.zero_blocks_interval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.quarter_wave_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.reduced_cross_ne' depends on axioms: [propext, Quot.sound]
+'Horizon.Ramanujan.reduced_cross_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.finite_gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.quarter_rational_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.zero_blocks_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.stride_row_energy_of_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.stride_remainder_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.stride_reduced_period_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.stride_row_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.mem_nondivPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.nondiv_prefix_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.nondiv_prefix_energy_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.nondiv_prefix_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python ==
+Total: 64813

@@ -1,0 +1,32 @@
+Compilation T263-A, 10/12/2026 (audit). Module HorizonTailBound.lean compilé SANS MODIFICATION.
+Base historique et HorizonRamanujanTail identiques octet pour octet à Horizon_T262R_compile.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib : fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (manifeste inchangé)
+
+== lake build ==
+Build completed successfully (18270 jobs).
+
+== leanchecker ==
+HorizonFourier : code 0
+HorizonRamanujan : code 0
+HorizonSingularSeries : code 0
+HorizonNormalization : code 0
+HorizonTwoChannels : code 0
+HorizonRamanujanTail : code 0
+HorizonTailBound : code 0
+
+== Axiomes (8 nouvelles déclarations) ==
+'Horizon.Ramanujan.totient_le_quot_mul_totient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.totient_cross_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.reciprocal_totient_tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.moebius_sq_le_one_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.delta_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.delta_le_tail_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.delta_le_divisor_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.Ramanujan.divisorTail_mean_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Tests Python ==
+523 modules; 3907 inégalités de totient exactes; 7813 bornes de queue exactes : succès.
+1576 cas exacts réussis (m=1..150, seuils aux frontières des diviseurs).
+
+audit/HorizonTailBound_preuve_independante.lean : seconde preuve des mêmes bornes (formule d'Euler sur ℚ au lieu du comptage sur [1,m)), compilée elle aussi ; hors bibliothèque, à titre de contre-vérification.
