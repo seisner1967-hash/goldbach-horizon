@@ -1,0 +1,92 @@
+Extraits textuels exacts des fichiers nommés ; consulter les namespaces et imports dans les sources.
+
+=== HorizonUniformSpectrum.lean ===
+def PrimitiveGRH : Prop := ∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ),
+  χ.IsPrimitive → 0 < s.re → s.re < 1 → χ.LFunction s = 0 → s.re = 1/2
+
+=== HorizonPracharRestricted.lean ===
+def PracharIntegralRestricted : Prop := PrimitiveGRH →
+  ∃ C : ℝ, 0 < C ∧ ∀ (q X h : ℕ) [NeZero q], 2 ≤ X → q ≤ X →
+    q ≤ h → h ≤ X → integralVariance q X h ≤ C*X*h*(Real.log ((q:ℝ)*X))^2
+
+=== HorizonPublishedBSG.lean ===
+def intPairCount (A B : Finset ℤ) (n : ℤ) : ℝ :=
+  ∑ i ∈ A, ∑ j ∈ B, if i+j=n then 1 else 0
+
+def intEnergy (A B : Finset ℤ) : ℝ :=
+  ∑ n ∈ A+B, (intPairCount A B n)^2
+
+def BSGTwoSet : Prop :=
+  ∃ c : ℕ, 1 ≤ c ∧ ∀ (A B : Finset ℤ) (n K : ℕ),
+    0 < n → 2 ≤ K → A.card ≤ n → B.card ≤ n →
+    (n:ℝ)^3 ≤ (K:ℝ)*intEnergy A B →
+    ∃ U V : Finset ℤ, U ⊆ A ∧ V ⊆ B ∧
+      n ≤ K^c*U.card ∧ n ≤ K^c*V.card ∧ (U+V).card ≤ K^c*n
+
+=== HorizonPublishedSanders.lean ===
+abbrev Box {d : ℕ} (r : Fin d → ℕ) := (i : Fin d) → Fin (2*r i+1)
+
+def gapValue {d : ℕ} (r : Fin d → ℕ) (v : Fin d → ℤ) (x : Box r) : ℤ :=
+  ∑ i, v i*(((x i).val:ℤ)-(r i:ℤ))
+
+def symmetricGAP {d : ℕ} (r : Fin d → ℕ) (v : Fin d → ℤ) : Finset ℤ :=
+  univ.image (gapValue r v)
+
+def SandersProperGAP : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∀ (A S : Finset ℤ) (K : ℕ),
+    A.Nonempty → S.Nonempty → 2 ≤ K →
+    (A+S).card ≤ K*min A.card S.card →
+    ∃ (d : ℕ) (r : Fin d → ℕ) (v : Fin d → ℤ),
+      Function.Injective (gapValue r v) ∧
+      symmetricGAP r v ⊆ (A-A)+(S-S) ∧
+      (d:ℝ) ≤ C*(Real.log (2*(K:ℝ)))^4 ∧
+      Real.exp (-C*(Real.log (2*(K:ℝ)))^4*
+        Real.log (2*Real.log (2*(K:ℝ))))*((A+S).card:ℝ)
+          ≤ ((symmetricGAP r v).card:ℝ)
+
+=== HorizonGoldbachExceptions.lean ===
+def GoldbachException (N : ℕ) : Prop :=
+  Even N ∧ ¬ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p+q=N
+
+def exceptions (X : ℕ) : Finset ℕ :=
+  (Ioc X (2*X)).filter GoldbachException
+
+=== HorizonTwoChannels.lean ===
+def central (N : ℕ) : Finset ℕ := Icc ((N + 2) / 3) ((2 * N) / 3)
+
+noncomputable def population (c : Channel) (N : ℕ) : Finset ℕ := by
+  classical
+  exact (central N).filter (eligible c N)
+
+noncomputable def mass (c : Channel) (N : ℕ) : ℝ := (population c N).card
+
+noncomputable def theta (n : ℕ) : ℝ := if n.Prime then Real.log (n : ℝ) else 0
+
+noncomputable def signal (c : Channel) (N : ℕ) : ℝ :=
+  ∑ r ∈ population c N, theta (N-r)
+
+noncomputable def residual (singular : ℕ → ℝ) (c : Channel) (N : ℕ) : ℝ :=
+  signal c N - singular N * mass c N
+
+noncomputable def bad (singular : ℕ → ℝ) (A : ℝ) (c : Channel) (X : ℕ) : Finset ℕ := by
+  classical
+  exact (Ioc X (2*X)).filter (fun N => Even N ∧
+    (X : ℝ) / (Real.log (X : ℝ))^A < |residual singular c N|)
+
+noncomputable def badBoth (singular : ℕ → ℝ) (A : ℝ) (X : ℕ) : Finset ℕ := by
+  classical
+  exact bad singular A .prime X ∪ bad singular A .semi X
+
+def QuantitativeTarget (singular : ℕ → ℝ) : Prop :=
+  ∀ (A β : ℝ), 0 < A → 0 < β → β < 1/5 →
+    ∃ (K : ℝ), 0 < K ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+      ((badBoth singular A X).card : ℝ) ≤
+        K * Real.sqrt (X : ℝ) * Real.exp (-(Real.log (X : ℝ))^β)
+
+=== Énoncé final candidat, sans le corps de preuve ===
+theorem dyadic_goldbach_of_published_inputs
+    (hGRH : PrimitiveGRH) (hp : PracharIntegralRestricted)
+    (hb : BSGTwoSet) (hs : SandersProperGAP) :
+    ∀ β : ℝ, 0 < β → β < 1/5 →
+      ∃ C : ℝ, 0 < C ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+        ((exceptions X).card:ℝ) ≤ C*Real.sqrt (X:ℝ)*Real.exp (-(Real.log (X:ℝ))^β)
