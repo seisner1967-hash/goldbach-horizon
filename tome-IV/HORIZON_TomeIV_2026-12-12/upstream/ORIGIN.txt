@@ -1,0 +1,16 @@
+Fichier amont copié sans modification (licence Apache-2.0).
+Dépôt : CGandGameEngineLearner/goldbach-proofs (contributeurs Goldbach.tech)
+Commit : 2aff6265af6c0060b2ee34550e0ac418d99ac450
+Chemin : lean/Conjectures/Goldbach/GrhGoldbachExceptionDensity.lean
+Blob git : 8ac4a3ee3f52287d227962ad495ee4252213f55e
+SHA256 : cdd98688f629374c4635eb35f2ff636c49e0569a23d755d9e511e1027d73a1f4
+Imports : uniquement « import Mathlib ».
+Licence : voir LICENSE à la racine de l'archive (texte Apache-2.0 standard). En-tête de la licence amont :
+
+                                 Apache License
+                           Version 2.0, January 2004
+
+Contrôle d'audit (10/12/2026) : compilé tel quel avec Lean 4.36.0 et Mathlib fc4f59e5
+(même toolchain et même Mathlib que le dépôt amont, voir lean/lean-toolchain et lean/lake-manifest.json au commit ci-dessus).
+Résultat : aucune erreur ; GoldbachDensity.primitive_smoothedTwist_bound dépend de [propext, Classical.choice, Quot.sound].
+Ce fichier n'est PAS ajouté aux racines de la bibliothèque Horizon : il est fourni pour le raccord T264.
