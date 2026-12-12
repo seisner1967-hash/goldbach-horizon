@@ -1,8 +1,10 @@
-# HORIZON — Tome IV (T265, 12 décembre 2026)
+# HORIZON, Volume IV (T265, 12 December 2026)
 
-Archive complète : `HORIZON_TomeIV_2026-12-12.zip` (empreinte SHA-256 dans `SHA256SUMS.txt`).
+**Report (19 pages):** [`HORIZON_Tome_IV_Complete_Report.pdf`](HORIZON_Tome_IV_Complete_Report.pdf)
+**Lean sources (full tree):** [`HORIZON_TomeIV_2026-12-12/`](HORIZON_TomeIV_2026-12-12/)
+**Archive:** `HORIZON_TomeIV_2026-12-12.zip` (SHA-256 in `SHA256SUMS.txt`)
 
-## Énoncé certifié (Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+## Certified statement (Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 
 `Horizon.GoldbachExceptions.dyadic_goldbach_of_published_inputs`
 
@@ -14,34 +16,44 @@ Archive complète : `HORIZON_TomeIV_2026-12-12.zip` (empreinte SHA-256 dans `SHA
     ((exceptions X).card : ℝ) ≤ C * Real.sqrt X * Real.exp (-(Real.log X)^β)
 ```
 
-`exceptions X` désigne les entiers pairs de ]X, 2X] qui ne sont pas somme de deux nombres premiers.
+`exceptions X` is the set of even integers in (X, 2X] that are not a sum of two primes.
 
-- Les quatre antécédents sont des propositions explicites. Ce ne sont pas des axiomes.
-- `#print axioms` ne renvoie que les trois axiomes standards : propext, Classical.choice et Quot.sound.
-- leanchecker renvoie 0.
-- Le compteur s'élève à 575 déclarations certifiées par contre-audit.
-- La base de confiance sémantique compte 16 constantes hors Mathlib (`AUDIT_BaseConfiance_T265E.lean`).
+- The four hypotheses are explicit propositions passed as arguments. They are not axioms, and they are not proved here.
+- `#print axioms` reports only the three standard axioms: `propext`, `Classical.choice`, `Quot.sound`.
+- `leanchecker` accepts the final module (exit code 0).
+- 575 declarations certified by counter-audit; 81 project modules, 13,088 lines.
+- The semantic trusted base has 16 constants outside Lean and Mathlib (13 definitions), computed by `AUDIT_BaseConfiance_T265E.lean`.
 
-## Sources des antécédents
+## Sources of the hypotheses
 
-| Antécédent | Source |
+| Hypothesis | Source |
 |---|---|
-| `PrimitiveGRH` | GRH pour les caractères primitifs (fonction `DirichletCharacter.LFunction` de Mathlib) |
-| `PracharIntegralRestricted` | Goldston–Yıldırım, Canad. J. Math. 50 (1998), éq. (1.3)–(1.4), d'après Prachar (1974) |
-| `BSGTwoSet` | Balog–Szemerédi–Gowers à deux ensembles, Zhao, *Graph Theory and Additive Combinatorics*, th. 7.13.7 |
-| `SandersProperGAP` | Sanders, Analysis & PDE 5 (2012), th. 11.3 |
+| `PrimitiveGRH` | GRH for primitive Dirichlet characters (Mathlib's `DirichletCharacter.LFunction`). Proved equivalent to the statement of the formal GRH proof `lsernau/grh-lean` in `revision_2026-12-12/AUDIT_T265GStatementBridge.lean`; that proof is not imported. |
+| `PracharIntegralRestricted` | Goldston–Yıldırım, Canad. J. Math. 50 (1998), (1.1)–(1.4), after Prachar (1974) |
+| `BSGTwoSet` | Two-set Balog–Szemerédi–Gowers, Zhao, *Graph Theory and Additive Combinatorics*, Thm. 7.13.7 |
+| `SandersProperGAP` | Sanders, Analysis & PDE 5 (2012), Thm. 11.3 |
 
-## Positionnement
+## Positioning
 
-Ce travail ne revendique ni record ni priorité. Une borne de même forme, avec β < 1/4, figure dans Aquila, hexagon:2611.01316 (2026). Des bornes en puissance de X sont annoncées par Alpha Squared Labs et par Droll. La contribution du Tome IV est une formalisation Lean indépendante de la méthode par l'énergie additive, avec des antécédents explicites. Voir `revision_2026-12-12/ETAT_ART_ET_AUDIT.md` et `revision_2026-12-12/AUDIT_REVISION_2026-12-12.txt`.
+This work claims neither a record nor priority. A bound of the same shape with β < 1/4 appears in Aquila, hexagon:2611.01316 (2026). Power-saving bounds are announced by Alpha Squared Labs and by Droll. The contribution of Volume IV is an independent Lean formalization of the additive-energy method, with explicit hypotheses and a small, explicit trusted base. See the report and `revision_2026-12-12/`.
 
 ## Reproduction
 
+From `HORIZON_TomeIV_2026-12-12/`, with the pinned toolchain and manifest:
+
 ```
+lake exe cache get
 lake build
 lake env lean T265ECheck.lean
 lake env lean AUDIT_BaseConfiance_T265E.lean
+lake env lean revision_2026-12-12/AUDIT_T265GStatementBridge.lean
 lake env leanchecker HorizonGoldbachExceptions
 ```
 
-Auteur : Serge Durand (chercheur indépendant), avec Claude (Anthropic).
+## Authorship and AI use
+
+Serge Durand (independent researcher). The Lean development, the text and the audits were produced with AI systems (ChatGPT, OpenAI; Claude, Anthropic) under the author's direction. The formal claims rest on kernel checking. The work has not been reviewed by an independent human expert; review is welcome.
+
+---
+
+*Résumé en français :* formalisation Lean 4 (575 déclarations certifiées) d'une borne conditionnelle de l'ensemble exceptionnel de Goldbach binaire, √X·exp(−(log X)^β) pour β < 1/5, sous quatre antécédents explicites (GRH primitive, Prachar, BSG, Sanders). Rapport complet dans le PDF ci-dessus.
