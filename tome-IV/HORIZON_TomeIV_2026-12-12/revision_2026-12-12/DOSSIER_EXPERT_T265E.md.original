@@ -1,0 +1,20 @@
+# HORIZON — Fiche de relecture indépendante (T265-E, 11 décembre 2026)
+
+**Statut.** 567 déclarations certifiées d'après les journaux fournis ; raccord final T265-E candidat non compilé. Pas de revendication de record, ni de preuve de la conjecture de Goldbach.
+
+**Énoncé à contrôler.** Pour tout 0 < β < 1/5, il existe C > 0, X₀ tels que, pour tout entier X ≥ X₀, le nombre d'entiers pairs N dans (X,2X] non représentables comme p+q (p,q premiers) est ≤ C√X exp(−(log X)^β). Nom Lean : `Horizon.GoldbachExceptions.dyadic_goldbach_of_published_inputs`.
+
+**Quatre antécédents explicites (pas des axiomes).**
+
+| Interface | Contenu et source |
+|---|---|
+| `PrimitiveGRH` | Zéros des L-functions primitives dans 0 < Re s < 1 sur Re s = 1/2. Vérifier le traitement des caractères primitifs et imprimitifs. |
+| `PracharIntegralRestricted` | Sous PrimitiveGRH, somme sur les classes réduites de la variance intégrée sur [x,2x] ≤ Cxh log²(qx), q ≤ h ≤ x, x ≥ 2. Goldston–Yıldırım, CJM 50 (1998), 563–580, (1.3)–(1.4), DOI 10.4153/CJM-1998-031-9. Texte primaire de Prachar (1974) non consulté. |
+| `BSGTwoSet` | Si card(A), card(B) ≤ n, E(A,B) ≥ n³/K, sous-ensembles de taille ≥ n/K^c et somme ≤ K^c n, K≥2. Zhao, *Graph Theory and Additive Combinatorics*, th. 7.13.7, p. 265. |
+| `SandersProperGAP` | Sous card(A+S) ≤ K min(card(A),card(S)), GAP propre symétrique dans (A−A)+(S−S), rang O(log⁴(2K)), taille ≥ card(A+S) exp(−O(log⁴(2K) log(2 log(2K)))). Sanders, Analysis & PDE 5 (2012), 627–655, th. 11.3 p. 649. |
+
+**Raccord final.** PNT ⇒ masse centrale ≥ N/(4 log N). Absence de représentation ⇒ signal premier nul. Série singulière ≥ 1 ⇒ résidu absolu ≥ masse. Pour A>1, cette masse dépasse le seuil X/(log X)^A sur (X,2X] éventuellement. Appliquer T265-C à A=2 et la monotonie des cardinaux.
+
+**Contrôle reproductible.** Le fichier `INTERFACES_T265E.txt` reproduit les définitions exactes ; `T265ECheck.lean` demande `#print` et `#print axioms`. Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Le journal B2 établit les axiomes standards pour le théorème antérieur, pas encore pour T265-E. Exécuter `lake build`, `lake env lean T265ECheck.lean`, puis leanchecker sur le nouveau module.
+
+**Points à examiner en priorité :** fidélité des trois interfaces publiées ; uniformité de Prachar et définition intégrale ; exactitude des définitions de résidu et d'exception ; contenu mathématique et provenance du théorème antérieur. L'amélioration éventuelle par rapport à la littérature actuelle doit faire l'objet d'une vérification bibliographique distincte.

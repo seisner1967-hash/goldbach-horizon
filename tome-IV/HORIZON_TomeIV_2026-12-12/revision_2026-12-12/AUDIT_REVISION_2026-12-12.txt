@@ -1,0 +1,76 @@
+HORIZON — Tome IV — Contre-audit de la révision documentaire du 12/12/2026
+
+1. Intégrité de l'archive
+   - L'empreinte d'entrée déclarée (dfbabce5…) est bien celle de Horizon_T265E_compile.zip.
+   - 365 fichiers sont identiques octet pour octet. Seuls NOTE_T265E.md et
+     DOSSIER_EXPERT_T265E.md sont modifiés ; leurs versions .original sont identiques aux
+     fichiers certifiés.
+   - lakefile.toml est inchangé : les nouveaux .lean ne sont pas des racines lake.
+   - Empreinte amont cdd98688… conforme.
+   - Aucun sorry, admit, axiom, opaque ni native_decide dans les trois nouveaux .lean.
+   - Compteur certifié inchangé : 575.
+
+2. T265-G : raccord à GRH, vérifié sans le portage
+   - Énoncé amont lu dans lsernau/grh-lean@72fead102f66, grh-compact/src/Statements.lean
+     (fichier qui n'importe que Mathlib, identique dans les deux éditions) :
+       PrimitiveDirichletLZerosOnLine : ∀ N [NeZero N] χ, χ.IsPrimitive → ∀ s, 0<Re s → Re s<1 →
+         LFunction χ s = 0 → Re s = 1/2
+     Main.lean : LFunction_eq_zero_re_of_isPrimitive est déduit de LFunction_eq_zero_re
+     (DirichletLZerosOnLine, valable pour tous les caractères).
+   - AUDIT_T265GStatementBridge.lean (nouveau fichier) recopie cet énoncé mot pour mot et
+     prouve, dans l'environnement certifié (Lean 4.36.0, Mathlib fc4f59e5) :
+       primitiveGRH_iff_upstream : PrimitiveGRH ↔ PrimitiveDirichletLZerosOnLine
+       primitiveGRH_of_all : DirichletLZerosOnLine → PrimitiveGRH
+       dyadic_goldbach_of_upstream_statement : (énoncé amont) → PracharVariance → BSGTwoSet →
+         SandersProperGAP → borne dyadique
+     Tous les trois reposent sur les seuls axiomes standards. Le terme de preuve de
+     T265GBridge.lean (permutation d'arguments) passe tel quel.
+   - Stabilité des définitions entre Mathlib 56a00585 (grh-lean) et fc4f59e5 (HORIZON).
+     Sept fichiers comparés : DirichletCharacter/Basic, LSeries/DirichletContinuation,
+     LSeries/ZMod, HurwitzZeta, HurwitzZetaEven, HurwitzZetaOdd, RiemannZeta. Seules
+     changent des preuves (renommages comme div_left_inj' → div_left_inj₀,
+     exact_mod_cast → exact mod_cast) et quelques lemmes ajoutés (IsPrimitive.inv,
+     gammaFactor_eq_zero_iff_of_even/odd). Aucune définition n'est modifiée. fc4f59e5 est
+     la révision la plus récente : porter grh-compact vers 4.36 ne change pas le sens
+     des énoncés.
+   - Précédent de faisabilité : le dépôt de Droll contient un portage de grh-compact vers
+     Lean 4.33.1 (57 fichiers modifiés, 1 ajouté). Ses Statements.lean et Main.lean sont
+     identiques octet pour octet à l'amont : vérifié ici pour Statements.lean.
+   - Reste à faire : le portage effectif. Il n'est pas réalisable sur cette machine (2
+     cœurs ; le README amont annonce 1 à 2 h sur 12 cœurs).
+
+3. Alpha Squared Labs, Lean-Goldbach : audit des sources seulement, sans build
+   - HEAD a6bda044 (02/12/2026). Commit de la formalisation bc611043 (28/11/2026).
+   - Lean 4.35.0, Mathlib 56a00585. GRH dépend de lsernau/grh-lean@72fead10 (subDir grh).
+   - FromGRH.lean : exceptionCount_bound_69_200_fromGRH (ε>0) : ∃ C>0, ∀ X≥2,
+     exceptionCount X ≤ C·X^(69/200+ε). Il s'obtient en appliquant le théorème
+     conditionnel à LFunction_eq_zero_re.
+   - Définition : exceptionCount X = #{N ∈ [4, ⌊X⌋] : N pair ∧ ¬∃ p q premiers, p+q=N}.
+     Elle est fidèle.
+   - Clôture des imports de FromGRH : 1024 modules locaux, environ 431 000 lignes.
+     Aucune occurrence active de sorry, admit, axiom, opaque, native_decide,
+     implemented_by ou extern ; les « sorry » visibles sont dans des fichiers archivés
+     mis en commentaire.
+   - Non reconstruit ni rejoué ici (toolchain 4.35, taille).
+
+4. Droll, goldbach-frontier : audit des sources seulement, sans build
+   - HEAD b9a1090c (03/12/2026). Lean 4.33.1, Mathlib 0df444a3. GRH vendorisé
+     (grh-compact porté vers 4.33.1).
+   - Goldbach.Unconditional.goldbach_unconditional_classical_twenty_nine_225ths :
+     ∀ θ>29/225, ∃ C>0, ∀ X≥1, #classicalFailures X ≤ C·X^θ.
+     classicalFailures X = {n ∈ [4,X] : n pair ∧ ¬∃ p q premiers, p+q=n}. Énoncé fidèle.
+     Il s'obtient en appliquant le théorème principal à LFunction_eq_zero_re (GRH vendorisé).
+   - Clôture des imports dans le dépôt : 4397 modules. Aucune occurrence active des motifs
+     interdits ; les 29 occurrences de « admit » sont un nom de champ (Layout.admit).
+     La bibliothèque release-lib (481 modules de la publication Alpöge, téléchargés par
+     script, absents du dépôt) n'a pas été examinée.
+   - Non reconstruit ni rejoué ici.
+
+   Pour 3 et 4 : un examen des sources n'est pas une vérification. Il faut encore un
+   build complet, #print axioms, un replay leanchecker et une comparaison indépendante.
+
+5. Remarques sur les documents révisés
+   - Goldston (1992) : selon Aquila, √X(log X)^4 ; √X(log X)^3 serait dû à
+     Kaczorowski–Perelli–Pintz (1993). Le tableau de l'état de l'art attribue log³ à
+     Goldston : à vérifier sur les sources primaires.
+   - Le reste est cohérent avec les sources consultées.

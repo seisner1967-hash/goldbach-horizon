@@ -1,0 +1,34 @@
+> **Mise à jour du 11/12/2026 (contre-audit).** Compilé du premier coup, **aucune correction**. Les 8 déclarations n'utilisent que les axiomes standards. leanchecker renvoie 0 et le build passe (18 498 tâches). Les 38 Check antérieurs ont été rejoués : 542 déclarations, toutes conformes. La sortie Python est identique. **Énoncé certifié** : `PrimitiveGRH → PracharIntegralRestricted → BSGTwoSet → SandersProperGAP → ∀ β ∈ ]0,1/5[, #exceptions(X,2X] ≤ C√X·exp(−(log X)^β)`. La base de confiance compte 16 constantes hors Mathlib (voir `AUDIT_BaseConfiance_T265E.lean`). Total : 575. **État de l'art** : la même borne, avec β < 1/4, figure dans Aquila, hexagon:2611.01316 (29/11/2026, sous GRH). Une borne X^{69/200+ε} est annoncée en Lean par Alpha Squared Labs (28/11/2026). GRH elle-même dispose d'une preuve Lean (Alpöge, 20/11/2026), certifiée le 21/11. **Aucune revendication de nouveauté ni de record n'est possible pour cette borne.**
+
+# T265-E — Passage aux exceptions ordinaires de Goldbach
+
+**Candidat non compilé dans cet environnement.** Base T265-B2 + D2 compilée : 567 déclarations selon COMPILATION_T265B2.txt. Huit nouveaux théorèmes candidats (plus deux définitions) ; aucune modification des déclarations historiques. La PNT est importée de Mathlib, et non ajoutée aux hypothèses.
+
+## 1. Définition indépendante
+
+`GoldbachException N := Even N ∧ ¬ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p+q=N`.
+`exceptions X` filtre l'intervalle entier `(X,2X]` avec cette proposition. Les petits entiers 0 et 2 ne sont pas exclus du prédicat ; ils disparaissent dans l'énoncé asymptotique. Pour tout membre de la population centrale première, p ≤ N. Si N est une exception, N−p n'est pas premier, donc chaque theta(N−p) vaut zéro et signal prime N = 0.
+
+## 2. Masse centrale, sans nouvelle hypothèse
+
+Dans Mathlib au commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842, `Mathlib/NumberTheory/LSeries/WeakPNT.lean`, le théorème `Chebyshev.tendsto_theta_div_atTop` exprime theta(x)/x → 1. La différence theta(2N/3)−theta(N/3) est la somme des log p sur N/3 < p ≤ 2N/3. Ce sous-ensemble est contenu dans le `central N` historique, même quand N est divisible par 3. Les poids sont non négatifs. Pour N assez grand, theta(2N/3) ≥ (19/20)(2N/3), theta(N/3) ≤ (21/20)(N/3). Leur différence est au moins 17N/60 > N/4. La somme centrale est au plus mass prime N × log N, donc mass prime N ≥ N/(4 log N).
+
+Le code utilise des parties entières et l'inclusion d'ensembles finis, puis le filtre atTop pour le passage éventuel. La minoration est inconditionnelle.
+
+Source : https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/LSeries/WeakPNT.lean
+
+## 3. Inclusion stricte, tout A > 1
+
+Pour X < N ≤ 2X et X ≥ 2, log N ≤ 2 log X. Pour X assez grand la masse est donc au moins X/(8 log X). Puisque (log X)^(A−1) → ∞, elle dépasse strictement X/(log X)^A. Avec singularSeries_ge_one, mass ≥ 0 et signal = 0, |residual| = singularSeries(N) mass ≥ mass. La condition stricte de `bad` est satisfaite, ainsi que Even N et la fenêtre historique. Ainsi `exceptions X ⊆ bad singularSeries A Channel.prime X ⊆ badBoth singularSeries A X` éventuellement.
+
+## 4. Conclusion dyadique
+
+Appliquer `QuantitativeTarget singularSeries` à A=2. Monotonie du cardinal et seuil max des deux seuils éventuels. Pour chaque 0<β<1/5, il existe C>0 et X₀ tels que pour tout entier X≥X₀ :
+
+`(exceptions X).card ≤ C sqrt(X) exp(−(log X)^β)`.
+
+Le théorème `dyadic_goldbach_of_published_inputs` prend explicitement les quatre antécédents de B2+D2. Il n'en décharge aucun. `dyadic_of_target` est le raccord inconditionnel depuis la cible historique, au sens où aucune hypothèse analytique supplémentaire n'est introduite. Ni la version cumulée ni l'exposant limite β=1/5 ne sont revendiqués. L'énoncé ne prouve pas Goldbach, et ne revendique pas de priorité ou de record bibliographique.
+
+## 5. Vérifications et périmètre
+
+`test_T265E.py` teste les fenêtres, les implications combinatoires (dont des masques synthétiques pour éviter la vacuité sur les petites valeurs), la marge PNT en arithmétique rationnelle et les comparaisons scalaires pour des exposants entiers. La PNT, les puissances réelles et les limites ne sont pas prouvées par ces tests. `T265ECheck.lean` imprime le type final, les quatre interfaces et les axiomes de la PNT et des huit théorèmes. Aucun résultat de compilation n'est revendiqué pour T265-E. Un lecteur indépendant doit contrôler les interfaces et le sens des définitions, pas seulement la liste des axiomes.
